@@ -208,7 +208,7 @@ export default function HomePage() {
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-3">
                   <f.Icon className="w-4 h-4" />
                 </div>
-                <h3 className="text-sm font-bold text-white mb-1">{f.title}</h3>
+                <h2 className="text-sm font-bold text-white mb-1">{f.title}</h2>
                 <p className="text-xs text-slate-400 leading-relaxed">{f.desc}</p>
               </div>
             ))}

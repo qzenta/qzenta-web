@@ -41,7 +41,7 @@ export default function ContactPage() {
         sub="Tell us what you need. You deal directly with the person responsible for your system."
       />
 
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
           {/* Contact details */}
           <div className="lg:col-span-2">

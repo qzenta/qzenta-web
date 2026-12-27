@@ -52,11 +52,11 @@ export default function OpenSourcePage() {
     <>
       <PageHero
         eyebrow="Open source"
-        title="What we build on, and who made it"
+        title="The open source we build on"
         sub="Our work stands on software that other people wrote and shared. Here are the main projects, with their licences."
       />
 
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-5xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[68rem] mx-auto">
         <SectionHead eyebrow="Business software" title="The accounting and payroll software in development">
           <p>Not released yet. It builds on open source, including:</p>
         </SectionHead>

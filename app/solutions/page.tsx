@@ -145,7 +145,7 @@ export default function SolutionsPage() {
       />
 
       {/* Core Infrastructure Services */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
         <div className="max-w-3xl mb-12">
           <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
             Pillar 01: Digital Infrastructure
@@ -190,7 +190,7 @@ export default function SolutionsPage() {
       </section>
 
       {/* Cross-Link Banner to AI & Automation */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 max-w-[84rem] mx-auto">
         <div className="bg-onyx-800 rounded-2xl p-8 sm:p-10 border border-onyx-700 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-spring-400 bg-spring-500/10 border border-spring-500/25 px-2.5 py-1 rounded">

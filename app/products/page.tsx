@@ -69,7 +69,7 @@ export default function ProductsPage() {
       />
 
       {/* State today */}
-      <section className="px-4 sm:px-6 lg:px-8 pt-12 pb-4 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 pt-12 pb-4 max-w-[84rem] mx-auto">
         <div className="bg-onyx-900 border border-onyx-700 rounded-xl p-6 sm:p-8 flex items-start gap-4">
           <div className="w-10 h-10 rounded-lg bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-spring-400 shrink-0">
             <ShieldAlert className="w-5 h-5" />
@@ -89,7 +89,7 @@ export default function ProductsPage() {
       </section>
 
       {/* Product Roadmap Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
         <div className="max-w-3xl mb-12">
           <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
             State of the work

@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 export default function PopiaPage() {
   return (
     <>
-      <section className="px-4 sm:px-6 lg:px-8 pt-20 pb-12 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 pt-20 pb-12 max-w-[84rem] mx-auto">
         <p className="text-spring-800 text-xs font-semibold tracking-[0.3em] uppercase mb-4">
           Legal
         </p>

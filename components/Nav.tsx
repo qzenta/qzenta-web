@@ -216,7 +216,7 @@ export default function Nav() {
     <header ref={headerRef} className="sticky top-0 z-50 bg-white border-b border-slate-100 shadow-sm">
       {/* Top Utility Bar */}
       <div className="hidden lg:block border-b border-slate-100 bg-slate-900 text-slate-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-8 text-xs">
+        <div className="max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-8 text-xs">
           <div className="flex items-center gap-3">
             <span className="text-slate-300 font-medium">CIPC Registered (22 May 2026)</span>
             <span className="text-slate-600">&middot;</span>
@@ -255,7 +255,7 @@ export default function Nav() {
       </div>
 
       {/* Main Brand Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link href="/" className="shrink-0 flex items-center leading-none" onClick={() => setOpenMenu(null)}>
@@ -336,7 +336,7 @@ export default function Nav() {
       {/* Flyout Panel */}
       {openMenu && activeItem?.submenu && (
         <div className="hidden lg:block border-t border-slate-100 bg-white shadow-lg animate-in fade-in duration-150">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          <div className="max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-8 py-5">
             <div className={`grid gap-2 mx-auto ${gridConfig(activeItem.submenu.length)}`}>
               {activeItem.submenu.map((sub) => (
                 <Link

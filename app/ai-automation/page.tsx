@@ -89,7 +89,7 @@ export default function AIAutomationPage() {
       />
 
       {/* Narrative Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
             How it works

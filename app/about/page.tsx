@@ -1,7 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import Link from "next/link";
-import HeroPattern from "@/components/HeroPattern";
 import { ArrowRight, Code2, ShieldCheck, HeartHandshake, Eye } from "lucide-react";
 
 export const metadata = pageMeta({
@@ -53,7 +52,7 @@ export default function AboutPage() {
       />
 
       {/* Story & Mandate */}
-      <section id="story" className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
+      <section id="story" className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div>
             <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
@@ -77,9 +76,8 @@ export default function AboutPage() {
           </div>
 
           {/* Statement */}
-          <div className="relative min-h-[280px] lg:min-h-[420px] rounded-2xl overflow-hidden bg-onyx-900 flex items-end p-8 sm:p-10">
-            <HeroPattern />
-            <p className="relative text-onyx-50 text-xl sm:text-2xl font-semibold leading-snug max-w-sm">
+          <div className="relative rounded-2xl bg-onyx-900 border-l-4 border-spring-500 p-8 sm:p-12">
+            <p className="relative text-onyx-50 text-xl sm:text-2xl font-semibold leading-snug">
               &ldquo;Your technology should run quietly so your business can move loudly.&rdquo;
             </p>
           </div>
@@ -87,9 +85,8 @@ export default function AboutPage() {
       </section>
 
       {/* City banner */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-4 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 pb-4 max-w-[84rem] mx-auto">
         <div className="relative h-48 sm:h-56 rounded-2xl overflow-hidden bg-onyx-900">
-          <HeroPattern />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
             <p className="text-onyx-50 text-xl sm:text-2xl font-bold tracking-wide">
               Based in Johannesburg, South Africa

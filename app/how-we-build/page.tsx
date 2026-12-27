@@ -54,7 +54,7 @@ export default function HowWeBuildPage() {
         sub="They apply to the accounting and payroll software we are developing."
       />
 
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
         <SectionHead eyebrow="Principles" title="What we hold ourselves to">
           <p>
             A mistake in payroll or in the books costs people money and trust. So we work slowly where it matters. This page

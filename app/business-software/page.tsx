@@ -64,7 +64,7 @@ export default function BusinessSoftwarePage() {
       />
 
       {/* State today */}
-      <section className="px-4 sm:px-6 lg:px-8 pt-12 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 pt-12 max-w-[84rem] mx-auto">
         <div className="bg-onyx-50 border border-onyx-100 border-l-4 border-l-spring-700 rounded-xl p-6 sm:p-8">
           <h2 className="text-xs font-bold uppercase tracking-wider text-spring-800 mb-2">State today</h2>
           <p className="text-base sm:text-lg font-semibold text-onyx-950 leading-relaxed max-w-3xl">{STATE_TODAY}</p>
@@ -72,7 +72,7 @@ export default function BusinessSoftwarePage() {
       </section>
 
       {/* What it is */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <SectionHead eyebrow="What it is" title="Accounting and payroll from one set of records">
