@@ -32,7 +32,7 @@ A good IT partner doesn't just "fix things when they break." They:
 
 - Set up infrastructure correctly from day one
 - Monitor for renewals, outages, and security issues
-- Handle migrations without downtime
+- Plan migrations so that any downtime stays short
 - Keep your stack lean and cost-efficient
 - Free you to focus on what you actually do
 

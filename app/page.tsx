@@ -21,9 +21,9 @@ import HeroCarousel from "@/components/HeroCarousel";
 import ServiceTagMarquee from "@/components/ServiceTagMarquee";
 
 export const metadata: Metadata = {
-  title: "Qzenta — AI-Native Business Technology, Software & Automation",
+  title: "Qzenta | Business Technology, Software & Automation",
   description:
-    "We build digital infrastructure, deploy intelligent automation workflows, and develop next-generation business software for ambitious enterprises.",
+    "Websites, hosting, domains and workflow automation for growing businesses in South Africa. Accounting and payroll software in development.",
   openGraph: { url: "https://www.qzenta.com" },
 };
 
@@ -32,23 +32,23 @@ export const metadata: Metadata = {
 const foundations = [
   {
     Icon: Code2,
-    title: "Direct Builder Access",
-    desc: "Work directly with experienced software and infrastructure engineers. No account managers, no junior handoffs.",
+    title: "Direct Contact",
+    desc: "Qzenta is small and led by its founder. You deal directly with the person responsible for your system.",
   },
   {
     Icon: Shield,
-    title: "Enterprise Cloud Foundations",
-    desc: "Standardised on Next.js, Vercel edge infrastructure, and enterprise Cloudflare security across every deployment.",
+    title: "One Known Set of Tools",
+    desc: "We build with Next.js, host on Vercel, and manage DNS on Cloudflare.",
   },
   {
     Icon: GitBranch,
     title: "Intelligent Automation",
-    desc: "Autonomous AI agents and n8n orchestration pipelines engineered with deterministic fallbacks and human-in-the-loop oversight.",
+    desc: "AI agents and n8n workflows with fixed rules where they matter. A person stays responsible and reviews the results.",
   },
   {
     Icon: Sparkles,
     title: "Full Code & Data Ownership",
-    desc: "Complete administrative custody of repositories, DNS, and credentials. Managed by us, owned always by you.",
+    desc: "Your domain, code and logins belong to you. We manage them for you.",
   },
 ];
 
@@ -56,35 +56,35 @@ const productOverview = [
   {
     Icon: Globe,
     name: "Website Engineering",
-    desc: "High-performance Next.js web applications built for speed, SEO, and enterprise reliability.",
+    desc: "Websites built with Next.js, with page titles, descriptions and a sitemap for search engines.",
     price: "Starting at R8,500",
     href: "/solutions#web",
   },
   {
     Icon: Server,
     name: "Hosting & Domains",
-    desc: "Managed Vercel edge deployment, domain lifecycle oversight, SSL, and DNS handled end-to-end.",
+    desc: "Hosting on Vercel, domain renewals, SSL certificates and DNS.",
     price: "Starting at R750/mo",
     href: "/solutions#domains",
   },
   {
     Icon: Zap,
     name: "Workflow Automation",
-    desc: "Resilient n8n workflow pipelines connecting CRMs, email, WhatsApp, and internal business logic.",
+    desc: "n8n workflows that connect your CRM, email, WhatsApp and internal steps.",
     price: "Starting at R18,000",
     href: "/ai-automation#workflows",
   },
   {
     Icon: Bot,
-    name: "Autonomous AI Agents",
-    desc: "Specialized agents for reception, lead triage, proposal generation, and statutory monitoring.",
+    name: "AI Agents",
+    desc: "Agents for enquiries, proposal drafts and deadline reminders, with human review.",
     price: "Starting at R35,000",
     href: "/ai-automation#agents",
   },
   {
     Icon: Sparkles,
     name: "Business Software",
-    desc: "Cloud-native accounting and payroll software (Qzenta Accounting & Payroll) currently in active development.",
+    desc: "Accounting and payroll software in development, built on open source. Not available to buy yet.",
     price: "In Development",
     href: "/business-software",
   },
@@ -117,7 +117,7 @@ const painPoints = [
   {
     Icon: MessageSquare,
     title: "Slow client response times",
-    desc: "Prospective clients wait hours for answers that intelligent systems could provide immediately.",
+    desc: "Prospective clients wait hours for answers to simple questions.",
   },
 ];
 
@@ -131,7 +131,7 @@ const packages = [
     features: [
       "Professional Next.js website",
       "Domain registration & setup",
-      "Cloudflare CDN + SSL",
+      "Cloudflare DNS + SSL certificate",
       "Google Business Profile",
       "Monthly hosting & support",
     ],
@@ -168,7 +168,7 @@ const packages = [
       "Priority technical support",
     ],
     featured: true,
-    badge: "Most Popular",
+    badge: "Recommended",
   },
   {
     name: "AI Workforce",
@@ -178,13 +178,13 @@ const packages = [
     monthlyLabel: "/mo",
     features: [
       "Everything in AI Business",
-      "Multiple autonomous AI agents",
+      "Several AI agents",
       "Custom system integrations",
-      "Dedicated engineering lead",
+      "One responsible contact person",
       "Full transformation roadmap",
     ],
     featured: false,
-    badge: "Enterprise",
+    badge: "Custom",
   },
 ];
 
@@ -226,7 +226,7 @@ export default function HomePage() {
             Sound familiar?
           </h2>
           <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto leading-relaxed">
-            Most growing businesses struggle with disconnected tools, manual admin, and delayed client responses. We solve these challenges with engineered systems.
+            Most growing businesses struggle with disconnected tools, manual admin, and delayed client responses. We help with websites and workflows that fit how you work.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {painPoints.map((p) => (
@@ -252,10 +252,10 @@ export default function HomePage() {
             Core Capabilities
           </p>
           <h2 className="text-center text-3xl sm:text-4xl font-bold text-slate-900 mb-3 tracking-tight">
-            Three pillars of modern business capability
+            What we do
           </h2>
           <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto leading-relaxed">
-            From production web infrastructure and autonomous AI workflows to integrated enterprise software, we provide the technical architecture growing businesses depend on.
+            Websites and hosting, workflow automation, and business software that is still in development.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {productOverview.map((p) => (
@@ -293,15 +293,15 @@ export default function HomePage() {
             The Qzenta Difference
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-[1.15] tracking-tight">
-            Direct access to the engineers building your systems.
-            <br className="hidden sm:block" /> No account managers, no junior handoffs, no administrative translation.
+            You deal directly with the person responsible for your system.
+            <br className="hidden sm:block" /> We use AI tools. A person reviews the work and is responsible for it.
           </h2>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             {[
-              "Boutique & direct access",
-              "Radical stack consistency",
-              "Structured milestone delivery",
-              "Total client ownership",
+              "Small and led by its founder",
+              "The same tools for every project",
+              "Work agreed in clear steps",
+              "You own your domain, code and data",
             ].map((badge) => (
               <span
                 key={badge}
@@ -324,7 +324,7 @@ export default function HomePage() {
             Transparent pricing for defined project scopes
           </h2>
           <p className="text-center text-sm text-slate-500 mb-10">
-            All prices exclude VAT. Johannesburg market rates.
+            Qzenta is not VAT registered. No VAT is charged.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -396,7 +396,7 @@ export default function HomePage() {
           </h2>
           <p className="text-sm text-slate-500 mb-8 leading-relaxed max-w-lg mx-auto">
             Tell us about your business and we&apos;ll identify where AI and automation
-            can save you time and grow your revenue.
+            could save you time.
           </p>
           <AssessmentForm />
         </div>
@@ -419,7 +419,7 @@ export default function HomePage() {
             Ready to build a quiet, reliable technology foundation?
           </h2>
           <p className="text-slate-400 mb-8 leading-relaxed text-base sm:text-lg">
-            Whether you need high-performance web infrastructure, custom workflow automation, or want to discuss our business software roadmap, we welcome a direct conversation.
+            Tell us what you need: a website, hosting, a workflow, or a question about the software we are developing.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link

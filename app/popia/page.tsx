@@ -19,7 +19,7 @@ export default function PopiaPage() {
           Protection of Personal Information Act (Act 4 of 2013) — how Qzenta (Pty) Ltd
           collects, uses, and protects your personal information.
         </p>
-        <p className="mt-2 text-sm text-onyx-500">Last updated: May 2026</p>
+        <p className="mt-2 text-sm text-onyx-500">Last updated: December 2026</p>
       </section>
 
       <section className="px-4 sm:px-6 lg:px-8 pb-24 max-w-3xl mx-auto">
@@ -79,10 +79,9 @@ export default function PopiaPage() {
             <h2 className="text-xl font-semibold text-onyx-50 mb-3">4. How we protect your information</h2>
             <p>
               We take reasonable technical and organisational steps to protect personal information
-              in our possession against loss, damage, or unauthorised access. All client credentials
-              and secrets are stored exclusively in environment variables — never in source code or
-              shared documents. Our infrastructure uses Cloudflare for DDoS protection and Vercel
-              for secure deployment.
+              in our possession against loss, damage, or unauthorised access. We keep client
+              credentials and secrets out of our source code. Our website is hosted on Vercel, and its
+              DNS is managed on Cloudflare.
             </p>
           </div>
 

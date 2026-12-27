@@ -11,11 +11,11 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: {
-    default: "Qzenta — AI-Native Business Technology, Software & Automation",
+    default: "Qzenta | Business Technology, Software & Automation",
     template: "%s | Qzenta",
   },
   description:
-    "Qzenta architects, deploys, and manages production digital infrastructure, intelligent autonomous workflows, and modern business applications for ambitious enterprises.",
+    "Websites, hosting, domains and workflow automation for growing businesses in South Africa. Accounting and payroll software in development.",
   metadataBase: new URL("https://www.qzenta.com"),
   icons: {
     icon: "/icon.svg",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     url: "https://www.qzenta.com",
     siteName: "Qzenta",
     description:
-      "AI-native business technology, software, and automation company. quietly excellent.",
+      "Business technology, software and automation. quietly excellent.",
   },
   twitter: {
     card: "summary_large_image",

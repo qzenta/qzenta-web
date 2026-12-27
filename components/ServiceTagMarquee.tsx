@@ -6,8 +6,8 @@ const tags = [
   "n8n workflows",
   "Integrations",
   "Business automation",
-  "Accounting technology (in development)",
-  "Payroll technology (in development)",
+  "Accounting software (in development)",
+  "Payroll software (in development)",
 ];
 
 export default function ServiceTagMarquee() {

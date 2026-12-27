@@ -5,9 +5,9 @@ import PageHero from "@/components/PageHero";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Solutions — Digital Infrastructure & Managed Tech Services",
+  title: "Solutions",
   description:
-    "Qzenta delivers production web development, domain and hosting management, tech infrastructure setup, and ongoing stewardship for South African enterprises.",
+    "Websites, domains, hosting, setup of business tools, and monthly maintenance for South African businesses.",
   openGraph: { url: "https://www.qzenta.com/solutions" },
 };
 
@@ -15,53 +15,53 @@ const services = [
   {
     number: "01",
     id: "web",
-    title: "Web Development & Edge Deployment",
-    summary: "Modern, performant web applications built for speed and long-term stability.",
+    title: "Web Development & Hosting",
+    summary: "Websites that are easy to update and maintain.",
     details: [
-      "Next.js with TypeScript — fast, SEO-optimized, and maintainable",
-      "Deployed on Vercel with automatic branch previews and instant rollback",
-      "Cloudflare CDN caching and DDoS mitigation on every deployment",
-      "Mobile-first, responsive engineering with high Core Web Vitals",
-      "Complete deployment documentation and repository ownership",
+      "Next.js with TypeScript, page titles, descriptions and a sitemap",
+      "Hosted on Vercel, with a preview link for every change and rollback to an earlier version",
+      "DNS on Cloudflare, SSL certificate included",
+      "Layouts for phone, tablet and desktop",
+      "Written handover notes, and the repository belongs to you",
     ],
   },
   {
     number: "02",
     id: "domains",
     title: "Domain & Hosting Management",
-    summary: "Your domain portfolio, DNS routing, and hosting handled end-to-end.",
+    summary: "Your domains, DNS and hosting looked after in one place.",
     details: [
       "Domain lifecycle management (.com, .co.za, and specialist TLDs)",
-      "DNS configuration and enterprise Cloudflare perimeter migration",
-      "SSL/TLS certificate automation and renewal monitoring",
-      "Subdomain routing and permanent HTTP redirect architecture",
-      "Zero-downtime DNS cutover and registrar migration management",
+      "DNS setup and moves to Cloudflare DNS",
+      "SSL/TLS certificates that renew automatically",
+      "Subdomains and permanent redirects",
+      "Planned moves between registrars and DNS providers",
     ],
   },
   {
     number: "03",
     id: "infrastructure",
     title: "Digital Infrastructure for Growing Businesses",
-    summary: "The foundational technology stack, engineered correctly from day one.",
+    summary: "The accounts and tools a growing business needs, set up properly.",
     details: [
-      "GitHub organisation architecture and repository structure",
+      "GitHub organisation and repositories",
       "Brevo transactional email routing and form submission pipelines",
       "MailerLite newsletter and subscriber segmentation infrastructure",
-      "Environment variable management and zero-leak secrets handling",
+      "Passwords and keys kept out of the source code",
       "Automated CI/CD delivery pipelines with Vercel and GitHub Actions",
     ],
   },
   {
     number: "04",
     id: "support",
-    title: "Ongoing Maintenance & Stewardship",
-    summary: "Your digital perimeter monitored and maintained month to month.",
+    title: "Ongoing Maintenance",
+    summary: "Your website and domains checked and maintained every month.",
     details: [
       "Dependency auditing, framework upgrades, and security patch management",
-      "Automated infrastructure monitoring and rapid incident mitigation",
-      "Performance benchmarking and Core Web Vitals optimization",
+      "Regular checks of the website, certificates and DNS",
+      "Page speed checks",
       "Technical copy, content updates, and schema maintenance",
-      "Monthly infrastructure health reporting and DNS oversight",
+      "A short monthly report",
     ],
   },
 ];
@@ -72,7 +72,7 @@ const industries = [
     number: "01",
     title: "Professional Services",
     tag: "Accountants · Tax Practitioners · Consultants",
-    desc: "Accounting practices, tax consultancies, and professional firms need digital infrastructure that reflects technical credibility. We engineer fast, search-optimized platforms with transactional communications and document inquiry workflows.",
+    desc: "Accounting practices, tax consultancies and professional firms need a clear website and a simple way for clients to get in touch. We build websites with contact forms and enquiry workflows.",
     cover: "https://images.unsplash.com/photo-1589666564459-93cdd3ab856a?auto=format&fit=crop&w=800&q=80",
   },
   {
@@ -80,7 +80,7 @@ const industries = [
     number: "02",
     title: "Property & Real Estate",
     tag: "Estate Agencies · Property Managers",
-    desc: "Commercial and residential property businesses depend on fast, high-trust digital platforms. We deploy reliable lead routing, Cloudflare DDoS defense, and domain management so your perimeter remains secure during high-traffic campaigns.",
+    desc: "Property businesses live from enquiries. We build property websites, send each enquiry to the right person, and look after domains and DNS.",
     cover: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=800&q=80",
   },
   {
@@ -88,7 +88,7 @@ const industries = [
     number: "03",
     title: "Technology & SaaS",
     tag: "Early-Stage Products · Software Teams",
-    desc: "Software companies need deployment pipelines that can move fast without breaking production. We configure GitHub organisations, CI/CD pipelines, authentication email flows, database connections, and staging environments.",
+    desc: "Software teams need a safe way to test and release changes. We set up GitHub organisations, automated builds, sign-in emails, database connections and staging environments.",
     cover: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80",
   },
   {
@@ -96,7 +96,7 @@ const industries = [
     number: "04",
     title: "NGOs & Non-Profits",
     tag: "Community Organisations · Advocacy Groups",
-    desc: "Mission-driven organisations require accessible, high-reliability infrastructure. We build community portals with transactional email integrations, member onboarding flows, and accessibility-first design.",
+    desc: "Community organisations need websites that members can use easily. We build sites with sign-up forms, newsletters and member emails.",
     cover: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
   },
   {
@@ -104,7 +104,7 @@ const industries = [
     number: "05",
     title: "Payroll & HR Services",
     tag: "Payroll Outsourcing · HR Consultancies",
-    desc: "Firms handling sensitive employee data need POPIA-compliant, tamper-evident digital systems. We architect secure web applications with encrypted data handling, professional email, and audit-ready records.",
+    desc: "Firms that handle employee data need care with access and records. We build websites and forms with encrypted connections, limited access and professional email.",
     cover: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80",
   },
 ];
@@ -112,23 +112,23 @@ const industries = [
 const processSteps = [
   {
     step: "Discovery & Audit",
-    desc: "We analyze your existing domains, DNS, hosting, and application requirements to define an exact architectural brief.",
+    desc: "We look at your domains, DNS, hosting and needs, and agree a written brief.",
   },
   {
     step: "Infrastructure Provisioning",
-    desc: "Repositories, edge environments, and security perimeters are provisioned before application code is deployed.",
+    desc: "We set up the repository, hosting and access before the build starts.",
   },
   {
-    step: "Engineering & Staging",
-    desc: "Development with continuous preview deployments. You verify functionality in a staging environment prior to cutover.",
+    step: "Build & Preview",
+    desc: "You get a preview link while we build, and check the site before it goes live.",
   },
   {
-    step: "Zero-Downtime Launch",
-    desc: "Cloudflare DNS cutover, automated SSL provisioning, and live verification across all endpoints.",
+    step: "Launch",
+    desc: "We switch the DNS, check the SSL certificate, and test every page on the live site.",
   },
   {
-    step: "Continuous Stewardship",
-    desc: "Routine dependency updates, monthly health reviews, and proactive infrastructure maintenance.",
+    step: "Maintenance",
+    desc: "Regular updates and a monthly check.",
   },
 ];
 
@@ -138,7 +138,7 @@ export default function SolutionsPage() {
       <PageHero
         eyebrow="Digital Infrastructure"
         title="Solutions"
-        sub="Production web development, domain lifecycle management, and cloud infrastructure engineered to run quietly and reliably."
+        sub="Websites, domains, hosting and the tools around them, built and looked after by one responsible person."
         image="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=80"
         imageAlt="Server infrastructure and modern data network"
         overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
@@ -154,7 +154,7 @@ export default function SolutionsPage() {
             Web and hosting infrastructure you never have to think about
           </h2>
           <p className="mt-3 text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
-            Good technology infrastructure operates quietly in the background. We build clean, maintainable systems on world-class platforms so your team can focus entirely on business execution.
+            Good technology works quietly in the background. We keep the setup simple, so that it is easy to maintain and to hand over.
           </p>
         </div>
 
@@ -197,10 +197,10 @@ export default function SolutionsPage() {
               Pillar 02: Intelligent Automation
             </span>
             <h3 className="text-xl font-bold text-onyx-50 mt-3 mb-2">
-              Looking for autonomous AI agents &amp; n8n workflow pipelines?
+              Looking for AI agents &amp; n8n workflows?
             </h3>
             <p className="text-xs sm:text-sm text-onyx-300 max-w-2xl leading-relaxed">
-              Explore our dedicated automation suite for lead triage, document generation, statutory compliance monitoring, and custom AI agents starting from R18,000.
+              See how we use workflows and AI agents for enquiries, documents and deadline reminders, starting from R18,000.
             </p>
           </div>
           <Link
@@ -224,7 +224,7 @@ export default function SolutionsPage() {
               Infrastructure tailored to your sector
             </h2>
             <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-              Reliable, security-conscious digital foundations engineered for South African commercial sectors.
+              What we build for different kinds of organisations in South Africa.
             </p>
           </div>
 
@@ -269,7 +269,7 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* Engineering Process */}
+      {/* Process */}
       <section className="px-4 sm:px-6 lg:px-8 py-20 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-12">
@@ -301,7 +301,7 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* Pricing / Engagement Baseline (Legacy R3,000 and R200-R300 deleted) */}
+      {/* Pricing */}
       <section className="px-4 sm:px-6 lg:px-8 py-16 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -312,7 +312,7 @@ export default function SolutionsPage() {
               Transparent service rates
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-onyx-500 dark:text-onyx-300">
-              Standardized baseline rates. Custom scopes quoted after technical discovery.
+              Starting prices. We quote larger work after a first conversation. Qzenta is not VAT registered. No VAT is charged.
             </p>
           </div>
 
@@ -325,19 +325,19 @@ export default function SolutionsPage() {
                 Starting at R8,500
               </p>
               <p className="mt-2 text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                Full Next.js web application build, Cloudflare CDN integration, domain configuration, and Brevo contact form handling.
+                Next.js website, Cloudflare DNS, domain setup, SSL certificate and a contact form through Brevo.
               </p>
             </div>
 
             <div className="bg-white dark:bg-onyx-800 rounded-xl p-8 border border-spring-500/40 shadow-[0_0_24px_rgba(2,245,161,0.08)]">
               <span className="text-xs font-bold uppercase tracking-wider text-spring-400 bg-spring-500/10 px-2.5 py-1 rounded">
-                Managed Hosting &amp; Stewardship
+                Managed Hosting &amp; Maintenance
               </span>
               <p className="text-3xl font-extrabold text-onyx-950 dark:text-onyx-50 mt-4">
                 Starting at R750<span className="text-base font-normal text-onyx-400">/mo</span>
               </p>
               <p className="mt-2 text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                Vercel edge hosting, uptime monitoring, automated SSL renewal, dependency auditing, and monthly infrastructure health reporting.
+                Hosting on Vercel, regular checks, SSL renewal, updates and a short monthly report.
               </p>
             </div>
           </div>
@@ -349,13 +349,13 @@ export default function SolutionsPage() {
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-onyx-50">Ready to build on a solid foundation?</h2>
           <p className="mt-3 text-onyx-300 text-sm sm:text-base max-w-md mx-auto">
-            Tell us about your digital infrastructure needs and we&apos;ll prepare an architectural recommendation.
+            Tell us what you need and we&apos;ll suggest a way to do it.
           </p>
           <Link
             href="/contact"
             className="mt-8 inline-block px-8 py-3.5 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors"
           >
-            Initiate Technical Inquiry
+            Get in Touch
           </Link>
         </div>
       </section>

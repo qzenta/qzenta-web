@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type FormState = "idle" | "loading" | "success";
+type FormState = "idle" | "loading" | "success" | "error";
 
 const industries = [
   "Accounting & Tax",
@@ -19,24 +19,26 @@ const industries = [
 
 export default function AssessmentForm() {
   const [state, setState] = useState<FormState>("idle");
-  const [form, setForm] = useState({ businessName: "", websiteUrl: "", industry: "" });
+  const [form, setForm] = useState({ businessName: "", email: "", websiteUrl: "", industry: "" });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setState("loading");
-    const webhook = process.env.NEXT_PUBLIC_N8N_ASSESSMENT_WEBHOOK;
-    if (webhook) {
-      try {
-        await fetch(webhook, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
-        });
-      } catch {
-        /* n8n will retry on its own schedule */
-      }
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.businessName,
+          email: form.email,
+          subject: "Assessment request",
+          message: `Website: ${form.websiteUrl || "not given"}\nIndustry: ${form.industry}`,
+        }),
+      });
+      setState(res.ok ? "success" : "error");
+    } catch {
+      setState("error");
     }
-    setState("success");
   };
 
   const inputClass =
@@ -50,8 +52,8 @@ export default function AssessmentForm() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="text-lg font-semibold text-slate-900 mb-2">Your report is being prepared</h3>
-        <p className="text-slate-500 text-sm">Our engineering team will review your details and follow up directly.</p>
+        <h3 className="text-lg font-semibold text-slate-900 mb-2">Thank you, we received your details</h3>
+        <p className="text-slate-500 text-sm">The person responsible will read them and reply by email.</p>
       </div>
     );
   }
@@ -71,6 +73,21 @@ export default function AssessmentForm() {
           placeholder="e.g. Acme Accounting"
           value={form.businessName}
           onChange={(e) => setForm((p) => ({ ...p, businessName: e.target.value }))}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="assessment-email" className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+          Email <span className="text-emerald-500">*</span>
+        </label>
+        <input
+          id="assessment-email"
+          type="email"
+          required
+          placeholder="you@company.com"
+          value={form.email}
+          onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
           className={inputClass}
         />
       </div>
@@ -105,12 +122,18 @@ export default function AssessmentForm() {
         </select>
       </div>
 
+      {state === "error" && (
+        <p role="alert" className="text-sm text-red-700">
+          Your request was not sent. Please try again, or write to info@qzenta.com.
+        </p>
+      )}
+
       <button
         type="submit"
         disabled={state === "loading"}
         className="w-full px-6 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors"
       >
-        {state === "loading" ? "Analysing..." : "Analyse My Business"}
+        {state === "loading" ? "Sending..." : "Request My Assessment"}
       </button>
     </form>
   );

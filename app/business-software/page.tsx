@@ -12,9 +12,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Business Software — Integrated SME Applications",
+  title: "Business Software in Development",
   description:
-    "Next-generation business software engineered for African enterprises. Featuring Qzenta Accounting and Qzenta Payroll, currently in active development.",
+    "Accounting and payroll software in development at Qzenta, built on open source including Frappe Framework, ERPNext and Frappe HR. In private testing, not available to buy.",
   openGraph: { url: "https://www.qzenta.com/business-software" },
 };
 
@@ -22,15 +22,15 @@ export default function BusinessSoftwarePage() {
   return (
     <>
       <PageHero
-        eyebrow="Business Software & Innovation"
-        title="Purpose-Built Business Software for the African Enterprise"
-        sub="We are engineering integrated software applications that replace fragmented legacy tools with unified, AI-native management platforms."
+        eyebrow="Business Software"
+        title="Accounting and payroll software, in development"
+        sub="For South African small businesses, built on open source. In private testing, not available to buy."
         image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=80"
         imageAlt="Modern software dashboard on computer monitor"
         overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
       />
 
-      {/* Engineering Notice / Transparency Banner */}
+      {/* State today */}
       <section className="px-4 sm:px-6 lg:px-8 pt-12 pb-4 max-w-7xl mx-auto">
         <div className="bg-spring-500/10 border border-spring-500/30 rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
@@ -40,12 +40,12 @@ export default function BusinessSoftwarePage() {
             <div>
               <div className="inline-flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider bg-spring-500 text-onyx-950 px-2 py-0.5 rounded">
-                  Engineering Notice
+                  State today
                 </span>
-                <span className="text-xs text-onyx-300 font-medium">Pre-Release Transparency</span>
+                <span className="text-xs text-onyx-300 font-medium">Not released</span>
               </div>
               <p className="text-sm text-onyx-200 leading-relaxed max-w-3xl">
-                The software products detailed below are currently in active engineering within Qzenta&apos;s development lab. They are not yet commercially released. Prospective users may register interest in early access and roadmap updates.
+                In private testing with synthetic data. Not available to buy, and not used for a real payroll. You can register your interest, and we will write to you when there is something to show.
               </p>
             </div>
           </div>
@@ -53,7 +53,7 @@ export default function BusinessSoftwarePage() {
             href="/products"
             className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-lg border border-spring-500/40 text-spring-400 hover:bg-spring-500/20 transition-colors whitespace-nowrap"
           >
-            View Product Roadmap
+            See what is planned
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -63,13 +63,22 @@ export default function BusinessSoftwarePage() {
       <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
-            Flagship Platforms in Development
+            Built on open source
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-onyx-950 dark:text-onyx-50">
-            Next-generation financial and operational technology
+            What it stands on, and what we add
           </h2>
           <p className="mt-4 text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
-            Engineered from first principles to bridge the gap between day-to-day operations and statutory compliance.
+            Our software builds on open source, including{" "}
+            <a href="https://github.com/frappe/frappe" target="_blank" rel="noopener noreferrer" className="font-semibold text-onyx-950 underline">Frappe Framework</a>{" "}
+            (MIT licence),{" "}
+            <a href="https://github.com/frappe/erpnext" target="_blank" rel="noopener noreferrer" className="font-semibold text-onyx-950 underline">ERPNext</a>{" "}
+            and{" "}
+            <a href="https://github.com/frappe/hrms" target="_blank" rel="noopener noreferrer" className="font-semibold text-onyx-950 underline">Frappe HR</a>{" "}
+            (both GNU GPL v3). The credit for that work belongs to its authors and contributors. Qzenta adds controls, testing, setup and support.
+          </p>
+          <p className="mt-3 text-xs text-onyx-500">
+            Qzenta is independent and not affiliated with Frappe Technologies.
           </p>
         </div>
 
@@ -85,7 +94,7 @@ export default function BusinessSoftwarePage() {
                   <Calculator className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-wider text-spring-400 bg-spring-500/10 border border-spring-500/30 px-3 py-1 rounded-full">
-                  In Active Development
+                  In private testing
                 </span>
               </div>
 
@@ -93,29 +102,29 @@ export default function BusinessSoftwarePage() {
                 Qzenta Accounting
               </h3>
               <p className="text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed mb-6">
-                Qzenta Accounting is an AI-native financial ledger and management platform currently in active engineering. Designed specifically around South African tax frameworks, multi-currency reporting, and automated reconciliation, it represents the future of SME financial technology. Currently undergoing private technical validation; not commercially available.
+                Accounting software for South African small businesses, built on ERPNext and the Frappe Framework. In private testing with synthetic data. Not available to buy.
               </p>
 
               <div className="space-y-3 mb-8">
                 <h4 className="text-xs font-semibold text-onyx-950 dark:text-onyx-100 uppercase tracking-wide">
-                  Architectural Highlights
+                  Planned
                 </h4>
                 <ul className="space-y-2 text-xs text-onyx-500 dark:text-onyx-300">
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-spring-500 mt-1.5 shrink-0" />
-                    <span>Automated bank feed ingestion and invoice reconciliation engine</span>
+                    <span>Import of bank statements, matched to invoices and payments</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-spring-500 mt-1.5 shrink-0" />
-                    <span>Native AI ledger auditing to surface discrepancies before tax submissions</span>
+                    <span>AI-assisted checks that point out unusual entries for a person to review</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-spring-500 mt-1.5 shrink-0" />
-                    <span>Built-in SARS VAT201 preparation and audit-trail logging</span>
+                    <span>VAT201 figures prepared for a person to check, with a record of changes</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-spring-500 mt-1.5 shrink-0" />
-                    <span>Multi-tenant architecture with encrypted data isolation</span>
+                    <span>Separate access for each company&apos;s books</span>
                   </li>
                 </ul>
               </div>
@@ -143,7 +152,7 @@ export default function BusinessSoftwarePage() {
                   <Users className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-wider text-spring-400 bg-spring-500/10 border border-spring-500/30 px-3 py-1 rounded-full">
-                  In Active Development
+                  In private testing
                 </span>
               </div>
 
@@ -151,29 +160,29 @@ export default function BusinessSoftwarePage() {
                 Qzenta Payroll &amp; HR
               </h3>
               <p className="text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed mb-6">
-                Qzenta Payroll is a modern payroll, PAYE compliance, and employee administration system being developed to streamline statutory reporting and compensation management for African businesses. Built to natively integrate with Qzenta Accounting upon release. Currently in private development.
+                Payroll software for South African employers, built on Frappe HR and ERPNext. In private testing with synthetic data. Not available to buy, and not used for a real payroll.
               </p>
 
               <div className="space-y-3 mb-8">
                 <h4 className="text-xs font-semibold text-onyx-950 dark:text-onyx-100 uppercase tracking-wide">
-                  Architectural Highlights
+                  Planned
                 </h4>
                 <ul className="space-y-2 text-xs text-onyx-500 dark:text-onyx-300">
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-spring-500 mt-1.5 shrink-0" />
-                    <span>Statutory EMP201 monthly calculation and automated reconciliation</span>
+                    <span>PAYE, UIF and SDL calculation, and figures for the monthly EMP201</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-spring-500 mt-1.5 shrink-0" />
-                    <span>POPIA-compliant digital employee records and payslip distribution</span>
+                    <span>Payslips and employee records, with access limited by role and company</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-spring-500 mt-1.5 shrink-0" />
-                    <span>Direct integration with Qzenta Accounting for synchronized payroll journals</span>
+                    <span>Payroll journals posted to Qzenta Accounting</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-spring-500 mt-1.5 shrink-0" />
-                    <span>UIF, SDL, and ETI tracking with audit-ready reporting</span>
+                    <span>ETI calculation and year-end reports</span>
                   </li>
                 </ul>
               </div>
@@ -192,18 +201,18 @@ export default function BusinessSoftwarePage() {
         </div>
       </section>
 
-      {/* Modern SME Architecture Principles */}
+      {/* Approach */}
       <section className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
-              Engineering Principles
+              Our approach
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              Why we build proprietary business software
+              How we approach it
             </h2>
             <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-              African businesses have long been forced to stitch together foreign tools that ignore local compliance and operational realities.
+              Many small businesses keep accounting, payroll and reports in separate tools. We want them to work from one set of records.
             </p>
           </div>
 
@@ -213,10 +222,10 @@ export default function BusinessSoftwarePage() {
                 <Layers className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-onyx-950 dark:text-onyx-50 text-base mb-2">
-                Unified Data Architecture
+                One set of records
               </h3>
               <p className="text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                Operations, invoicing, payroll, and reporting exist in one synchronized environment. No manual CSV imports, no sync latency, and no duplicate data entry.
+                Planned: invoicing, payroll and reports in one system, with less copying between tools.
               </p>
             </div>
 
@@ -225,10 +234,10 @@ export default function BusinessSoftwarePage() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-onyx-950 dark:text-onyx-50 text-base mb-2">
-                Statutory Compliance First
+                South African rules
               </h3>
               <p className="text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                Purpose-built around South African regulatory frameworks: VAT, PAYE, EMP201, CIPC annual returns, and POPIA data protection guidelines.
+                Planned around VAT, PAYE, EMP201 and POPIA. A person checks the figures before they are used.
               </p>
             </div>
 
@@ -237,10 +246,10 @@ export default function BusinessSoftwarePage() {
                 <Cpu className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-onyx-950 dark:text-onyx-50 text-base mb-2">
-                Native AI Intelligence
+                AI under human review
               </h3>
               <p className="text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                AI is not bolted on as a novelty chatbot. It powers predictive cashflow modeling, automated transaction categorization, and proactive compliance warnings.
+                We use AI tools in development. Help with sorting transactions, cash flow forecasts and reminders is planned. A person stays responsible and reviews the results.
               </p>
             </div>
           </div>
@@ -254,7 +263,7 @@ export default function BusinessSoftwarePage() {
             Register interest in early access
           </h2>
           <p className="text-onyx-300 text-sm sm:text-base mb-8 leading-relaxed">
-            Register interest in early access and roadmap updates for upcoming software releases.
+            We will write to you when there is something to show. There is no release date yet.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
@@ -268,7 +277,7 @@ export default function BusinessSoftwarePage() {
               href="/products"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg border border-onyx-700 hover:border-spring-500/40 text-onyx-200 font-semibold text-sm transition-colors"
             >
-              View Full Product Roadmap
+              Products in development
             </Link>
           </div>
         </div>

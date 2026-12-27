@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "AI & Automation — Intelligent Agents & Business Workflows",
+  title: "AI & Automation",
   description:
-    "Autonomous AI agents and orchestrated n8n workflows that eliminate operational bottlenecks, capture every lead, and automate administrative tasks.",
+    "AI agents and n8n workflows that connect your tools and take over repetitive admin, with human review.",
   openGraph: { url: "https://www.qzenta.com/ai-automation" },
 };
 
@@ -25,13 +25,13 @@ const agents = [
   {
     Icon: PhoneIncoming,
     name: "AI Reception & Lead Triage",
-    desc: "Ingests incoming enquiries from web forms and WhatsApp, categorises intent, qualifies prospective clients, and routes directly to the right team member.",
-    badge: "Operational Agent",
+    desc: "Reads enquiries from web forms and WhatsApp, sorts them by topic, and passes them to the right person.",
+    badge: "Enquiries",
   },
   {
     Icon: FileText,
     name: "Automated Proposal Generation",
-    desc: "Compiles enquiry data into branded, accurate project scopes, estimates, and proposal drafts within minutes of initial contact.",
+    desc: "Turns the details of an enquiry into a draft scope, estimate or proposal for you to check and send.",
     badge: "Workflow Pipeline",
   },
   {
@@ -43,35 +43,35 @@ const agents = [
   {
     Icon: Headphones,
     name: "AI Support & Knowledge Base",
-    desc: "Answers customer enquiries using your verified documentation and product manuals — accurate, instant, and consistent.",
+    desc: "Answers customer questions from your own documents, and hands over to a person when it is not sure.",
   },
   {
     Icon: Bot,
     name: "Bespoke Custom Agents",
-    desc: "Engineered around your existing software and operational logic. Designed, tested, and deployed for your exact operational requirements.",
-    badge: "Custom Architecture",
+    desc: "Built around the software you already use, and tested with you before it goes live.",
+    badge: "Custom",
   },
 ];
 
 const workflowPillars = [
   {
     Icon: GitBranch,
-    title: "n8n Orchestration Pipelines",
-    desc: "Self-hosted or cloud-managed workflow engines that ensure reliable data delivery, logging, and error alerting across all operational tools.",
+    title: "n8n workflows",
+    desc: "Self-hosted or cloud n8n, with a log of each run and an alert when a step fails.",
     points: [
       "Multi-system synchronization (CRMs, databases, email, WhatsApp)",
-      "Webhook-driven triggers and idempotent data queues",
-      "Deterministic execution paths with zero unmonitored scripts",
+      "Started by a form, a message or a schedule",
+      "Fixed steps, with errors logged and reported",
     ],
   },
   {
     Icon: Lock,
-    title: "Enterprise Guardrails & Human-in-the-Loop",
-    desc: "Every automation is engineered with strict boundaries, data privacy protections, and manual review checkpoints where required.",
+    title: "Limits and human review",
+    desc: "We agree with you what an automation may do on its own and where a person must check first.",
     points: [
-      "No uncontrolled LLM outputs sent directly to clients without rules",
-      "POPIA-aligned data handling with encrypted credential storage",
-      "Instant manual override and fallback procedures",
+      "AI text goes to your clients only under rules you have agreed",
+      "Credentials stored encrypted, and only the data the task needs",
+      "A manual way to stop it and carry on by hand",
     ],
   },
 ];
@@ -81,8 +81,8 @@ export default function AIAutomationPage() {
     <>
       <PageHero
         eyebrow="Intelligent Automation"
-        title="Autonomous AI Agents & Business Workflows"
-        sub="Qzenta designs and deploys autonomous AI agents and intelligent process automations that eliminate administrative drag and scale operational throughput without expanding headcount."
+        title="AI Agents & Business Workflows"
+        sub="We connect your tools with workflows and AI agents, so that repetitive admin takes less of your time. A person stays responsible and reviews the results."
         image="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80"
         imageAlt="Microchip circuit board and automated technology"
         overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
@@ -92,13 +92,13 @@ export default function AIAutomationPage() {
       <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-3">
-            Operational Engineering
+            How it works
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-onyx-950 dark:text-onyx-50 tracking-tight leading-tight">
             Systems that handle the work between your applications.
           </h2>
           <p className="mt-5 text-base sm:text-lg text-onyx-500 dark:text-onyx-300 leading-relaxed">
-            Automation fails when it is built on brittle point-to-point scripts. Qzenta architects resilient workflow pipelines that connect your existing applications. Utilizing robust orchestration engines including n8n alongside modern LLM architectures, we build production workflows for automated lead qualification, intelligent enquiry routing, dynamic proposal generation, and cross-system data synchronization.
+            Much office work is copying details from one tool to another. We use n8n and AI models to connect the applications you already have: sorting enquiries, preparing proposal drafts, and keeping records in step between systems.
           </p>
         </div>
       </section>
@@ -145,7 +145,7 @@ export default function AIAutomationPage() {
                     href="/contact"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-spring-500 dark:text-spring-400 hover:text-spring-600 transition-colors"
                   >
-                    Deploy this agent
+                    Ask about this
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -160,13 +160,13 @@ export default function AIAutomationPage() {
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-12">
             <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
-              Workflow Architecture
+              Workflows
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              n8n orchestration pipelines &amp; secure integration
+              n8n workflows between your tools
             </h2>
             <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-              Workflow pipelines starting from R18,000. Custom multi-agent systems and high-throughput enterprise pipelines scoped on request.
+              Workflows starting from R18,000. Larger setups are quoted on request.
             </p>
           </div>
 
@@ -209,7 +209,7 @@ export default function AIAutomationPage() {
             Identify your automation opportunities
           </h2>
           <p className="text-sm text-onyx-500 dark:text-onyx-300 mb-8 leading-relaxed max-w-lg mx-auto">
-            Tell us about your business and we&apos;ll identify where AI agents and n8n workflows can eliminate manual bottlenecks and scale throughput.
+            Tell us about your business and we&apos;ll look at where AI agents and n8n workflows could save you time.
           </p>
           <AssessmentForm />
         </div>
@@ -219,16 +219,16 @@ export default function AIAutomationPage() {
       <section className="px-4 sm:px-6 lg:px-8 py-16 bg-onyx-950 border-t border-onyx-800 text-center">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-onyx-50 mb-4">
-            Ready to deploy intelligent automation?
+            Is there a task you would like to hand over?
           </h2>
           <p className="text-onyx-300 text-sm sm:text-base mb-8 leading-relaxed">
-            Direct access to the engineers building your systems. No account managers, no junior handoffs.
+            You deal directly with the person responsible for your system.
           </p>
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors"
           >
-            Initiate Technical Inquiry
+            Get in Touch
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

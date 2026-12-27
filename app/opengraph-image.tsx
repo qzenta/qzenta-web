@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Qzenta — quietly excellent · AI-Native Business Technology, Software & Automation";
+export const alt = "Qzenta, quietly excellent. Websites, automation and business software";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -103,8 +103,8 @@ export default function OgImage() {
             maxWidth: "900px",
           }}
         >
-          AI-Native Business Technology for{" "}
-          <span style={{ color: "#BAFA38" }}>Ambitious</span> Enterprises
+          Websites, automation and{" "}
+          <span style={{ color: "#BAFA38" }}>business software</span>
         </div>
 
         {/* Tagline */}

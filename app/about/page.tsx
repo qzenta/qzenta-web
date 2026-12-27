@@ -5,9 +5,9 @@ import Image from "next/image";
 import { ArrowRight, Code2, ShieldCheck, HeartHandshake, Eye } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Qzenta — Quietly Excellent Business Technology",
+  title: "About",
   description:
-    "Qzenta is an AI-native business technology, software, and automation company based in Johannesburg, South Africa. Registered with CIPC 22 May 2026.",
+    "Qzenta is a small technology company in Johannesburg, South Africa, led by its founder. Websites, hosting, automation and business software in development. Registered with CIPC 22 May 2026.",
   openGraph: { url: "https://www.qzenta.com/about" },
 };
 
@@ -15,43 +15,43 @@ const values = [
   {
     Icon: ShieldCheck,
     title: "Ownership",
-    desc: "We treat every project as if it were our own. Domains get renewed. SSL certificates don't expire. Deployments are rigorously verified before handoff.",
+    desc: "We treat every project as if it were our own. We track domain renewals and certificates, and check each change before handover.",
   },
   {
     Icon: Code2,
     title: "Simplicity",
-    desc: "The best infrastructure is infrastructure you never have to think about. We favour clean, maintainable setups over fragile, over-engineered complexity.",
+    desc: "We prefer simple setups that are easy to maintain.",
   },
   {
     Icon: Eye,
     title: "Transparency",
-    desc: "Every project repository is fully documented. You retain administrative keys and custody of all domains, repositories, and configurations.",
+    desc: "You keep the admin access to your domains, repositories and settings, and you get written notes on how things are set up.",
   },
   {
     Icon: HeartHandshake,
     title: "Longevity",
-    desc: "We engineer for the long term. Architectural choices are made for security, maintainability, and audit-readiness — not fleeting trends.",
+    desc: "We choose tools that will still be easy to maintain in a few years, not what is in fashion.",
   },
 ];
 
 const stack = [
   { name: "Next.js", role: "Web Application Framework" },
-  { name: "Vercel", role: "Edge Deployment & Hosting" },
-  { name: "Cloudflare", role: "DNS, CDN & DDoS Security" },
+  { name: "Vercel", role: "Hosting" },
+  { name: "Cloudflare", role: "DNS" },
   { name: "GitHub", role: "Source Control & CI/CD" },
   { name: "Brevo", role: "Transactional Communications" },
-  { name: "n8n", role: "Workflow Orchestration" },
+  { name: "n8n", role: "Workflows" },
 ];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Entity & Philosophy"
+        eyebrow="Who we are"
         title="About Qzenta"
-        sub="AI-native business technology, software and automation. Built in South Africa, engineered to run quietly and reliably."
+        sub="A small technology company in South Africa, led by its founder."
         image="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Team collaboration and technical architecture planning"
+        imageAlt="Two people shaking hands"
         overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
       />
 
@@ -60,22 +60,22 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div>
             <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-3">
-              Founding Mandate
+              How it started
             </p>
             <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50 mb-6 leading-tight">
-              A dedicated home for mission-critical business technology
+              One place for websites, hosting and automation
             </h2>
             <p className="text-onyx-500 dark:text-onyx-200 text-base sm:text-lg leading-relaxed">
-              Qzenta (Pty) Ltd was established in May 2026 (CIPC Registered 22 May 2026) under the leadership of Director Daniel Amoah as a dedicated technology entity. We architect and manage digital infrastructure, automated workflows, and business software for businesses and for Qzenta group projects (including Sikatrix, TiqBooks, Erga, and GDSA).
+              Qzenta (Pty) Ltd was established in May 2026 (CIPC Registered 22 May 2026) under the leadership of Director Daniel Amoah as a technology company. We build and look after websites, hosting and automated workflows for businesses and for group projects.
             </p>
             <p className="mt-4 text-onyx-500 dark:text-onyx-300 text-sm leading-relaxed">
-              The founding logic was clear: digital infrastructure deserves focused engineering attention. Managing domains, edge hosting, transactional email pipelines, and autonomous workflows as a side function creates compounding operational risk. Qzenta provides dedicated architecture, rigorous governance, and continuous stewardship.
+              The reason was simple: domains, hosting, email and workflows need regular attention, and in a small business they are often nobody&apos;s job. We make them ours.
             </p>
             <p className="mt-4 text-onyx-500 dark:text-onyx-300 text-sm leading-relaxed">
-              We operate at a boutique scale by design. By maintaining a deliberate, capped number of active client engagements, our senior builders remain directly accessible to business owners and technical leaders. No layers of account executives, no junior handoffs, and no ticket queues.
+              Qzenta is small and led by its founder. You deal directly with the person responsible for your system. We use AI tools in our work. A person reviews the results and is responsible for them.
             </p>
             <p className="mt-4 text-onyx-500 dark:text-onyx-300 text-sm leading-relaxed">
-              Alongside operational services, Qzenta actively develops proprietary business software for African enterprises. Flagship platforms — including <strong>Qzenta Accounting</strong> and <strong>Qzenta Payroll</strong> — are currently in active engineering within our lab, undergoing technical validation prior to commercial release.
+              We are also developing accounting and payroll software, <strong>Qzenta Accounting</strong> and <strong>Qzenta Payroll</strong>. It builds on open source, including Frappe Framework, ERPNext and Frappe HR. It is in private testing with synthetic data and not available to buy.
             </p>
           </div>
 
@@ -106,7 +106,7 @@ export default function AboutPage() {
         <div className="relative h-48 sm:h-64 rounded-2xl overflow-hidden border border-onyx-100 dark:border-onyx-700">
           <Image
             src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=1400&q=80"
-            alt="Johannesburg city skyline — Qzenta's headquarters"
+            alt="City skyline"
             fill
             className="object-cover"
             sizes="100vw"
@@ -114,10 +114,10 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-[#0C2228]/65" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
             <p className="text-onyx-50 text-xl sm:text-2xl font-bold tracking-wide">
-              Headquartered in Johannesburg, South Africa
+              Based in Johannesburg, South Africa
             </p>
             <p className="mt-1 text-xs sm:text-sm text-onyx-300">
-              Registered with CIPC, 22 May 2026 &middot; Based in Johannesburg, South Africa
+              Registered with CIPC, 22 May 2026
             </p>
           </div>
         </div>
@@ -131,7 +131,7 @@ export default function AboutPage() {
               Operating Philosophy
             </p>
             <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              The principles behind every deployment
+              What we hold to
             </h2>
           </div>
 
@@ -160,10 +160,10 @@ export default function AboutPage() {
               Tooling Standards
             </p>
             <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              Radical Stack Consistency
+              The same tools for every project
             </h2>
             <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-              We deploy the same enterprise-grade foundation across every engagement. Zero knowledge silos, faster incident mitigation, and complete operational predictability.
+              We use the same tools for every project. That makes each system easier to maintain and to hand over.
             </p>
           </div>
 
@@ -185,7 +185,7 @@ export default function AboutPage() {
       <section className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-950 border-t border-onyx-800 text-center">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-onyx-50 mb-4">
-            Work directly with our engineering team
+            Talk to the person responsible
           </h2>
           <p className="text-onyx-300 text-sm sm:text-base max-w-md mx-auto mb-8 leading-relaxed">
             If you value systems that run reliably, quietly, and without drama, let&apos;s discuss your technology requirements.

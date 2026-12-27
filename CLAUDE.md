@@ -1,41 +1,29 @@
-# Qzenta — CC Master Context
-> Read this file fully before doing anything. Never ask questions covered here.
+# Qzenta website: notes for coding agents
 
-## Entity
-- IT holding company — infrastructure services to Sikatrix, TiqBooks, Erga, GDSA + external clients
-- CIPC Registered: 22 May 2026
-- Director: Daniel Amoah
-- Tagline: Quietly Excellent
-- NOT an accounting firm
+> Read this file and AGENTS.md before you change anything.
 
-## Tech Stack
-- Framework: Next.js + Tailwind CSS 4 + TypeScript + Geist font
-- Deployment: Vercel
-- DNS: Cloudflare (DNS only — .co.za remains on Axxess)
-- Brand: Slate + Emerald (#10b981)
-- Logo: Geometric Q mark in emerald on navy with speed lines
-- GitHub: github.com/qzenta (org live, repos transferred)
-- Email: Brevo (transactional) + Mailerlite (marketing)
-- Routes: 11 live on Vercel
+## What this is
+- The website of Qzenta (Pty) Ltd, www.qzenta.com
+- Slogan: quietly excellent (always lowercase)
+- Qzenta is not VAT registered. Do not write "excluding VAT".
 
-## Confirmed — Never Ask Again
-- Website is LIVE at www.qzenta.com
-- CIPC registered 22 May 2026
-- GitHub org is live — repos transferred
-- Cloudflare DNS only — not proxy
-- .co.za domains stay on Axxess — cannot transfer to Cloudflare Registrar
-- OCI Oracle Cloud deferred — not in use
+## Tech stack
+- Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Geist font
+- Hosted on Vercel. A merge to `master` goes live, every branch gets a preview.
+- Forms send through `app/api/contact/route.ts` with the Brevo API
 
-## Known Issues
-- Contact form broken — BREVO_API_KEY missing in Vercel environment variables
+## Brand
+- Colours are defined in `app/globals.css`: Spring Green (`#02F5A1`) and Deep Onyx (`#07191E`)
+- Logo: the wordmark "qzenta" with a lime square (`#BAFA38`). Files are in `public/brand/`.
 
-## Notion Master Status
-- Always fetch before starting: https://www.notion.so/36e8e3e04cde81d2a8bef6fa632e0c9d
+## Wording
+- Claim only what is true today and can be shown. No invented numbers, clients or quotes.
+- Qzenta Accounting and Qzenta Payroll: in private testing with synthetic data, not available to buy, not used for a real payroll. No release dates.
+- They build on open source. Credit Frappe Framework (MIT), ERPNext and Frappe HR (both GNU GPL v3).
+- Show a client project only with the client's written permission.
 
-## Do Not Touch
-- Any working Vercel deployment configuration
-- Cloudflare DNS records
-- Existing routes unless explicitly in scope
+## Do not touch without the owner's approval
+- Vercel settings, DNS records, existing routes, prices
 
 ## Working Principles
 - **Read before you write** — always read the relevant files before making changes; never assume structure from memory

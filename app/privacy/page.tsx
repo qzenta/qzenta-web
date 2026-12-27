@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       </Link>
 
       <h1 className="text-3xl font-bold text-onyx-50 mb-2">Privacy Policy</h1>
-      <p className="text-sm text-onyx-500 mb-8">Last updated: May 2026</p>
+      <p className="text-sm text-onyx-500 mb-8">Last updated: December 2026</p>
 
       <div className="space-y-6 text-onyx-500 text-sm leading-relaxed">
         <p>
@@ -31,18 +31,21 @@ export default function PrivacyPage() {
         <div>
           <h2 className="text-onyx-50 font-semibold mb-2">Information we collect</h2>
           <p>
-            When you submit the contact form on this website, we collect your name, email address,
-            and any information you include in your message. We do not collect any data automatically
-            beyond standard server logs.
+            When you submit a form on this website, we collect your name or business name, your email
+            address, and any information you include. The website also uses Google Analytics and
+            Microsoft Clarity to understand how visitors use it. They set cookies and collect usage data
+            such as pages visited, clicks, scrolling and device type. Our hosting provider keeps
+            standard server logs.
           </p>
         </div>
 
         <div>
           <h2 className="text-onyx-50 font-semibold mb-2">How we use your information</h2>
           <p>
-            Information submitted through our contact form is used solely to respond to your enquiry.
+            Information submitted through our forms is used solely to respond to your enquiry.
             We do not sell, share, or transfer your personal information to third parties, except as
-            required to deliver our services (e.g., email delivery via Brevo).
+            required to deliver our services (e.g., email delivery via Brevo) and for the website statistics
+            described above.
           </p>
         </div>
 
