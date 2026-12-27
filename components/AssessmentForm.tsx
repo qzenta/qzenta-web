@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useFormGuard } from "@/components/FormGuard";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
@@ -20,10 +21,13 @@ const industries = [
 export default function AssessmentForm() {
   const [state, setState] = useState<FormState>("idle");
   const [form, setForm] = useState({ businessName: "", email: "", websiteUrl: "", industry: "" });
+  const [errorMsg, setErrorMsg] = useState("");
+  const guard = useFormGuard();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setState("loading");
+    setErrorMsg("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -33,11 +37,18 @@ export default function AssessmentForm() {
           email: form.email,
           subject: "Assessment request",
           message: `Website: ${form.websiteUrl || "not given"}\nIndustry: ${form.industry}`,
+          ...guard.values(),
         }),
       });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setErrorMsg(typeof data.error === "string" ? data.error : "");
+      }
       setState(res.ok ? "success" : "error");
     } catch {
       setState("error");
+    } finally {
+      guard.restart();
     }
   };
 
@@ -125,9 +136,11 @@ export default function AssessmentForm() {
         </select>
       </div>
 
+      {guard.fields}
+
       {state === "error" && (
         <p role="alert" className="text-sm text-red-700">
-          Your request was not sent. Please try again, or write to info@qzenta.com.
+          {errorMsg || "Your request was not sent. Please try again, or write to info@qzenta.com."}
         </p>
       )}
 

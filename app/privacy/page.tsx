@@ -1,3 +1,4 @@
+import { turnstileIsOn } from "@/lib/formChecks";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
@@ -37,6 +38,12 @@ export default function PrivacyPage() {
             Microsoft Clarity to understand how visitors use it. They set cookies and collect usage data
             such as pages visited, clicks, scrolling and device type. Our hosting provider keeps
             standard server logs.
+          </p>
+          <p className="mt-3">
+            To keep out automated messages, the forms count how many messages come from one IP address
+            within 15 minutes. We do not save this count.
+            {turnstileIsOn() &&
+              " The forms also use Cloudflare Turnstile, which looks at technical data from your browser to tell people from automated programs."}
           </p>
         </div>
 
