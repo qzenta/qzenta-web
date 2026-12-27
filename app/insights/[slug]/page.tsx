@@ -53,7 +53,7 @@ export default async function InsightPostPage(props: PageProps<"/insights/[slug]
 
   return (
     <>
-      <section className="px-4 sm:px-6 lg:px-8 pt-20 pb-8 max-w-[84rem] mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 pt-20 pb-8 max-w-3xl mx-auto">
         <Link
           href="/insights"
           className="inline-flex items-center gap-1.5 text-sm text-onyx-500 dark:text-onyx-300 hover:text-onyx-950 dark:hover:text-onyx-50 transition-colors mb-8"
