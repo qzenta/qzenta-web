@@ -25,6 +25,8 @@ Copy `.env.local` and fill in your values:
 |---|---|
 | `BREVO_API_KEY` | Brevo API key — get from app.brevo.com → Settings → API Keys |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp number in international format, no spaces (e.g. `27821234567`) |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Optional. Site key of the Cloudflare Turnstile widget for the forms |
+| `TURNSTILE_SECRET_KEY` | Optional. Secret key of the same widget. Turnstile is off until both keys are set |
 
 ---
 

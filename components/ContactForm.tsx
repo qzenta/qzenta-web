@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useFormGuard } from "@/components/FormGuard";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
@@ -9,6 +10,7 @@ export default function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [errorMsg, setErrorMsg] = useState("");
   const [sentTo, setSentTo] = useState("");
+  const guard = useFormGuard();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -23,7 +25,7 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, ...guard.values() }),
       });
 
       if (!res.ok) {
@@ -37,6 +39,8 @@ export default function ContactForm() {
     } catch (err) {
       setState("error");
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
+    } finally {
+      guard.restart();
     }
   };
 
@@ -134,6 +138,8 @@ export default function ContactForm() {
           className={inputClass + " resize-none"}
         />
       </div>
+
+      {guard.fields}
 
       {state === "error" && (
         <p role="alert" className="text-sm text-red-700">{errorMsg}</p>
