@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import AssessmentForm from "@/components/AssessmentForm";
@@ -14,12 +14,12 @@ import {
   Headphones,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "AI & Automation",
   description:
     "AI agents and n8n workflows that connect your tools and take over repetitive admin, with human review.",
-  openGraph: { url: "https://www.qzenta.com/ai-automation" },
-};
+  path: "/ai-automation",
+});
 
 const agents = [
   {
@@ -91,7 +91,7 @@ export default function AIAutomationPage() {
       {/* Narrative Section */}
       <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-3">
+          <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
             How it works
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-onyx-950 dark:text-onyx-50 tracking-tight leading-tight">
@@ -108,14 +108,14 @@ export default function AIAutomationPage() {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
-              <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
+              <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
                 Specialized Agents
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950 dark:text-onyx-50">
                 AI agents built for specific business functions
               </h2>
             </div>
-            <p className="mt-3 md:mt-0 text-sm font-semibold text-spring-500 dark:text-spring-400">
+            <p className="mt-3 md:mt-0 text-sm font-semibold text-spring-800 dark:text-spring-400">
               Starting from R35,000 once-off
             </p>
           </div>
@@ -127,7 +127,7 @@ export default function AIAutomationPage() {
                 className="bg-white dark:bg-onyx-800 rounded-xl p-7 border border-onyx-100 dark:border-onyx-700 hover:border-spring-500/40 hover:shadow-[0_0_24px_rgba(2,245,161,0.08)] transition-all flex flex-col"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <div className="w-11 h-11 rounded-lg bg-spring-500/10 border border-spring-500/25 flex items-center justify-center text-spring-500 dark:text-spring-400">
+                  <div className="w-11 h-11 rounded-lg bg-spring-500/10 border border-spring-500/25 flex items-center justify-center text-spring-800 dark:text-spring-400">
                     <agent.Icon className="w-5 h-5" />
                   </div>
                   {agent.badge && (
@@ -145,7 +145,7 @@ export default function AIAutomationPage() {
                 <div className="mt-6 pt-4 border-t border-onyx-100 dark:border-onyx-700 flex items-center justify-between">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-spring-500 dark:text-spring-400 hover:text-spring-600 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-spring-800 dark:text-spring-400 hover:text-onyx-950 transition-colors"
                   >
                     Ask about this
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -161,7 +161,7 @@ export default function AIAutomationPage() {
       <section id="workflows" className="px-4 sm:px-6 lg:px-8 py-20 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-12">
-            <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
+            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
               Workflows
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950 dark:text-onyx-50">
@@ -178,7 +178,7 @@ export default function AIAutomationPage() {
                 key={pillar.title}
                 className="bg-white dark:bg-onyx-800 rounded-xl p-8 border border-onyx-100 dark:border-onyx-700"
               >
-                <div className="w-12 h-12 rounded-xl bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-spring-500 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-spring-800 mb-6">
                   <pillar.Icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-onyx-950 dark:text-onyx-50 mb-3">
@@ -190,7 +190,7 @@ export default function AIAutomationPage() {
                 <ul className="space-y-3">
                   {pillar.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5 text-xs text-onyx-500 dark:text-onyx-300">
-                      <Check className="w-4 h-4 text-spring-500 shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-spring-800 shrink-0 mt-0.5" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -204,7 +204,7 @@ export default function AIAutomationPage() {
       {/* Interactive Assessment Funnel */}
       <section id="assessment" className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-3">
+          <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
             Automation Audit
           </p>
           <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50 mb-3">

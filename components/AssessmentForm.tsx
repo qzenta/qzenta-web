@@ -42,11 +42,11 @@ export default function AssessmentForm() {
   };
 
   const inputClass =
-    "w-full border border-slate-200 rounded-lg px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent bg-white transition-shadow";
+    "w-full border border-slate-400 rounded-lg px-4 py-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-transparent bg-white transition-shadow";
 
   if (state === "success") {
     return (
-      <div className="bg-white rounded-xl border border-emerald-100 p-8 text-center max-w-md mx-auto">
+      <div role="status" className="bg-white rounded-xl border border-emerald-100 p-8 text-center max-w-md mx-auto">
         <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
           <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -64,10 +64,11 @@ export default function AssessmentForm() {
       className="bg-white rounded-xl border border-emerald-100 shadow-sm p-6 sm:p-8 max-w-md mx-auto space-y-4"
     >
       <div>
-        <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
-          Business Name <span className="text-emerald-500">*</span>
+        <label htmlFor="assessment-business" className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+          Business Name <span className="text-emerald-700">*</span>
         </label>
         <input
+          id="assessment-business"
           type="text"
           required
           placeholder="e.g. Acme Accounting"
@@ -79,7 +80,7 @@ export default function AssessmentForm() {
 
       <div>
         <label htmlFor="assessment-email" className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
-          Email <span className="text-emerald-500">*</span>
+          Email <span className="text-emerald-700">*</span>
         </label>
         <input
           id="assessment-email"
@@ -93,10 +94,11 @@ export default function AssessmentForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+        <label htmlFor="assessment-website" className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
           Website URL
         </label>
         <input
+          id="assessment-website"
           type="url"
           placeholder="https://yourbusiness.co.za"
           value={form.websiteUrl}
@@ -106,10 +108,11 @@ export default function AssessmentForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
-          Industry <span className="text-emerald-500">*</span>
+        <label htmlFor="assessment-industry" className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+          Industry <span className="text-emerald-700">*</span>
         </label>
         <select
+          id="assessment-industry"
           required
           value={form.industry}
           onChange={(e) => setForm((p) => ({ ...p, industry: e.target.value }))}
@@ -131,7 +134,7 @@ export default function AssessmentForm() {
       <button
         type="submit"
         disabled={state === "loading"}
-        className="w-full px-6 py-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors"
+        className="w-full px-6 py-3.5 rounded-lg bg-spring-500 hover:bg-spring-600 disabled:opacity-60 disabled:cursor-not-allowed text-onyx-950 font-semibold text-sm transition-colors"
       >
         {state === "loading" ? "Sending..." : "Request My Assessment"}
       </button>

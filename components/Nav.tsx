@@ -9,6 +9,8 @@ import {
   Server,
   Building2,
   Rocket,
+  ListChecks,
+  GitFork,
   Users,
   Briefcase,
   Layers,
@@ -131,6 +133,18 @@ const mainNavItems: NavItem[] = [
         description: "What is in testing and what is planned",
         Icon: Rocket,
       },
+      {
+        href: "/how-we-build",
+        label: "How We Build",
+        description: "Six principles for software that handles money",
+        Icon: ListChecks,
+      },
+      {
+        href: "/open-source",
+        label: "Open Source",
+        description: "What we build on, with licences and credit",
+        Icon: GitFork,
+      },
     ],
   },
   {
@@ -154,7 +168,7 @@ function gridConfig(n: number) {
   if (n === 3) return "grid-cols-1 sm:grid-cols-3 max-w-2xl";
   if (n === 4) return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-w-4xl";
   if (n === 5) return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 max-w-5xl";
-  return "grid-cols-4 max-w-4xl";
+  return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-4xl";
 }
 
 export default function Nav() {
@@ -172,8 +186,18 @@ export default function Nav() {
         setOpenMenu(null);
       }
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", handler);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -191,7 +215,7 @@ export default function Nav() {
   return (
     <header ref={headerRef} className="sticky top-0 z-50 bg-white border-b border-slate-100 shadow-sm">
       {/* Top Utility Bar */}
-      <div className="hidden md:block border-b border-slate-100 bg-slate-900 text-slate-400">
+      <div className="hidden lg:block border-b border-slate-100 bg-slate-900 text-slate-400">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-8 text-xs">
           <div className="flex items-center gap-3">
             <span className="text-slate-300 font-medium">CIPC Registered (22 May 2026)</span>
@@ -199,7 +223,7 @@ export default function Nav() {
             <span>Johannesburg, South Africa</span>
           </div>
           <div className="flex items-center gap-4">
-            <nav className="flex items-center gap-3">
+            <nav aria-label="More pages" className="flex items-center gap-3">
               {utilityLeftItems.map((item) => (
                 <Link
                   key={item.href}
@@ -246,15 +270,16 @@ export default function Nav() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-stretch gap-1">
+          <nav aria-label="Main" className="hidden lg:flex items-stretch gap-1">
             {mainNavItems.map((item) =>
               item.submenu ? (
                 <button
                   key={item.label}
                   onClick={() => toggleMenu(item.label)}
+                  aria-expanded={openMenu === item.label}
                   className={`font-medium transition-colors whitespace-nowrap flex items-center gap-1 text-sm px-3 py-2 ${
                     isActive(item.href) || openMenu === item.label
-                      ? "text-emerald-600"
+                      ? "text-emerald-700"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -276,7 +301,7 @@ export default function Nav() {
                   href={item.href}
                   onClick={() => setOpenMenu(null)}
                   className={`font-medium transition-colors whitespace-nowrap text-sm px-3 py-2 flex items-center ${
-                    isActive(item.href) ? "text-emerald-600" : "text-slate-600 hover:text-slate-900"
+                    isActive(item.href) ? "text-emerald-700" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {item.label}
@@ -287,18 +312,20 @@ export default function Nav() {
             <Link
               href="/contact"
               onClick={() => setOpenMenu(null)}
-              className="ml-3 self-center text-sm font-semibold px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white transition-colors whitespace-nowrap shadow-sm"
+              className="ml-3 self-center text-sm font-semibold px-4 py-2 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 transition-colors whitespace-nowrap shadow-sm"
             >
               Get in Touch
             </Link>
           </nav>
 
           {/* Mobile hamburger */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
-              className="p-2 text-slate-500 hover:text-slate-900 transition-colors"
+              className="p-2.5 text-slate-600 hover:text-slate-900 transition-colors"
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle navigation menu"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -308,7 +335,7 @@ export default function Nav() {
 
       {/* Flyout Panel */}
       {openMenu && activeItem?.submenu && (
-        <div className="hidden md:block border-t border-slate-100 bg-white shadow-lg animate-in fade-in duration-150">
+        <div className="hidden lg:block border-t border-slate-100 bg-white shadow-lg animate-in fade-in duration-150">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
             <div className={`grid gap-2 mx-auto ${gridConfig(activeItem.submenu.length)}`}>
               {activeItem.submenu.map((sub) => (
@@ -318,18 +345,18 @@ export default function Nav() {
                   onClick={() => setOpenMenu(null)}
                   className="group flex items-start gap-3 p-4 rounded-xl hover:bg-slate-50 transition-colors"
                 >
-                  <span className="shrink-0 w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-100 transition-colors">
+                  <span className="shrink-0 w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 group-hover:bg-emerald-100 transition-colors">
                     <sub.Icon className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-900 group-hover:text-emerald-600 transition-colors leading-snug">
+                    <p className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug">
                       {sub.label}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500 leading-relaxed">
                       {sub.description}
                     </p>
                     {sub.price && (
-                      <p className="mt-1 text-xs font-semibold text-emerald-600">{sub.price}</p>
+                      <p className="mt-1 text-xs font-semibold text-emerald-700">{sub.price}</p>
                     )}
                   </div>
                 </Link>
@@ -341,9 +368,12 @@ export default function Nav() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-100 pb-5 bg-white shadow-lg">
+        <div
+          id="mobile-menu"
+          className="lg:hidden border-t border-slate-100 pb-5 bg-white shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto"
+        >
           <div className="px-4 pt-3 pb-2">
-            <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest px-2 mb-1">
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-widest px-2 mb-1">
               Capabilities
             </p>
             <div className="space-y-1">
@@ -366,7 +396,7 @@ export default function Nav() {
                 onClick={() => setMobileOpen(false)}
                 className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
-                Business Software <span className="text-xs text-emerald-600 font-semibold">(In Development)</span>
+                Business Software <span className="text-xs text-emerald-700 font-semibold">(In Development)</span>
               </Link>
               <Link
                 href="/products"
@@ -375,10 +405,24 @@ export default function Nav() {
               >
                 Products in Development
               </Link>
+              <Link
+                href="/how-we-build"
+                onClick={() => setMobileOpen(false)}
+                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+              >
+                How We Build
+              </Link>
+              <Link
+                href="/open-source"
+                onClick={() => setMobileOpen(false)}
+                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+              >
+                Open Source
+              </Link>
             </div>
 
             <div className="my-3 border-t border-slate-100" />
-            <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest px-2 mb-1">
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-widest px-2 mb-1">
               Company
             </p>
             <div className="space-y-1">
@@ -410,14 +454,14 @@ export default function Nav() {
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="block text-center text-sm font-semibold px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white transition-colors"
+                className="block text-center text-sm font-semibold px-4 py-2.5 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 transition-colors"
               >
                 Get in Touch
               </Link>
               <div className="text-center pt-2">
                 <a
                   href="mailto:info@qzenta.com"
-                  className="text-xs text-slate-500 hover:text-emerald-600 font-medium"
+                  className="text-xs text-slate-500 hover:text-emerald-700 font-medium"
                 >
                   info@qzenta.com
                 </a>
@@ -425,8 +469,8 @@ export default function Nav() {
             </div>
 
             <div className="mt-4 pt-3 border-t border-slate-100 text-center">
-              <p className="text-[11px] text-slate-400">
-                CIPC Registered (22 May 2026) &middot; Daniel Amoah, Director
+              <p className="text-xs text-slate-500">
+                CIPC Registered (22 May 2026)
               </p>
             </div>
           </div>

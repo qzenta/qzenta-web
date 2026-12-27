@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts, getPost } from "@/lib/posts";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -13,10 +14,25 @@ export async function generateMetadata(
   const { slug } = await props.params;
   const post = getPost(slug);
   if (!post) return {};
-  return {
+  return pageMeta({
     title: post.title,
     description: post.excerpt,
-  };
+    path: `/insights/${post.slug}`,
+    publishedTime: post.date,
+  });
+}
+
+/** Turns **words** into bold text. */
+function inline(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-semibold text-onyx-950">
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
 }
 
 function formatDate(dateStr: string) {
@@ -76,16 +92,25 @@ export default async function InsightPostPage(props: PageProps<"/insights/[slug]
                 <ul key={i} className="space-y-2">
                   {items.map((item, j) => (
                     <li key={j} className="flex items-start gap-3 text-onyx-500 dark:text-onyx-300 text-sm leading-relaxed">
-                      <span className="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-spring-500" />
-                      {item.replace("- ", "")}
+                      <span className="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-spring-700" />
+                      <span>{inline(item.slice(2))}</span>
                     </li>
                   ))}
                 </ul>
               );
             }
+            if (/^\d+\. /.test(para)) {
+              return (
+                <ol key={i} className="list-decimal pl-5 space-y-2 text-onyx-500 text-sm leading-relaxed">
+                  {para.split("\n").map((item, j) => (
+                    <li key={j}>{inline(item.replace(/^\d+\. /, ""))}</li>
+                  ))}
+                </ol>
+              );
+            }
             return (
               <p key={i} className="text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                {para}
+                {inline(para)}
               </p>
             );
           })}
@@ -94,7 +119,7 @@ export default async function InsightPostPage(props: PageProps<"/insights/[slug]
         <div className="mt-16 pt-8 border-t border-onyx-100 dark:border-onyx-700">
           <p className="text-sm text-onyx-500 dark:text-onyx-300">
             Questions about any of this?{" "}
-            <Link href="/contact" className="text-spring-400 hover:text-spring-300 transition-colors">
+            <Link href="/contact" className="text-spring-800 hover:text-onyx-950 transition-colors">
               Get in touch
             </Link>{" "}
             and we&apos;ll help.

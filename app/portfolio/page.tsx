@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import { ArrowRight, Globe, Layers } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Projects",
   description:
     "Projects Qzenta builds and runs itself, marked as our own. Client projects appear here once the client has agreed in writing.",
-  openGraph: { url: "https://www.qzenta.com/portfolio" },
-};
+  path: "/portfolio",
+});
 
 const deployments = [
   {
@@ -39,15 +39,12 @@ export default function PortfolioPage() {
         eyebrow="Our own work"
         title="Projects"
         sub="Projects we build and run ourselves, with what each one is and where it stands today."
-        image="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="City buildings at night"
-        overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
       />
 
       {/* Deployments Section */}
       <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
         <div className="max-w-3xl mb-12">
-          <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
+          <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
             Own projects
           </p>
           <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
@@ -105,7 +102,7 @@ export default function PortfolioPage() {
                     {d.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded text-[11px] font-medium bg-spring-500/10 text-spring-500 dark:text-spring-400 border border-spring-500/20"
+                        className="px-2.5 py-1 rounded text-[11px] font-medium bg-spring-500/10 text-spring-800 dark:text-spring-400 border border-spring-500/20"
                       >
                         {tech}
                       </span>
@@ -117,7 +114,7 @@ export default function PortfolioPage() {
               <div className="px-7 pb-6 pt-2 border-t border-onyx-100 dark:border-onyx-700">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-spring-500 dark:text-spring-400 hover:text-spring-600 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-spring-800 dark:text-spring-400 hover:text-onyx-950 transition-colors"
                 >
                   Ask about this project
                   <ArrowRight className="w-3.5 h-3.5" />

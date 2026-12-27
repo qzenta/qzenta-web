@@ -8,6 +8,7 @@ export default function ContactForm() {
   const [state, setState] = useState<FormState>("idle");
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [errorMsg, setErrorMsg] = useState("");
+  const [sentTo, setSentTo] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -31,6 +32,7 @@ export default function ContactForm() {
       }
 
       setState("success");
+      setSentTo(form.email);
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
       setState("error");
@@ -40,17 +42,17 @@ export default function ContactForm() {
 
   if (state === "success") {
     return (
-      <div className="bg-spring-500/10 border border-spring-500/30 rounded-lg p-8 text-center">
-        <svg className="w-10 h-10 text-spring-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div role="status" className="bg-spring-500/10 border border-spring-500/30 rounded-lg p-8 text-center">
+        <svg className="w-10 h-10 text-spring-800 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
         </svg>
         <h3 className="text-lg font-semibold text-onyx-950 dark:text-onyx-50">Message sent</h3>
         <p className="mt-2 text-sm text-onyx-500 dark:text-onyx-300">
-          Thanks for reaching out. We&apos;ll get back to you at {form.email || "your email"} shortly.
+          Thanks for reaching out. We&apos;ll reply to {sentTo}.
         </p>
         <button
           onClick={() => setState("idle")}
-          className="mt-5 text-sm text-spring-500 hover:text-spring-400 transition-colors"
+          className="mt-5 text-sm text-spring-800 hover:text-onyx-950 transition-colors"
         >
           Send another message
         </button>
@@ -59,19 +61,21 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "w-full bg-white dark:bg-onyx-950 border border-onyx-100 dark:border-onyx-700 rounded-md px-4 py-3 text-sm text-onyx-950 dark:text-onyx-50 placeholder:text-onyx-500 dark:placeholder:text-onyx-300 focus:outline-none focus:border-spring-500 transition-colors";
+    "w-full bg-white dark:bg-onyx-950 border border-onyx-300 dark:border-onyx-700 rounded-md px-4 py-3 text-sm text-onyx-950 dark:text-onyx-50 placeholder:text-onyx-500 dark:placeholder:text-onyx-300 focus:outline-none focus:border-spring-800 focus:ring-2 focus:ring-spring-800/40 transition-colors";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="name" className="block text-xs font-medium text-onyx-500 dark:text-onyx-300 mb-1.5">
-            Name <span className="text-spring-500">*</span>
+            Name <span className="text-spring-800">*</span>
           </label>
           <input
             id="name"
             name="name"
             type="text"
+            autoComplete="name"
+            maxLength={120}
             required
             value={form.name}
             onChange={handleChange}
@@ -81,12 +85,14 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor="email" className="block text-xs font-medium text-onyx-500 dark:text-onyx-300 mb-1.5">
-            Email <span className="text-spring-500">*</span>
+            Email <span className="text-spring-800">*</span>
           </label>
           <input
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
+            maxLength={200}
             required
             value={form.email}
             onChange={handleChange}
@@ -104,6 +110,7 @@ export default function ContactForm() {
           id="subject"
           name="subject"
           type="text"
+          maxLength={200}
           value={form.subject}
           onChange={handleChange}
           placeholder="What can we help with?"
@@ -113,13 +120,14 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="message" className="block text-xs font-medium text-onyx-500 dark:text-onyx-300 mb-1.5">
-          Message <span className="text-spring-500">*</span>
+          Message <span className="text-spring-800">*</span>
         </label>
         <textarea
           id="message"
           name="message"
           required
           rows={5}
+          maxLength={10000}
           value={form.message}
           onChange={handleChange}
           placeholder="Tell us about your project or enquiry..."
@@ -128,7 +136,7 @@ export default function ContactForm() {
       </div>
 
       {state === "error" && (
-        <p className="text-sm text-red-400">{errorMsg}</p>
+        <p role="alert" className="text-sm text-red-700">{errorMsg}</p>
       )}
 
       <button

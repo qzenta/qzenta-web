@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Privacy Policy",
   description: "Privacy Policy for Qzenta (Pty) Ltd.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -62,7 +63,7 @@ export default function PrivacyPage() {
           <p>
             You have the right to request access to, correction of, or deletion of any personal
             information we hold about you. Contact us at{" "}
-            <a href="mailto:info@qzenta.com" className="text-spring-400 hover:text-spring-300">
+            <a href="mailto:info@qzenta.com" className="text-spring-800 hover:text-onyx-950">
               info@qzenta.com
             </a>{" "}
             to exercise these rights.
@@ -80,7 +81,7 @@ export default function PrivacyPage() {
           <h2 className="text-onyx-950 dark:text-onyx-50 font-semibold mb-2">Contact</h2>
           <p>
             Questions about this policy can be directed to{" "}
-            <a href="mailto:info@qzenta.com" className="text-spring-400 hover:text-spring-300">
+            <a href="mailto:info@qzenta.com" className="text-spring-800 hover:text-onyx-950">
               info@qzenta.com
             </a>
             .

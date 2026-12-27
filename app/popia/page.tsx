@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "POPIA Notice",
   description:
     "Qzenta's POPIA (Protection of Personal Information Act) notice — how we collect, process, and protect your personal information.",
-};
+  path: "/popia",
+});
 
 export default function PopiaPage() {
   return (
     <>
       <section className="px-4 sm:px-6 lg:px-8 pt-20 pb-12 max-w-7xl mx-auto">
-        <p className="text-spring-400 text-xs font-semibold tracking-[0.3em] uppercase mb-4">
+        <p className="text-spring-800 text-xs font-semibold tracking-[0.3em] uppercase mb-4">
           Legal
         </p>
         <h1 className="text-4xl sm:text-5xl font-extrabold text-onyx-950 dark:text-onyx-50 tracking-tight">POPIA Notice</h1>
@@ -33,7 +34,7 @@ export default function PopiaPage() {
               Commission (CIPC). We provide IT infrastructure and web services based in Johannesburg,
               South Africa. Our registered information officer is Daniel Amoah, reachable
               at{" "}
-              <a href="mailto:info@qzenta.com" className="text-spring-400 hover:text-spring-300 transition-colors">
+              <a href="mailto:info@qzenta.com" className="text-spring-800 hover:text-onyx-950 transition-colors">
                 info@qzenta.com
               </a>.
             </p>
@@ -149,13 +150,13 @@ export default function PopiaPage() {
         </div>
 
         <div className="mt-16 pt-8 border-t border-onyx-700 flex flex-wrap gap-4 text-sm">
-          <Link href="/privacy" className="text-spring-400 hover:text-spring-300 transition-colors">
+          <Link href="/privacy" className="text-spring-800 hover:text-onyx-950 transition-colors">
             Privacy Policy
           </Link>
-          <Link href="/terms" className="text-spring-400 hover:text-spring-300 transition-colors">
+          <Link href="/terms" className="text-spring-800 hover:text-onyx-950 transition-colors">
             Terms of Service
           </Link>
-          <Link href="/contact" className="text-spring-400 hover:text-spring-300 transition-colors">
+          <Link href="/contact" className="text-spring-800 hover:text-onyx-950 transition-colors">
             Contact Us
           </Link>
         </div>

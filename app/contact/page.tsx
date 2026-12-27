@@ -1,13 +1,36 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import ContactForm from "@/components/ContactForm";
 import PageHero from "@/components/PageHero";
+import SectionHead from "@/components/SectionHead";
+import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Contact",
   description:
     "Contact Qzenta about a website, hosting, automation, or the software we are developing.",
-  openGraph: { url: "https://www.qzenta.com/contact" },
-};
+  path: "/contact",
+});
+
+const developerTopics = [
+  {
+    title: "Review",
+    desc: "You know Frappe, ERPNext, payroll or accounting, and you want to look at how we work. We are glad about a second pair of eyes.",
+    href: "/how-we-build",
+    link: "How we build",
+  },
+  {
+    title: "Collaboration",
+    desc: "You build software or look after small businesses in South Africa, and you see something we could do together. Tell us in a few lines what you have in mind.",
+    href: "/business-software",
+    link: "About the software",
+  },
+  {
+    title: "Security",
+    desc: "You found a weakness in this website or in something else we run. Please write to us first, before you make it public.",
+    href: "/open-source#security",
+    link: "How to report it",
+  },
+];
 
 export default function ContactPage() {
   return (
@@ -16,9 +39,6 @@ export default function ContactPage() {
         eyebrow="Talk to us"
         title="Contact Qzenta"
         sub="Tell us what you need. You deal directly with the person responsible for your system."
-        image="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Professional technology consultation and collaboration"
-        overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
       />
 
       <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
@@ -27,25 +47,25 @@ export default function ContactPage() {
           <div className="lg:col-span-2">
             <div className="space-y-8">
               <div>
-                <h3 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
+                <h2 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
                   Direct Email
-                </h3>
+                </h2>
                 <a
                   href="mailto:info@qzenta.com"
-                  className="text-onyx-500 dark:text-onyx-300 hover:text-spring-500 dark:hover:text-spring-400 transition-colors text-sm font-medium"
+                  className="text-onyx-500 dark:text-onyx-300 hover:text-onyx-950 dark:hover:text-spring-400 transition-colors text-sm font-medium"
                 >
                   info@qzenta.com
                 </a>
-                <p className="mt-1 text-xs text-onyx-400">
+                <p className="mt-1 text-xs text-onyx-500">
                   Read by the person responsible for your system.
                 </p>
               </div>
 
               {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER && (
                 <div>
-                  <h3 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
+                  <h2 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
                     WhatsApp
-                  </h3>
+                  </h2>
                   <a
                     href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}`}
                     target="_blank"
@@ -61,21 +81,21 @@ export default function ContactPage() {
               )}
 
               <div>
-                <h3 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
+                <h2 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
                   Where we are
-                </h3>
+                </h2>
                 <p className="text-sm text-onyx-500 dark:text-onyx-300">
                   Johannesburg, Gauteng, South Africa
                 </p>
-                <p className="text-xs text-onyx-400 mt-1">
+                <p className="text-xs text-onyx-500 mt-1">
                   CIPC Registered 22 May 2026
                 </p>
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
+                <h2 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
                   GitHub
-                </h3>
+                </h2>
                 <a
                   href="https://github.com/qzenta"
                   target="_blank"
@@ -87,19 +107,19 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
+                <h2 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
                   Location
-                </h3>
+                </h2>
                 <div className="rounded-xl overflow-hidden border border-onyx-100 dark:border-onyx-700 shadow-sm relative w-full" style={{ aspectRatio: "16 / 9" }}>
                   <iframe
                     src="https://www.google.com/maps?q=Alberton,+Johannesburg,+South+Africa&output=embed"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Qzenta Location Map — Alberton, Johannesburg, South Africa"
+                    title="Map: Alberton, Johannesburg, South Africa"
                     className="w-full h-full border-0"
                   />
                 </div>
-                <p className="mt-2 text-xs text-onyx-400">
+                <p className="mt-2 text-xs text-onyx-500">
                   Based in Alberton, Johannesburg. Remote-first service across South Africa.
                 </p>
               </div>
@@ -109,6 +129,30 @@ export default function ContactPage() {
           {/* Form */}
           <div className="lg:col-span-3 bg-white dark:bg-onyx-800 rounded-2xl border border-onyx-100 dark:border-onyx-700 p-8 shadow-sm">
             <ContactForm />
+          </div>
+        </div>
+      </section>
+
+      <section id="developers" className="scroll-mt-24 px-4 sm:px-6 lg:px-8 py-16 bg-onyx-50 border-t border-onyx-100">
+        <div className="max-w-7xl mx-auto">
+          <SectionHead eyebrow="For developers and partners" title="Review, collaboration, security">
+            <p>
+              The same address and the same form reach us. Put the word Review, Collaboration or Security in the subject.
+            </p>
+          </SectionHead>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {developerTopics.map((topic) => (
+              <div key={topic.title} className="bg-white rounded-xl p-7 border border-onyx-100 flex flex-col">
+                <h3 className="font-bold text-onyx-950 text-base mb-2">{topic.title}</h3>
+                <p className="text-sm text-onyx-500 leading-relaxed flex-1">{topic.desc}</p>
+                <Link
+                  href={topic.href}
+                  className="mt-4 text-sm font-semibold text-spring-800 hover:text-onyx-950 transition-colors"
+                >
+                  {topic.link}
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>
