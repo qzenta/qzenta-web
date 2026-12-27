@@ -130,9 +130,11 @@ export default function AIAutomationPage() {
                   <div className="w-11 h-11 rounded-lg bg-spring-500/10 border border-spring-500/25 flex items-center justify-center text-spring-500 dark:text-spring-400">
                     <agent.Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[11px] font-semibold text-onyx-400 dark:text-onyx-300 bg-onyx-100/50 dark:bg-onyx-900 px-2.5 py-1 rounded">
-                    {agent.badge}
-                  </span>
+                  {agent.badge && (
+                    <span className="text-[11px] font-semibold text-onyx-500 dark:text-onyx-300 bg-onyx-100/50 dark:bg-onyx-900 px-2.5 py-1 rounded">
+                      {agent.badge}
+                    </span>
+                  )}
                 </div>
                 <h3 className="font-bold text-onyx-950 dark:text-onyx-50 text-base mb-2">
                   {agent.name}

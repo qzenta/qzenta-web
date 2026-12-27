@@ -40,7 +40,7 @@ export default function PortfolioPage() {
         title="Projects"
         sub="Projects we build and run ourselves, with what each one is and where it stands today."
         image="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Office buildings"
+        imageAlt="City buildings at night"
         overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
       />
 

@@ -106,7 +106,7 @@ export default function AboutPage() {
         <div className="relative h-48 sm:h-64 rounded-2xl overflow-hidden border border-onyx-100 dark:border-onyx-700">
           <Image
             src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=1400&q=80"
-            alt="City skyline"
+            alt="Desk with a tablet and a planner"
             fill
             className="object-cover"
             sizes="100vw"

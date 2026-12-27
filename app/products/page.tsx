@@ -37,7 +37,7 @@ const roadmapPhases = [
     status: "Planned",
     title: "Links to other business tools",
     desc: "Connections between accounting, payroll, customer records and reports. Planned only, nothing to test yet.",
-    badgeClass: "bg-onyx-700/50 text-onyx-300 border-onyx-600",
+    badgeClass: "bg-onyx-50 text-onyx-500 border-onyx-100",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function ProductsPage() {
               </span>
               <span className="text-xs text-onyx-300">Not released</span>
             </div>
-            <p className="text-sm text-onyx-200 leading-relaxed">
+            <p className="text-sm text-onyx-100 leading-relaxed">
               Our website, hosting and automation services are available now. The software on this page is not: it is in private testing with synthetic data, not available to buy, and not used for a real payroll.
             </p>
           </div>
@@ -180,8 +180,8 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Design Partner Program */}
-      <section id="partners" className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-950 border-t border-onyx-800">
+      {/* Early access */}
+      <section id="early-access" className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-950 border-t border-onyx-800">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-spring-500/10 border border-spring-500/30 text-spring-400 text-xs font-semibold px-3 py-1 rounded-full mb-4">
             <Rocket className="w-3.5 h-3.5" />
@@ -203,7 +203,7 @@ export default function ProductsPage() {
             </Link>
             <Link
               href="/business-software"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg border border-onyx-700 hover:border-spring-500/40 text-onyx-200 font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg border border-onyx-700 hover:border-spring-500/40 text-onyx-100 font-semibold text-sm transition-colors"
             >
               About the business software
             </Link>

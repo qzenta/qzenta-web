@@ -44,7 +44,7 @@ export default function BusinessSoftwarePage() {
                 </span>
                 <span className="text-xs text-onyx-300 font-medium">Not released</span>
               </div>
-              <p className="text-sm text-onyx-200 leading-relaxed max-w-3xl">
+              <p className="text-sm text-onyx-500 leading-relaxed max-w-3xl">
                 In private testing with synthetic data. Not available to buy, and not used for a real payroll. You can register your interest, and we will write to you when there is something to show.
               </p>
             </div>
@@ -275,7 +275,7 @@ export default function BusinessSoftwarePage() {
             </Link>
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg border border-onyx-700 hover:border-spring-500/40 text-onyx-200 font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg border border-onyx-700 hover:border-spring-500/40 text-onyx-100 font-semibold text-sm transition-colors"
             >
               Products in development
             </Link>
