@@ -1,7 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import Image from "next/image";
 import PageHero from "@/components/PageHero";
+import SectorDrawing, { type Sector } from "@/components/SectorDrawing";
 import { ArrowRight } from "lucide-react";
 
 export const metadata = pageMeta({
@@ -66,14 +66,13 @@ const services = [
   },
 ];
 
-const industries = [
+const industries: { id: Sector; number: string; title: string; tag: string; desc: string }[] = [
   {
     id: "professional",
     number: "01",
     title: "Professional Services",
     tag: "Accountants · Tax Practitioners · Consultants",
     desc: "Accounting practices, tax consultancies and professional firms need a clear website and a simple way for clients to get in touch. We build websites with contact forms and enquiry workflows.",
-    cover: "https://images.unsplash.com/photo-1589666564459-93cdd3ab856a?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "property",
@@ -81,7 +80,6 @@ const industries = [
     title: "Property & Real Estate",
     tag: "Estate Agencies · Property Managers",
     desc: "Property businesses live from enquiries. We build property websites, send each enquiry to the right person, and look after domains and DNS.",
-    cover: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "saas",
@@ -89,7 +87,6 @@ const industries = [
     title: "Technology & SaaS",
     tag: "Early-Stage Products · Software Teams",
     desc: "Software teams need a safe way to test and release changes. We set up GitHub organisations, automated builds, sign-in emails, database connections and staging environments.",
-    cover: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "ngo",
@@ -97,7 +94,6 @@ const industries = [
     title: "NGOs & Non-Profits",
     tag: "Community Organisations · Advocacy Groups",
     desc: "Community organisations need websites that members can use easily. We build sites with sign-up forms, newsletters and member emails.",
-    cover: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "payroll",
@@ -105,7 +101,6 @@ const industries = [
     title: "Payroll & HR Services",
     tag: "Payroll Outsourcing · HR Consultancies",
     desc: "Firms that handle employee data need care with access and records. We build websites and forms with encrypted connections, limited access and professional email.",
-    cover: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
@@ -139,9 +134,7 @@ export default function SolutionsPage() {
         eyebrow="Digital Infrastructure"
         title="Solutions"
         sub="Websites, domains, hosting and the tools around them, built and looked after by one responsible person."
-        image="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Server infrastructure and modern data network"
-        overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
+        drawing="hosting"
       />
 
       {/* Core Infrastructure Services */}
@@ -235,15 +228,8 @@ export default function SolutionsPage() {
                 id={ind.id}
                 className="grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white dark:bg-onyx-800 rounded-xl border border-onyx-100 dark:border-onyx-700 overflow-hidden hover:border-spring-500/40 transition-all"
               >
-                <div className="relative h-44 lg:h-auto lg:col-span-2">
-                  <Image
-                    src={ind.cover}
-                    alt={ind.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                  />
-                  <div className="absolute inset-0 bg-[#0C2228]/55" />
+                <div className="relative h-44 sm:h-56 lg:h-auto lg:col-span-2 bg-onyx-900">
+                  <SectorDrawing sector={ind.id} />
                   <span className="absolute top-4 left-4 text-3xl font-extrabold text-white/20 select-none">
                     {ind.number}
                   </span>

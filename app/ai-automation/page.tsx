@@ -83,9 +83,7 @@ export default function AIAutomationPage() {
         eyebrow="Intelligent Automation"
         title="AI Agents & Business Workflows"
         sub="We connect your tools with workflows and AI agents, so that repetitive admin takes less of your time. A person stays responsible and reviews the results."
-        image="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Microchip circuit board and automated technology"
-        overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
+        drawing="workflow"
       />
 
       {/* Narrative Section */}
