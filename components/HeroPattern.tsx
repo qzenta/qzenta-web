@@ -4,7 +4,7 @@ export default function HeroPattern() {
   return (
     <svg
       aria-hidden="true"
-      className="absolute inset-y-0 right-0 h-full w-full sm:w-3/5 opacity-30 sm:opacity-80"
+      className="hidden md:block absolute inset-y-0 right-0 h-full w-3/5 opacity-80"
       viewBox="0 0 720 320"
       preserveAspectRatio="xMaxYMid slice"
       fill="none"
