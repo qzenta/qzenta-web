@@ -4,9 +4,9 @@ import { posts } from "@/lib/posts";
 import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
-  title: "Insights — Technical Guides, Architecture & Business Automation",
+  title: "Insights",
   description:
-    "Guides, articles, and architectural insights on digital infrastructure, AI automation workflows, and business software for South African enterprises.",
+    "Guides on websites, domains, hosting and automation for South African businesses.",
   openGraph: { url: "https://www.qzenta.com/insights" },
 };
 

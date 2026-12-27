@@ -43,14 +43,14 @@ const mainNavItems: NavItem[] = [
       {
         href: "/solutions#web",
         label: "Website Engineering",
-        description: "Next.js sites on Vercel with Cloudflare CDN protection",
+        description: "Next.js sites on Vercel, DNS on Cloudflare",
         price: "from R8,500",
         Icon: Globe,
       },
       {
         href: "/solutions#domains",
         label: "Managed Hosting & Vercel",
-        description: "Serverless edge infrastructure, monitoring, and uptime",
+        description: "Hosting on Vercel, updates and regular checks",
         price: "from R750/mo",
         Icon: Server,
       },
@@ -63,15 +63,15 @@ const mainNavItems: NavItem[] = [
       },
       {
         href: "/solutions#domains",
-        label: "SSL & Cloudflare Security",
-        description: "Certificates, DDoS mitigation, and edge protection",
+        label: "SSL & DNS Settings",
+        description: "Certificates and DNS records kept in order",
         price: "included",
         Icon: ShieldCheck,
       },
       {
         href: "/solutions#industries",
         label: "Sector Solutions",
-        description: "Tailored infrastructure for professional services, property & NGOs",
+        description: "Websites for professional services, property & NGOs",
         Icon: Building2,
       },
     ],
@@ -82,8 +82,8 @@ const mainNavItems: NavItem[] = [
     submenu: [
       {
         href: "/ai-automation#agents",
-        label: "Autonomous AI Agents",
-        description: "Receptionist, sales, proposals, compliance & custom",
+        label: "AI Agents",
+        description: "Enquiries, proposal drafts, deadline reminders & custom",
         price: "from R35,000",
         Icon: Bot,
       },
@@ -97,7 +97,7 @@ const mainNavItems: NavItem[] = [
       {
         href: "/#assessment",
         label: "AI Business Assessment",
-        description: "Audit where automation saves time and eliminates bottlenecks",
+        description: "See where automation could save you time",
         price: "free",
         Icon: Sparkles,
       },
@@ -110,25 +110,25 @@ const mainNavItems: NavItem[] = [
       {
         href: "/business-software",
         label: "Business Software Overview",
-        description: "Next-generation integrated business applications",
+        description: "Accounting and payroll software in development",
         Icon: Layers,
       },
       {
         href: "/business-software#accounting",
         label: "Qzenta Accounting",
-        description: "Modern cloud ledger and compliance software [In Development]",
+        description: "Accounting software built on ERPNext [In Development]",
         Icon: Briefcase,
       },
       {
         href: "/business-software#payroll",
         label: "Qzenta Payroll & HR",
-        description: "Statutory payroll, PAYE and employee management [In Development]",
+        description: "Payroll software built on Frappe HR [In Development]",
         Icon: Users,
       },
       {
         href: "/products",
-        label: "Products & Innovation Lab",
-        description: "Architectural blueprints, R&D progress, and beta roadmaps",
+        label: "Products in Development",
+        description: "What is in testing and what is planned",
         Icon: Rocket,
       },
     ],
@@ -373,13 +373,13 @@ export default function Nav() {
                 onClick={() => setMobileOpen(false)}
                 className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
-                Products &amp; Innovation Lab
+                Products in Development
               </Link>
             </div>
 
             <div className="my-3 border-t border-slate-100" />
             <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest px-2 mb-1">
-              Company &amp; Proof
+              Company
             </p>
             <div className="space-y-1">
               <Link

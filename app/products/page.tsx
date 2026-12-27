@@ -11,51 +11,51 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Products & Innovation — R&D, Roadmaps & Technology Lab",
+  title: "Products in Development",
   description:
-    "Explore Qzenta's software engineering roadmap, internal R&D milestones, and pre-release platforms for African enterprises.",
+    "What Qzenta is building, what is in private testing, and what is only planned.",
   openGraph: { url: "https://www.qzenta.com/products" },
 };
 
 const roadmapPhases = [
   {
-    phase: "Phase 01",
-    status: "Private Alpha / In Development",
-    title: "Qzenta Accounting Core Engine",
-    desc: "AI-native financial ledger, automated bank feed reconciliation, and South African VAT201 preparation engine undergoing private technical validation.",
+    phase: "Accounting",
+    status: "In private testing",
+    title: "Qzenta Accounting",
+    desc: "Accounting software for South African small businesses, built on ERPNext and the Frappe Framework. In private testing with synthetic data. Not available to buy.",
     badgeClass: "bg-spring-500/10 text-spring-400 border-spring-500/30",
   },
   {
-    phase: "Phase 02",
-    status: "Active Engineering",
-    title: "Qzenta Payroll & Statutory Compliance",
-    desc: "Automated monthly payroll, EMP201 computation, digital employee record management, and direct integration with Qzenta Accounting.",
+    phase: "Payroll",
+    status: "In private testing",
+    title: "Qzenta Payroll",
+    desc: "Payroll software for South African employers, built on Frappe HR and ERPNext. In private testing with synthetic data. Not available to buy, and not used for a real payroll.",
     badgeClass: "bg-spring-500/10 text-spring-400 border-spring-500/30",
   },
   {
-    phase: "Phase 03",
-    status: "Architecture & Specification",
-    title: "Unified African SME Management Suite",
-    desc: "Integrated operations, CRM sync, workflow automations, and consolidated executive reporting into a cohesive business operating platform.",
-    badgeClass: "bg-onyx-700/50 text-onyx-300 border-onyx-600",
+    phase: "Later",
+    status: "Planned",
+    title: "Links to other business tools",
+    desc: "Connections between accounting, payroll, customer records and reports. Planned only, nothing to test yet.",
+    badgeClass: "bg-onyx-50 text-onyx-500 border-onyx-100",
   },
 ];
 
 const labInitiatives = [
   {
     Icon: Cpu,
-    title: "Autonomous Agent Guardrails",
-    desc: "Engineering deterministic boundaries and human-in-the-loop review mechanisms for LLM agents operating within financial and legal workflows.",
+    title: "Limits for AI agents",
+    desc: "Fixed rules and human review for AI agents that touch financial or legal work.",
   },
   {
     Icon: GitBranch,
-    title: "Resilient n8n Workflow Pipelines",
-    desc: "Designing hardened queue architectures and idempotent event processing for automated business operations without service interruption.",
+    title: "n8n workflows",
+    desc: "How a workflow should behave when a step fails or the same event arrives twice.",
   },
   {
     Icon: Code2,
-    title: "Qzenta Group Incubations",
-    desc: "Internal technology incubation for Qzenta group projects, delivering unified digital infrastructure, shared services, and modern software foundations.",
+    title: "Group projects",
+    desc: "Websites, domains and automation for group projects, where we try things out first.",
   },
 ];
 
@@ -63,15 +63,15 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="R&D, Roadmaps & Technology Lab"
-        title="Products & Innovation"
-        sub="A transparent look at Qzenta's software engineering lifecycle, internal R&D milestones, and upcoming platforms for African enterprises."
+        eyebrow="What we are building"
+        title="Products in development"
+        sub="What is in private testing, and what is only planned. None of it is for sale yet."
         image="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Modern high-tech workspace and software engineering lab"
+        imageAlt="Desks with laptops in an office"
         overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
       />
 
-      {/* Engineering Notice */}
+      {/* State today */}
       <section className="px-4 sm:px-6 lg:px-8 pt-12 pb-4 max-w-7xl mx-auto">
         <div className="bg-onyx-800/80 border border-onyx-700 rounded-xl p-6 sm:p-8 flex items-start gap-4">
           <div className="w-10 h-10 rounded-lg bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-spring-400 shrink-0">
@@ -80,12 +80,12 @@ export default function ProductsPage() {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-bold uppercase tracking-wider bg-spring-500 text-onyx-950 px-2 py-0.5 rounded">
-                Development Disclosure
+                State today
               </span>
-              <span className="text-xs text-onyx-300">Truth in Advertising &amp; Transparency</span>
+              <span className="text-xs text-onyx-300">Not released</span>
             </div>
-            <p className="text-sm text-onyx-200 leading-relaxed">
-              Qzenta upholds an unambiguous boundary between live operational services and products in development. All software platforms detailed on this roadmap are currently in engineering and private development within our lab. They are not yet commercially released or operational in market.
+            <p className="text-sm text-onyx-100 leading-relaxed">
+              Our website, hosting and automation services are available now. The software on this page is not: it is in private testing with synthetic data, not available to buy, and not used for a real payroll.
             </p>
           </div>
         </div>
@@ -95,13 +95,13 @@ export default function ProductsPage() {
       <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
         <div className="max-w-3xl mb-12">
           <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
-            Engineering Milestones
+            State of the work
           </p>
           <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-            Software Release Roadmap
+            In testing and planned
           </h2>
           <p className="mt-3 text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
-            Our multi-year engineering commitment to building modern, robust, and compliance-forward business technology for growing African enterprises.
+            There is no release date. We will say so here when that changes.
           </p>
         </div>
 
@@ -144,18 +144,18 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* R&D & Incubation Lab */}
+      {/* Work in progress */}
       <section className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-12">
             <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
-              Technology Lab
+              Trying things out
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              Active R&amp;D Initiatives
+              What we are working on
             </h2>
             <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-              We continually explore emerging architectures, workflow patterns, and system reliability techniques before deploying them into production environments.
+              We test ideas on our own projects before we use them for clients.
             </p>
           </div>
 
@@ -180,8 +180,8 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Design Partner Program */}
-      <section id="partners" className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-950 border-t border-onyx-800">
+      {/* Early access */}
+      <section id="early-access" className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-950 border-t border-onyx-800">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-spring-500/10 border border-spring-500/30 text-spring-400 text-xs font-semibold px-3 py-1 rounded-full mb-4">
             <Rocket className="w-3.5 h-3.5" />
@@ -191,7 +191,7 @@ export default function ProductsPage() {
             Register interest in early access
           </h2>
           <p className="text-onyx-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-            Prospective users may register interest in early access and roadmap updates for upcoming software releases.
+            We will write to you when there is something to show.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
@@ -203,9 +203,9 @@ export default function ProductsPage() {
             </Link>
             <Link
               href="/business-software"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg border border-onyx-700 hover:border-spring-500/40 text-onyx-200 font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg border border-onyx-700 hover:border-spring-500/40 text-onyx-100 font-semibold text-sm transition-colors"
             >
-              Explore Business Software Suite
+              About the business software
             </Link>
           </div>
         </div>

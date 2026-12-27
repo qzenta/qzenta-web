@@ -14,19 +14,19 @@ export default function PopiaPage() {
         <p className="text-spring-400 text-xs font-semibold tracking-[0.3em] uppercase mb-4">
           Legal
         </p>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-onyx-50 tracking-tight">POPIA Notice</h1>
+        <h1 className="text-4xl sm:text-5xl font-extrabold text-onyx-950 dark:text-onyx-50 tracking-tight">POPIA Notice</h1>
         <p className="mt-4 text-lg text-onyx-500 max-w-2xl leading-relaxed">
           Protection of Personal Information Act (Act 4 of 2013) — how Qzenta (Pty) Ltd
           collects, uses, and protects your personal information.
         </p>
-        <p className="mt-2 text-sm text-onyx-500">Last updated: May 2026</p>
+        <p className="mt-2 text-sm text-onyx-500">Last updated: December 2026</p>
       </section>
 
       <section className="px-4 sm:px-6 lg:px-8 pb-24 max-w-3xl mx-auto">
         <div className="space-y-10 text-onyx-500 leading-relaxed">
 
           <div>
-            <h2 className="text-xl font-semibold text-onyx-50 mb-3">1. Who we are</h2>
+            <h2 className="text-xl font-semibold text-onyx-950 dark:text-onyx-50 mb-3">1. Who we are</h2>
             <p>
               Qzenta (Pty) Ltd (&ldquo;Qzenta&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is a South
               African private company registered with the Companies and Intellectual Property
@@ -40,7 +40,7 @@ export default function PopiaPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-onyx-50 mb-3">2. Information we collect</h2>
+            <h2 className="text-xl font-semibold text-onyx-950 dark:text-onyx-50 mb-3">2. Information we collect</h2>
             <p>We may collect the following personal information when you engage with us:</p>
             <ul className="mt-3 space-y-2">
               {[
@@ -58,7 +58,7 @@ export default function PopiaPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-onyx-50 mb-3">3. Why we collect it</h2>
+            <h2 className="text-xl font-semibold text-onyx-950 dark:text-onyx-50 mb-3">3. Why we collect it</h2>
             <p>We collect personal information only for the following lawful purposes:</p>
             <ul className="mt-3 space-y-2">
               {[
@@ -76,18 +76,17 @@ export default function PopiaPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-onyx-50 mb-3">4. How we protect your information</h2>
+            <h2 className="text-xl font-semibold text-onyx-950 dark:text-onyx-50 mb-3">4. How we protect your information</h2>
             <p>
               We take reasonable technical and organisational steps to protect personal information
-              in our possession against loss, damage, or unauthorised access. All client credentials
-              and secrets are stored exclusively in environment variables — never in source code or
-              shared documents. Our infrastructure uses Cloudflare for DDoS protection and Vercel
-              for secure deployment.
+              in our possession against loss, damage, or unauthorised access. We keep client
+              credentials and secrets out of our source code. Our website is hosted on Vercel, and its
+              DNS is managed on Cloudflare.
             </p>
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-onyx-50 mb-3">5. Sharing your information</h2>
+            <h2 className="text-xl font-semibold text-onyx-950 dark:text-onyx-50 mb-3">5. Sharing your information</h2>
             <p>
               We do not sell, rent, or trade your personal information. We may share information
               with third-party service providers (such as Brevo for email delivery) only to the
@@ -97,7 +96,7 @@ export default function PopiaPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-onyx-50 mb-3">6. Retention</h2>
+            <h2 className="text-xl font-semibold text-onyx-950 dark:text-onyx-50 mb-3">6. Retention</h2>
             <p>
               We retain personal information only for as long as is necessary to fulfil the purpose
               for which it was collected, or as required by law. When information is no longer
@@ -106,7 +105,7 @@ export default function PopiaPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-onyx-50 mb-3">7. Your rights</h2>
+            <h2 className="text-xl font-semibold text-onyx-950 dark:text-onyx-50 mb-3">7. Your rights</h2>
             <p>Under POPIA, you have the right to:</p>
             <ul className="mt-3 space-y-2">
               {[
@@ -125,12 +124,12 @@ export default function PopiaPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-onyx-50 mb-3">8. Contact us</h2>
+            <h2 className="text-xl font-semibold text-onyx-950 dark:text-onyx-50 mb-3">8. Contact us</h2>
             <p>
               For any POPIA-related enquiries, to exercise your rights, or to lodge a complaint,
               contact our Information Officer:
             </p>
-            <div className="mt-4 bg-onyx-800 rounded-lg p-6 border border-onyx-700 text-sm space-y-1">
+            <div className="mt-4 bg-onyx-800 rounded-lg p-6 border border-onyx-700 text-onyx-300 text-sm space-y-1">
               <p className="text-onyx-50 font-medium">Qzenta (Pty) Ltd — Information Officer</p>
               <p>Email:{" "}
                 <a href="mailto:info@qzenta.com" className="text-spring-400 hover:text-spring-300 transition-colors">

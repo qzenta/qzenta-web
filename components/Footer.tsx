@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const capabilityLinks = [
   { href: "/solutions", label: "Digital Infrastructure" },
-  { href: "/ai-automation#agents", label: "Autonomous AI Agents" },
+  { href: "/ai-automation#agents", label: "AI Agents" },
   { href: "/ai-automation#workflows", label: "n8n Workflow Pipelines" },
   { href: "/solutions#domains", label: "Managed Hosting & Vercel" },
   { href: "/solutions#infrastructure", label: "Cloud Integrations" },
@@ -12,14 +12,14 @@ const capabilityLinks = [
 const softwareDevLinks = [
   { href: "/business-software#accounting", label: "Qzenta Accounting (In Dev)" },
   { href: "/business-software#payroll", label: "Qzenta Payroll (In Dev)" },
-  { href: "/business-software", label: "SME Application Suite" },
-  { href: "/products", label: "Product Roadmap" },
+  { href: "/business-software", label: "Business Software Overview" },
+  { href: "/products", label: "Products in Development" },
   { href: "/contact", label: "Register interest in early access" },
 ];
 
 const companyLinks = [
   { href: "/about", label: "About Qzenta" },
-  { href: "/portfolio", label: "Projects & Architecture" },
+  { href: "/portfolio", label: "Projects" },
   { href: "/about#stack", label: "Standard Tech Stack" },
   { href: "/about#values", label: "Operating Values" },
   { href: "/contact", label: "Direct Contact" },
@@ -55,7 +55,7 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-2 text-sm text-slate-500 max-w-md leading-relaxed">
-              AI-native business technology, software and automation. Built for ambitious enterprises.
+              Business technology, software and automation for growing businesses.
             </p>
             <p className="mt-1 text-xs font-semibold text-emerald-600 uppercase tracking-widest">
               quietly excellent.
@@ -67,7 +67,7 @@ export default function Footer() {
               href="/contact"
               className="inline-flex items-center justify-center text-xs font-semibold px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white transition-colors"
             >
-              Initiate Project Inquiry &rarr;
+              Get in Touch &rarr;
             </Link>
             <a
               href="mailto:info@qzenta.com"
@@ -121,7 +121,7 @@ export default function Footer() {
           {/* Col 3 -- Company & Proof */}
           <div>
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-widest mb-4">
-              Company &amp; Proof
+              Company
             </h3>
             <ul className="space-y-2.5">
               {companyLinks.map((link) => (
@@ -159,7 +159,7 @@ export default function Footer() {
           {/* Col 5 -- Legal & Governance */}
           <div className="col-span-2 md:col-span-1">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-widest mb-4">
-              Legal &amp; Governance
+              Legal
             </h3>
             <ul className="space-y-2.5 text-xs text-slate-500">
               {legalLinks.map((link) => (

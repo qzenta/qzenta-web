@@ -3,9 +3,9 @@ import ContactForm from "@/components/ContactForm";
 import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
-  title: "Contact Qzenta — Technical Consultations & Inquiries",
+  title: "Contact",
   description:
-    "Direct communications portal connecting business leaders directly to technical builders. Discuss digital infrastructure, AI workflows, or software roadmaps.",
+    "Contact Qzenta about a website, hosting, automation, or the software we are developing.",
   openGraph: { url: "https://www.qzenta.com/contact" },
 };
 
@@ -13,9 +13,9 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Direct Builder Engagement"
+        eyebrow="Talk to us"
         title="Contact Qzenta"
-        sub="Tell us about your digital infrastructure, automation workflows, or software requirements. Direct access to our engineering team."
+        sub="Tell us what you need. You deal directly with the person responsible for your system."
         image="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=1800&q=80"
         imageAlt="Professional technology consultation and collaboration"
         overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
@@ -37,7 +37,7 @@ export default function ContactPage() {
                   info@qzenta.com
                 </a>
                 <p className="mt-1 text-xs text-onyx-400">
-                  Monitored directly by engineering leadership.
+                  Read by the person responsible for your system.
                 </p>
               </div>
 
@@ -62,7 +62,7 @@ export default function ContactPage() {
 
               <div>
                 <h3 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
-                  Headquarters
+                  Where we are
                 </h3>
                 <p className="text-sm text-onyx-500 dark:text-onyx-300">
                   Johannesburg, Gauteng, South Africa
@@ -74,7 +74,7 @@ export default function ContactPage() {
 
               <div>
                 <h3 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-3">
-                  Code Custody
+                  GitHub
                 </h3>
                 <a
                   href="https://github.com/qzenta"

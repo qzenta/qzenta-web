@@ -8,7 +8,7 @@ const slides = [
   {
     title: "Digital Infrastructure",
     eyebrow: "PILLAR 01 · DIGITAL INFRASTRUCTURE",
-    sub: "Qzenta engineers and operates the foundational web, hosting, and cloud infrastructure required for reliable, high-performance business operations. We build modern, search-optimized web applications with Next.js, provision edge deployment and continuous delivery pipelines via Vercel, and secure every environment with enterprise Cloudflare DNS, SSL, and DDoS mitigation.",
+    sub: "We build websites with Next.js, host them on Vercel, and look after your domains, DNS and SSL certificates. You deal directly with the person responsible for your system.",
     cta: { label: "Explore Solutions", href: "/solutions" },
     ctaSecondary: { label: "View Portfolio", href: "/portfolio" },
     svgType: "infrastructure",
@@ -16,7 +16,7 @@ const slides = [
   {
     title: "Intelligent Automation",
     eyebrow: "PILLAR 02 · INTELLIGENT AUTOMATION",
-    sub: "Qzenta designs and deploys autonomous AI agents and intelligent process automations that eliminate administrative drag and scale operational throughput without expanding headcount, utilizing robust orchestration engines including n8n alongside modern LLM architectures.",
+    sub: "We connect your tools with n8n workflows and AI agents, so that repetitive admin takes less of your time. A person stays responsible and reviews the results.",
     cta: { label: "Explore AI & Automation", href: "/ai-automation" },
     ctaSecondary: { label: "Free Assessment", href: "/#assessment" },
     svgType: "automation",
@@ -24,8 +24,8 @@ const slides = [
   {
     title: "Business Software",
     eyebrow: "PILLAR 03 · BUSINESS SOFTWARE [ IN DEVELOPMENT ]",
-    sub: "Qzenta develops next-generation business applications engineered specifically for growing enterprises. Our flagship software products — Qzenta Accounting and Qzenta Payroll — are currently in active engineering and private development.",
-    cta: { label: "View Software Roadmap", href: "/business-software" },
+    sub: "We are developing accounting and payroll software for South African small businesses, built on open source including Frappe Framework, ERPNext and Frappe HR. It is in private testing with synthetic data and not available to buy.",
+    cta: { label: "About the Software", href: "/business-software" },
     ctaSecondary: { label: "Register for Updates", href: "/business-software" },
     svgType: "software",
   },
@@ -34,23 +34,23 @@ const slides = [
 const capabilities = [
   {
     Icon: Globe,
-    title: "Edge Infrastructure",
-    detail: "Next.js & Vercel with Cloudflare perimeter security",
+    title: "Websites and Hosting",
+    detail: "Next.js on Vercel, DNS on Cloudflare",
   },
   {
     Icon: GitBranch,
     title: "Process Automation",
-    detail: "Resilient n8n workflow orchestration pipelines",
+    detail: "n8n workflows between your tools",
   },
   {
     Icon: Bot,
-    title: "Autonomous Agents",
-    detail: "Specialized AI agents for enquiry triage and operations",
+    title: "AI Agents",
+    detail: "Agents for enquiries and admin, with human review",
   },
   {
     Icon: ShieldCheck,
-    title: "Continuous Stewardship",
-    detail: "Proactive maintenance, dependency audits & health reports",
+    title: "Maintenance",
+    detail: "Updates, dependency checks and monthly reports",
   },
 ];
 
