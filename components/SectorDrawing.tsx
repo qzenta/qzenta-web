@@ -111,24 +111,31 @@ const drawings: Record<Sector, React.ReactNode> = {
   ),
 };
 
+const frame = "absolute inset-0 h-full w-full";
+
 export default function SectorDrawing({ sector }: { sector: Sector }) {
   return (
-    <svg
-      aria-hidden="true"
-      className="absolute inset-0 h-full w-full"
-      viewBox="0 0 480 260"
-      preserveAspectRatio="xMidYMid slice"
-      fill="none"
-    >
-      <g stroke="#1D3D44" strokeOpacity="0.7">
-        {[40, 85, 130, 175, 220].map((y) => (
-          <path key={y} d={`M0 ${y}H480`} />
-        ))}
-        {[60, 120, 180, 240, 300, 360, 420].map((x) => (
-          <path key={x} d={`M${x} 0V260`} />
-        ))}
-      </g>
-      {drawings[sector]}
-    </svg>
+    <>
+      {/* The grid fills the box; the drawing scales down instead of being cut off */}
+      <svg
+        aria-hidden="true"
+        className={frame}
+        viewBox="0 0 480 260"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+      >
+        <g stroke="#1D3D44" strokeOpacity="0.7">
+          {[40, 85, 130, 175, 220].map((y) => (
+            <path key={y} d={`M0 ${y}H480`} />
+          ))}
+          {[60, 120, 180, 240, 300, 360, 420].map((x) => (
+            <path key={x} d={`M${x} 0V260`} />
+          ))}
+        </g>
+      </svg>
+      <svg aria-hidden="true" className={frame} viewBox="0 0 480 260" fill="none">
+        {drawings[sector]}
+      </svg>
+    </>
   );
 }
