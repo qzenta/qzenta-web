@@ -72,7 +72,7 @@ export default function AboutPage() {
               Qzenta is small and led by its founder. You deal directly with the person responsible for your system. We use AI tools in our work. A person reviews the results and is responsible for them.
             </p>
             <p className="mt-4 text-onyx-500 dark:text-onyx-300 text-sm leading-relaxed">
-              We are also developing accounting and payroll software, <strong>Qzenta Accounting</strong> and <strong>Qzenta Payroll</strong>. It builds on open source, including Frappe Framework, ERPNext and Frappe HR. It is in private testing with synthetic data and not available to buy.
+              We are also developing accounting and payroll software, <strong>Qzenta Accounting</strong> and <strong>Qzenta Payroll</strong>. It builds on open source, including Frappe Framework, ERPNext and Frappe HR. It is in development and not available to buy.
             </p>
           </div>
 

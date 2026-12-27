@@ -130,7 +130,7 @@ const mainNavItems: NavItem[] = [
       {
         href: "/products",
         label: "Products in Development",
-        description: "What is in testing and what is planned",
+        description: "What is in development and what is planned",
         Icon: Rocket,
       },
       {

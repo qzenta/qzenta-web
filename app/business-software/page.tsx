@@ -8,7 +8,7 @@ import { ArrowRight, Check, FlaskConical, LifeBuoy, ShieldCheck, Wrench } from "
 export const metadata = pageMeta({
   title: "Business Software in Development",
   description:
-    "Accounting and payroll software in development at Qzenta, built on open source including Frappe Framework, ERPNext and Frappe HR. In private testing, not available to buy.",
+    "Accounting and payroll software in development at Qzenta, built on open source including Frappe Framework, ERPNext and Frappe HR. Not available to buy yet.",
   path: "/business-software",
 });
 
@@ -21,7 +21,7 @@ const additions = [
   {
     Icon: FlaskConical,
     title: "Testing",
-    desc: "We test each change with made-up companies and employees before we accept it.",
+    desc: "Each change has to pass its tests, with made-up companies and employees, before we accept it.",
   },
   {
     Icon: Wrench,
@@ -31,7 +31,7 @@ const additions = [
   {
     Icon: LifeBuoy,
     title: "Support",
-    desc: "Planned: help from the person responsible for your system, and updates that we have tested first.",
+    desc: "Planned: help from the person responsible for your system, and updates that are tested before you get them.",
   },
 ];
 
@@ -180,8 +180,8 @@ export default function BusinessSoftwarePage() {
         <div className="max-w-7xl mx-auto">
           <SectionHead eyebrow="What is planned" title="Two products">
             <p>
-              We list a function as planned until it has passed our tests. Today that is every function below, so
-              &ldquo;private testing&rdquo; does not mean that they are ready. There is no release date.
+              We list a function as planned until it is finished and checked. Today that is every function below. There is no
+              release date.
             </p>
           </SectionHead>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -193,12 +193,6 @@ export default function BusinessSoftwarePage() {
               >
                 <h3 className="text-2xl font-bold text-onyx-950 mb-3">{product.name}</h3>
                 <p className="text-sm text-onyx-500 leading-relaxed">{product.summary}</p>
-                {product.inTesting.length > 0 && (
-                  <>
-                    <h4 className="mt-6 text-xs font-semibold text-onyx-950 uppercase tracking-wide">In private testing</h4>
-                    <List items={product.inTesting} />
-                  </>
-                )}
                 <h4 className="mt-6 text-xs font-semibold text-onyx-950 uppercase tracking-wide">Planned</h4>
                 <List items={product.planned} />
               </div>

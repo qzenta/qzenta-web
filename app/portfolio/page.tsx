@@ -25,7 +25,7 @@ const deployments = [
     title: "Accounting and payroll software",
     category: "Own project, in development",
     desc: "Qzenta Accounting and Qzenta Payroll build on open source, including Frappe Framework, ERPNext and Frappe HR. We add controls, testing, setup and support.",
-    outcomes: "In private testing with synthetic data. Not available to buy, and not used for a real payroll.",
+    outcomes: "In development. Not available to buy, and not used for a real payroll.",
     stack: ["Frappe Framework", "ERPNext", "Frappe HR", "GitHub"],
     cover: null,
     Icon: Layers,

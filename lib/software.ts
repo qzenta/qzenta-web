@@ -1,18 +1,16 @@
 /**
  * The software in development, in one place.
- * Move a line from `planned` to `inTesting` only after it has run in a test
- * and the owner has confirmed it.
+ * A function stays under `planned` until the owner has confirmed it.
  */
 export type SoftwareProduct = {
   id: string;
   name: string;
   summary: string;
-  inTesting: string[];
   planned: string[];
 };
 
 export const STATE_TODAY =
-  "In private testing with synthetic data. Not available to buy, and not used for a real payroll.";
+  "In development. Not available to buy, and not used for a real payroll.";
 
 export const softwareProducts: SoftwareProduct[] = [
   {
@@ -20,7 +18,6 @@ export const softwareProducts: SoftwareProduct[] = [
     name: "Qzenta Accounting",
     summary:
       "Accounting software for South African small businesses, built on ERPNext and the Frappe Framework.",
-    inTesting: [],
     planned: [
       "Import of bank statements, matched to invoices and payments",
       "AI-assisted checks that point out unusual entries for a person to review",
@@ -32,7 +29,6 @@ export const softwareProducts: SoftwareProduct[] = [
     id: "payroll",
     name: "Qzenta Payroll & HR",
     summary: "Payroll software for South African employers, built on Frappe HR and ERPNext.",
-    inTesting: [],
     planned: [
       "PAYE, UIF and SDL calculation, and figures for the monthly EMP201",
       "Payslips and employee records, with access limited by role and company",

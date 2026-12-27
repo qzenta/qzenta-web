@@ -16,12 +16,12 @@ const principles = [
   {
     Icon: Lock,
     title: "Fixed versions",
-    desc: "We build on exact, recorded versions of the software underneath. An update is a change like any other. We test it before we take it over.",
+    desc: "The software underneath has an exact, recorded version. An update is a change like any other and goes through the same tests.",
   },
   {
     Icon: FlaskConical,
     title: "Tests before every change",
-    desc: "A change is tested before we accept it. If a test fails, the change does not go in until we know why.",
+    desc: "A change has to pass its tests before it goes in. If a test fails, it stays out until we know why.",
   },
   {
     Icon: Stamp,
@@ -41,7 +41,7 @@ const principles = [
   {
     Icon: UserRoundX,
     title: "No real personal data in tests",
-    desc: "We test with made-up companies and made-up people. Real names, salaries and ID numbers have no place in a test.",
+    desc: "Tests use made-up companies and made-up people. Real names, salaries and ID numbers have no place in a test.",
   },
 ];
 

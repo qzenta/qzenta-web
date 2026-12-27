@@ -18,7 +18,7 @@
 
 ## Wording
 - Claim only what is true today and can be shown. No invented numbers, clients or quotes.
-- Qzenta Accounting and Qzenta Payroll: in private testing with synthetic data, not available to buy, not used for a real payroll. No release dates.
+- Qzenta Accounting and Qzenta Payroll: in development, not available to buy, not used for a real payroll. Do not write that they are in testing. No release dates.
 - They build on open source. Credit Frappe Framework (MIT), ERPNext and Frappe HR (both GNU GPL v3).
 - Show a client project only with the client's written permission.
 

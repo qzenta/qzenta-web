@@ -13,30 +13,30 @@ import {
 export const metadata = pageMeta({
   title: "Products in Development",
   description:
-    "What Qzenta is building, what is in private testing, and what is only planned.",
+    "What Qzenta is developing, and what is only planned. None of it is for sale yet.",
   path: "/products",
 });
 
 const roadmapPhases = [
   {
     phase: "Accounting",
-    status: "In private testing",
+    status: "In development",
     title: "Qzenta Accounting",
-    desc: "Accounting software for South African small businesses, built on ERPNext and the Frappe Framework. In private testing with synthetic data. Not available to buy.",
+    desc: "Accounting software for South African small businesses, built on ERPNext and the Frappe Framework. In development. Not available to buy.",
     badgeClass: "bg-spring-500/10 text-spring-800 border-spring-500/30",
   },
   {
     phase: "Payroll",
-    status: "In private testing",
+    status: "In development",
     title: "Qzenta Payroll",
-    desc: "Payroll software for South African employers, built on Frappe HR and ERPNext. In private testing with synthetic data. Not available to buy, and not used for a real payroll.",
+    desc: "Payroll software for South African employers, built on Frappe HR and ERPNext. In development. Not available to buy, and not used for a real payroll.",
     badgeClass: "bg-spring-500/10 text-spring-800 border-spring-500/30",
   },
   {
     phase: "Later",
     status: "Planned",
     title: "Links to other business tools",
-    desc: "Connections between accounting, payroll, customer records and reports. Planned only, nothing to test yet.",
+    desc: "Connections between accounting, payroll, customer records and reports. Planned only.",
     badgeClass: "bg-onyx-50 text-onyx-500 border-onyx-100",
   },
 ];
@@ -65,7 +65,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="What we are building"
         title="Products in development"
-        sub="What is in private testing, and what is only planned. None of it is for sale yet."
+        sub="What we are developing, and what is only planned. None of it is for sale yet."
       />
 
       {/* State today */}
@@ -82,7 +82,7 @@ export default function ProductsPage() {
               <span className="text-xs text-onyx-300">Not released</span>
             </div>
             <p className="text-sm text-onyx-100 leading-relaxed">
-              Our website, hosting and automation services are available now. The software on this page is not: it is in private testing with synthetic data, not available to buy, and not used for a real payroll.
+              Our website, hosting and automation services are available now. The software on this page is not: it is in development, not available to buy, and not used for a real payroll.
             </p>
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function ProductsPage() {
             State of the work
           </p>
           <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-            In testing and planned
+            In development and planned
           </h2>
           <p className="mt-3 text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
             There is no release date. We will say so here when that changes.

@@ -45,13 +45,13 @@ That is the part we want to add: controls, testing, setup and support.
 ## How we work with it
 
 1. We write down the exact version we build on.
-2. We test each change with made-up companies and people, never with real personal data.
+2. Each change has to pass its tests. Tests use made-up companies and people, never real personal data.
 3. A person approves a change. Passing a test is not enough.
 4. We keep the licence notices and name the projects we use.
 
 ## Where we are today
 
-The software is in private testing with synthetic data. It is not available to buy, and it is not used for a real payroll. There is no release date.
+The software is in development. It is not available to buy, and it is not used for a real payroll. There is no release date.
     `.trim(),
   },
   {
