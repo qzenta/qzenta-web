@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import {
@@ -10,33 +10,33 @@ import {
   Cpu,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Products in Development",
   description:
-    "What Qzenta is building, what is in private testing, and what is only planned.",
-  openGraph: { url: "https://www.qzenta.com/products" },
-};
+    "What Qzenta is developing, and what is only planned. None of it is for sale yet.",
+  path: "/products",
+});
 
 const roadmapPhases = [
   {
     phase: "Accounting",
-    status: "In private testing",
+    status: "In development",
     title: "Qzenta Accounting",
-    desc: "Accounting software for South African small businesses, built on ERPNext and the Frappe Framework. In private testing with synthetic data. Not available to buy.",
-    badgeClass: "bg-spring-500/10 text-spring-400 border-spring-500/30",
+    desc: "Accounting software for South African small businesses, built on ERPNext and the Frappe Framework. In development. Not available to buy.",
+    badgeClass: "bg-spring-500/10 text-spring-800 border-spring-500/30",
   },
   {
     phase: "Payroll",
-    status: "In private testing",
+    status: "In development",
     title: "Qzenta Payroll",
-    desc: "Payroll software for South African employers, built on Frappe HR and ERPNext. In private testing with synthetic data. Not available to buy, and not used for a real payroll.",
-    badgeClass: "bg-spring-500/10 text-spring-400 border-spring-500/30",
+    desc: "Payroll software for South African employers, built on Frappe HR and ERPNext. In development. Not available to buy, and not used for a real payroll.",
+    badgeClass: "bg-spring-500/10 text-spring-800 border-spring-500/30",
   },
   {
     phase: "Later",
     status: "Planned",
     title: "Links to other business tools",
-    desc: "Connections between accounting, payroll, customer records and reports. Planned only, nothing to test yet.",
+    desc: "Connections between accounting, payroll, customer records and reports. Planned only.",
     badgeClass: "bg-onyx-50 text-onyx-500 border-onyx-100",
   },
 ];
@@ -65,15 +65,12 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="What we are building"
         title="Products in development"
-        sub="What is in private testing, and what is only planned. None of it is for sale yet."
-        image="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Desks with laptops in an office"
-        overlay="from-[#0C2228]/92 via-[#0C2228]/75 to-[#0C2228]/45"
+        sub="What we are developing, and what is only planned. None of it is for sale yet."
       />
 
       {/* State today */}
-      <section className="px-4 sm:px-6 lg:px-8 pt-12 pb-4 max-w-7xl mx-auto">
-        <div className="bg-onyx-800/80 border border-onyx-700 rounded-xl p-6 sm:p-8 flex items-start gap-4">
+      <section className="px-4 sm:px-6 lg:px-8 pt-12 pb-4 max-w-[84rem] mx-auto">
+        <div className="bg-onyx-900 border border-onyx-700 rounded-xl p-6 sm:p-8 flex items-start gap-4">
           <div className="w-10 h-10 rounded-lg bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-spring-400 shrink-0">
             <ShieldAlert className="w-5 h-5" />
           </div>
@@ -85,20 +82,20 @@ export default function ProductsPage() {
               <span className="text-xs text-onyx-300">Not released</span>
             </div>
             <p className="text-sm text-onyx-100 leading-relaxed">
-              Our website, hosting and automation services are available now. The software on this page is not: it is in private testing with synthetic data, not available to buy, and not used for a real payroll.
+              Our website, hosting and automation services are available now. The software on this page is not: it is in development, not available to buy, and not used for a real payroll.
             </p>
           </div>
         </div>
       </section>
 
       {/* Product Roadmap Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
         <div className="max-w-3xl mb-12">
-          <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
+          <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
             State of the work
           </p>
           <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-            In testing and planned
+            In development and planned
           </h2>
           <p className="mt-3 text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
             There is no release date. We will say so here when that changes.
@@ -113,7 +110,7 @@ export default function ProductsPage() {
             >
               <div className="max-w-2xl">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-bold text-spring-400 uppercase tracking-widest">
+                  <span className="text-xs font-bold text-spring-800 uppercase tracking-widest">
                     {item.phase}
                   </span>
                   <span
@@ -133,7 +130,7 @@ export default function ProductsPage() {
               <div className="shrink-0">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-lg border border-spring-500/40 text-spring-400 hover:bg-spring-500/10 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-lg border border-spring-500/40 text-spring-800 hover:bg-spring-500/10 transition-colors"
                 >
                   Register for Updates
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -148,7 +145,7 @@ export default function ProductsPage() {
       <section className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-12">
-            <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
+            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
               Trying things out
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950 dark:text-onyx-50">
@@ -165,7 +162,7 @@ export default function ProductsPage() {
                 key={item.title}
                 className="bg-white dark:bg-onyx-800 rounded-xl p-7 border border-onyx-100 dark:border-onyx-700"
               >
-                <div className="w-10 h-10 rounded-lg bg-spring-500/10 flex items-center justify-center text-spring-500 mb-4">
+                <div className="w-10 h-10 rounded-lg bg-spring-500/10 flex items-center justify-center text-spring-800 mb-4">
                   <item.Icon className="w-5 h-5" />
                 </div>
                 <h3 className="font-bold text-onyx-950 dark:text-onyx-50 text-base mb-2">

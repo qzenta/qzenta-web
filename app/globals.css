@@ -12,6 +12,7 @@
   --color-spring-500: #02F5A1;
   --color-spring-600: #00CC85;
   --color-spring-700: #00A06A;
+  --color-spring-800: #00734C; /* text on white and light grey */
   --color-spring-900: #014A33;
   --color-spring-950: #012619;
 
@@ -26,8 +27,10 @@
   --color-onyx-950: #07191E;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* ── Hero panel — slow horizontal pan (Ken Burns / parallax slide) ── */

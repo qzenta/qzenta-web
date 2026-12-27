@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Solutions",
   description:
     "Websites, domains, hosting, setup of business tools, and monthly maintenance for South African businesses.",
-  openGraph: { url: "https://www.qzenta.com/solutions" },
-};
+  path: "/solutions",
+});
 
 const services = [
   {
@@ -145,9 +145,9 @@ export default function SolutionsPage() {
       />
 
       {/* Core Infrastructure Services */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
         <div className="max-w-3xl mb-12">
-          <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
+          <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
             Pillar 01: Digital Infrastructure
           </p>
           <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
@@ -171,7 +171,7 @@ export default function SolutionsPage() {
               >
                 {s.number}
               </span>
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-spring-500/10 border border-spring-500/30 text-sm font-bold text-spring-500 dark:text-spring-400 select-none">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-spring-500/10 border border-spring-500/30 text-sm font-bold text-spring-800 dark:text-spring-400 select-none">
                 {s.number}
               </span>
               <h3 className="mt-4 text-xl font-bold text-onyx-950 dark:text-onyx-50">{s.title}</h3>
@@ -190,7 +190,7 @@ export default function SolutionsPage() {
       </section>
 
       {/* Cross-Link Banner to AI & Automation */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 max-w-[84rem] mx-auto">
         <div className="bg-onyx-800 rounded-2xl p-8 sm:p-10 border border-onyx-700 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-spring-400 bg-spring-500/10 border border-spring-500/25 px-2.5 py-1 rounded">
@@ -217,7 +217,7 @@ export default function SolutionsPage() {
       <section id="industries" className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-12">
-            <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
+            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
               Sector Solutions
             </p>
             <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
@@ -250,14 +250,14 @@ export default function SolutionsPage() {
                 </div>
 
                 <div className="lg:col-span-3 p-8">
-                  <span className="inline-block text-xs font-semibold text-spring-400 bg-spring-500/10 px-3 py-1 rounded uppercase tracking-wide border border-spring-500/20">
+                  <span className="inline-block text-xs font-semibold text-spring-800 bg-spring-500/10 px-3 py-1 rounded uppercase tracking-wide border border-spring-500/20">
                     {ind.tag}
                   </span>
                   <h3 className="mt-3 text-xl font-bold text-onyx-950 dark:text-onyx-50">{ind.title}</h3>
                   <p className="mt-3 text-xs sm:text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">{ind.desc}</p>
                   <Link
                     href="/contact"
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-spring-500 dark:text-spring-400 hover:text-spring-600 transition-colors"
+                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-spring-800 dark:text-spring-400 hover:text-onyx-950 transition-colors"
                   >
                     Discuss your sector requirements
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -273,7 +273,7 @@ export default function SolutionsPage() {
       <section className="px-4 sm:px-6 lg:px-8 py-20 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-12">
-            <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
+            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
               Our Process
             </p>
             <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
@@ -290,7 +290,7 @@ export default function SolutionsPage() {
                 key={p.step}
                 className="bg-white dark:bg-onyx-800 p-6 rounded-xl border border-onyx-100 dark:border-onyx-700"
               >
-                <span className="w-8 h-8 rounded-full bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-xs font-bold text-spring-400 mb-4">
+                <span className="w-8 h-8 rounded-full bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-xs font-bold text-spring-800 mb-4">
                   0{i + 1}
                 </span>
                 <h3 className="font-bold text-onyx-950 dark:text-onyx-50 text-sm mb-2">{p.step}</h3>
@@ -305,7 +305,7 @@ export default function SolutionsPage() {
       <section className="px-4 sm:px-6 lg:px-8 py-16 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-2">
+            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
               Commercial Baseline
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950 dark:text-onyx-50">
@@ -318,7 +318,7 @@ export default function SolutionsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             <div className="bg-white dark:bg-onyx-800 rounded-xl p-8 border border-onyx-100 dark:border-onyx-700">
-              <span className="text-xs font-bold uppercase tracking-wider text-spring-400 bg-spring-500/10 px-2.5 py-1 rounded">
+              <span className="text-xs font-bold uppercase tracking-wider text-spring-800 bg-spring-500/10 px-2.5 py-1 rounded">
                 Website Engineering
               </span>
               <p className="text-3xl font-extrabold text-onyx-950 dark:text-onyx-50 mt-4">
@@ -330,11 +330,11 @@ export default function SolutionsPage() {
             </div>
 
             <div className="bg-white dark:bg-onyx-800 rounded-xl p-8 border border-spring-500/40 shadow-[0_0_24px_rgba(2,245,161,0.08)]">
-              <span className="text-xs font-bold uppercase tracking-wider text-spring-400 bg-spring-500/10 px-2.5 py-1 rounded">
+              <span className="text-xs font-bold uppercase tracking-wider text-spring-800 bg-spring-500/10 px-2.5 py-1 rounded">
                 Managed Hosting &amp; Maintenance
               </span>
               <p className="text-3xl font-extrabold text-onyx-950 dark:text-onyx-50 mt-4">
-                Starting at R750<span className="text-base font-normal text-onyx-400">/mo</span>
+                Starting at R750<span className="text-base font-normal text-onyx-500">/mo</span>
               </p>
               <p className="mt-2 text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">
                 Hosting on Vercel, regular checks, SSL renewal, updates and a short monthly report.

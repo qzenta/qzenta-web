@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Terms of Service",
   description: "Terms of Service for Qzenta (Pty) Ltd.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -20,7 +21,7 @@ export default function TermsPage() {
       </Link>
 
       <h1 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50 mb-2">Terms of Service</h1>
-      <p className="text-sm text-onyx-300 mb-8">Last updated: May 2026</p>
+      <p className="text-sm text-onyx-500 mb-8">Last updated: May 2026</p>
 
       <div className="space-y-6 text-onyx-500 text-sm leading-relaxed">
         <p>
@@ -66,7 +67,7 @@ export default function TermsPage() {
           <h2 className="text-onyx-950 dark:text-onyx-50 font-semibold mb-2">Contact</h2>
           <p>
             Questions about these terms can be directed to{" "}
-            <a href="mailto:info@qzenta.com" className="text-spring-500 hover:text-spring-400">
+            <a href="mailto:info@qzenta.com" className="text-spring-800 hover:text-onyx-950">
               info@qzenta.com
             </a>
             .

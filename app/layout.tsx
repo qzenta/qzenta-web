@@ -40,6 +40,7 @@ const orgSchema = {
   "@type": "Organization",
   name: "Qzenta (Pty) Ltd",
   url: "https://www.qzenta.com",
+  sameAs: ["https://github.com/qzenta"],
   logo: "https://www.qzenta.com/brand/logo-horizontal.svg",
   contactPoint: {
     "@type": "ContactPoint",
@@ -55,7 +56,7 @@ const orgSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en-ZA" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -65,8 +66,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-white text-slate-900 antialiased flex flex-col min-h-screen font-sans">
         <GoogleAnalytics />
         <MicrosoftClarity />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-onyx-950 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to content
+        </a>
         <Nav />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

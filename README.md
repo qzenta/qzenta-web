@@ -36,6 +36,8 @@ Copy `.env.local` and fill in your values:
 | `/solutions` | `app/solutions/page.tsx` |
 | `/ai-automation` | `app/ai-automation/page.tsx` |
 | `/business-software` | `app/business-software/page.tsx` |
+| `/how-we-build` | `app/how-we-build/page.tsx` |
+| `/open-source` | `app/open-source/page.tsx` |
 | `/products` | `app/products/page.tsx` |
 | `/portfolio` | `app/portfolio/page.tsx` |
 | `/about` | `app/about/page.tsx` |

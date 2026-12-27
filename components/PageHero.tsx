@@ -1,10 +1,12 @@
 import Image from "next/image";
+import HeroPattern from "./HeroPattern";
 
 interface PageHeroProps {
   eyebrow: string;
   title: string;
   sub?: string;
-  image: string;
+  /** Leave out to show the Qzenta line drawing */
+  image?: string;
   imageAlt?: string;
   /** Tailwind gradient for the overlay — defaults to dark onyx */
   overlay?: string;
@@ -19,17 +21,23 @@ export default function PageHero({
   overlay = "from-[#0C2228]/85 via-[#0C2228]/70 to-[#0C2228]/50",
 }: PageHeroProps) {
   return (
-    <section className="relative px-4 sm:px-6 lg:px-8 pt-24 pb-16 overflow-hidden min-h-[40vh] flex items-end">
-      <Image
-        src={image}
-        alt={imageAlt}
-        fill
-        className="object-cover object-center"
-        sizes="100vw"
-        priority
-        aria-hidden={!imageAlt}
-      />
-      <div className={`absolute inset-0 bg-gradient-to-r ${overlay}`} />
+    <section className="relative px-4 sm:px-6 lg:px-8 pt-24 pb-16 overflow-hidden min-h-[40vh] flex items-end bg-onyx-900">
+      {image ? (
+        <>
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            className="object-cover object-center"
+            sizes="100vw"
+            priority
+            aria-hidden={!imageAlt}
+          />
+          <div className={`absolute inset-0 bg-gradient-to-r ${overlay}`} />
+        </>
+      ) : (
+        <HeroPattern />
+      )}
       {/* Bottom fade into page body */}
       <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#07191E] to-transparent" />
 
@@ -41,7 +49,7 @@ export default function PageHero({
           {title}
         </h1>
         {sub && (
-          <p className="mt-4 text-lg text-onyx-300 max-w-2xl leading-relaxed">{sub}</p>
+          <p className="mt-4 text-lg text-onyx-100 max-w-2xl leading-relaxed">{sub}</p>
         )}
       </div>
     </section>

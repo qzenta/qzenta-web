@@ -24,7 +24,7 @@ const slides = [
   {
     title: "Business Software",
     eyebrow: "PILLAR 03 · BUSINESS SOFTWARE [ IN DEVELOPMENT ]",
-    sub: "We are developing accounting and payroll software for South African small businesses, built on open source including Frappe Framework, ERPNext and Frappe HR. It is in private testing with synthetic data and not available to buy.",
+    sub: "We are developing accounting and payroll software for South African small businesses, built on open source including Frappe Framework, ERPNext and Frappe HR. It is in development and not available to buy.",
     cta: { label: "About the Software", href: "/business-software" },
     ctaSecondary: { label: "Register for Updates", href: "/business-software" },
     svgType: "software",
@@ -130,10 +130,12 @@ export default function HeroCarousel() {
       {/* Bottom fade into next section */}
       <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-slate-950 to-transparent pointer-events-none" />
 
-      {/* Main Content Area with aria-live polite */}
+      <h1 className="sr-only">Qzenta: websites, automation and business software</h1>
+
+      {/* Slide text, announced only while the slides stand still */}
       <div
         className="relative z-10 flex flex-col lg:flex-row items-center justify-between flex-1 px-6 sm:px-10 lg:px-20 pt-16 pb-6 max-w-7xl mx-auto w-full gap-8"
-        aria-live="polite"
+        aria-live={reducedMotion || paused ? "polite" : "off"}
         aria-atomic="true"
       >
         {/* Left column: text content */}
@@ -142,13 +144,13 @@ export default function HeroCarousel() {
             {slide.eyebrow}
           </p>
 
-          <h1
+          <h2
             key={`title-${current}`}
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight"
             style={{ animation: reducedMotion ? "none" : "fadeInSlide 0.5s ease both" }}
           >
             {slide.title}
-          </h1>
+          </h2>
 
           <p
             key={`sub-${current}`}
@@ -162,7 +164,7 @@ export default function HeroCarousel() {
           <div className="mt-6 flex items-center gap-3 flex-wrap">
             <Link
               href={slide.cta.href}
-              className="px-6 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm transition-colors shadow-lg shadow-emerald-950/30 inline-block focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              className="px-6 py-3 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors shadow-lg shadow-emerald-950/30 inline-block focus:outline-none focus:ring-2 focus:ring-emerald-400"
             >
               {slide.cta.label} &rarr;
             </Link>
@@ -191,10 +193,15 @@ export default function HeroCarousel() {
                   key={i}
                   onClick={() => go(i)}
                   aria-label={`Go to slide ${i + 1}: ${slides[i].title}`}
-                  className={`rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
-                    i === current ? "w-8 h-2.5 bg-emerald-400" : "w-2.5 h-2.5 bg-white/30 hover:bg-emerald-400/60"
-                  }`}
-                />
+                  aria-current={i === current}
+                  className="group flex min-w-6 h-6 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                >
+                  <span
+                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                      i === current ? "w-8 bg-emerald-400" : "w-2.5 bg-white/50 group-hover:bg-emerald-400/60"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
             <button
@@ -284,7 +291,7 @@ export default function HeroCarousel() {
               <text x="225" y="135" fill="#38bdf8" fontSize="11" fontWeight="bold">Qzenta Payroll</text>
               <text x="225" y="155" fill="#94a3b8" fontSize="10">[ In Development ]</text>
               <rect x="60" y="200" width="280" height="50" rx="8" fill="#1e293b" />
-              <text x="75" y="230" fill="#cbd5e1" fontSize="11">Cloud-native South African SME suite</text>
+              <text x="75" y="230" fill="#cbd5e1" fontSize="11">Built on open source</text>
             </svg>
           )}
         </div>
