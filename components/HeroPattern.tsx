@@ -41,7 +41,7 @@ const drawings: Record<HeroDrawing, React.ReactNode> = {
   // A website with its domain, certificate and hosting
   hosting: (
     <>
-      <path d="M500 130H560V84H596M560 130V190H596" {...line} />
+      <path d="M500 130H560V84H596M560 130V203H596" {...line} />
       <rect x="300" y="60" width="200" height="150" rx="10" {...panel} />
       <path d="M300 88H500" stroke="#02F5A1" strokeOpacity="0.4" />
       <g fill={accent}>
@@ -71,10 +71,10 @@ const drawings: Record<HeroDrawing, React.ReactNode> = {
   ),
   // An enquiry is sorted, a draft is written, a person checks it
   workflow: (
-    <>
-      <path d="M326 150H376M444 150H494M562 150H606" {...line} />
+    <g transform="translate(144 30) scale(0.8)">
+      <path d="M326 150H368M444 150H486M562 150H598" {...line} />
       <g stroke={accent} strokeWidth="1.5">
-        <path d="M369 144l7 6-7 6M487 144l7 6-7 6M599 144l7 6-7 6" />
+        <path d="M362 144l7 6-7 6M480 144l7 6-7 6M592 144l7 6-7 6" />
       </g>
       <rect x="256" y="126" width="70" height="48" rx="8" {...panel} />
       <path d="M262 134l29 21 29-21" stroke={accent} strokeWidth="1.5" />
@@ -99,7 +99,7 @@ const drawings: Record<HeroDrawing, React.ReactNode> = {
       <path d="M624 168a16 14 0 0 1 32 0z" fill={accent} />
       <circle cx="666" cy="122" r="12" fill={accent} />
       <path d="M660 122l4 5 8-9" stroke="#07191E" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-    </>
+    </g>
   ),
 };
 
@@ -107,7 +107,7 @@ export default function HeroPattern({ drawing = "network" }: { drawing?: HeroDra
   return (
     <svg
       aria-hidden="true"
-      className="hidden md:block absolute inset-y-0 right-0 h-full w-3/5 opacity-80"
+      className={`hidden ${drawing === "network" ? "md:block" : "xl:block"} absolute inset-y-0 right-0 h-full w-3/5 opacity-80`}
       viewBox="0 0 720 320"
       preserveAspectRatio="xMaxYMid slice"
       fill="none"

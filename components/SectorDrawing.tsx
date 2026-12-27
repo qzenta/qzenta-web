@@ -30,8 +30,8 @@ const drawings: Record<Sector, React.ReactNode> = {
   // A contact form that arrives in the inbox
   professional: (
     <>
-      <path d="M232 130H292" {...line} />
-      <path d="M284 123l8 7-8 7" stroke={accent} strokeWidth="1.5" />
+      <path d="M232 130H284" {...line} />
+      <path d="M277 123l8 7-8 7" stroke={accent} strokeWidth="1.5" />
       <rect x="112" y="52" width="120" height="156" rx="10" {...panel} />
       <rect x="128" y="70" width="48" height="6" rx="3" {...text} />
       <rect x="128" y="86" width="88" height="18" rx="4" stroke="#87A6AA" strokeOpacity="0.5" />
