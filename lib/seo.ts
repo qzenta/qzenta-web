@@ -19,7 +19,7 @@ export function pageMeta({ title, description, path, publishedTime }: PageMeta):
     siteName: "Qzenta",
     title,
     description,
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   };
   return {
     title,
