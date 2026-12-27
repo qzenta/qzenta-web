@@ -79,7 +79,7 @@ export default function PortfolioPage() {
                       <d.Icon className="w-14 h-14" aria-hidden="true" />
                     </div>
                   )}
-                  <span className="absolute top-4 left-4 text-xs font-semibold text-spring-400 uppercase tracking-wider bg-onyx-950/85 px-3 py-1 rounded-full border border-spring-500/30">
+                  <span className="absolute bottom-4 left-4 text-xs font-semibold text-spring-400 uppercase tracking-wider bg-onyx-950/85 px-3 py-1 rounded-full border border-spring-500/30">
                     {d.category}
                   </span>
                 </div>
