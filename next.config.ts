@@ -1,14 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
-  },
   async redirects() {
     // One address for all domains: everything goes to www.qzenta.com
     const otherHosts = ["qzenta.com", "qzenta.co.za", "www.qzenta.co.za"].map((host) => ({
