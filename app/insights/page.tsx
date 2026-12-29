@@ -2,6 +2,8 @@ import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { posts } from "@/lib/posts";
 import PageHero from "@/components/PageHero";
+import PostGraphic from "@/components/PostGraphic";
+import { ArrowRight } from "lucide-react";
 
 export const metadata = pageMeta({
   title: "Insights",
@@ -28,35 +30,31 @@ export default function InsightsPage() {
         drawing="guides"
       />
 
-      {/* Posts grid */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {posts.map((post) => (
+      {/* Posts grid. The newest article takes the full width on large screens. */}
+      <section className="page-grid bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="max-w-[84rem] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          {posts.map((post, i) => (
             <Link
               key={post.slug}
               href={`/insights/${post.slug}`}
-              className="group block bg-white dark:bg-onyx-800 rounded-xl border border-onyx-100 dark:border-onyx-700 hover:border-spring-500/40 hover:shadow-[0_0_24px_rgba(2,245,161,0.08)] transition-all overflow-hidden flex flex-col justify-between"
+              className={`group flex flex-col overflow-hidden rounded-2xl border border-onyx-100 bg-white transition-all hover:border-spring-700 hover:shadow-md ${
+                i === 0 ? "sm:col-span-2 lg:grid lg:grid-cols-2 lg:items-center" : ""
+              }`}
             >
-              <div className="p-7">
-                <div className="flex items-center gap-3 text-xs text-onyx-500 dark:text-onyx-300 mb-4">
+              <PostGraphic slug={post.slug} decorative />
+              <div className={`flex flex-1 flex-col p-5 sm:p-7 ${i === 0 ? "lg:p-10" : ""}`}>
+                <div className="flex flex-wrap items-center gap-x-3 text-sm text-onyx-500">
                   <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  <span>&middot;</span>
+                  <span aria-hidden="true">&middot;</span>
                   <span>{post.readTime}</span>
                 </div>
-                <h2 className="font-bold text-lg text-onyx-950 dark:text-onyx-50 group-hover:text-onyx-950 dark:group-hover:text-onyx-950 transition-colors leading-snug">
+                <h2 className={`mt-2 font-bold leading-snug text-onyx-950 ${i === 0 ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"}`}>
                   {post.title}
                 </h2>
-                <p className="mt-3 text-xs sm:text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed line-clamp-3">
-                  {post.excerpt}
-                </p>
-              </div>
-
-              <div className="px-7 pb-6 pt-2 border-t border-onyx-100 dark:border-onyx-700">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-spring-800 dark:text-spring-400 group-hover:gap-2 transition-all">
+                <p className="mt-2 text-sm sm:text-base leading-relaxed text-onyx-500">{post.excerpt}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-spring-800">
                   Read article
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
             </Link>

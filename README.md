@@ -59,7 +59,10 @@ Blog content lives in `lib/posts.ts` as static data. To add a new post:
 
 1. Add a new entry to the `posts` array in `lib/posts.ts`
 2. The post is automatically available at `/insights/[slug]`
-3. The sitemap updates automatically on the next build
+3. Add a drawing for the slug in `components/PostGraphic.tsx`
+4. The sitemap updates automatically on the next build
+
+Inside the text, `**words**` is bold and `[words](/page)` links to a page of this site.
 
 ---
 
