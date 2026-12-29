@@ -25,6 +25,7 @@ export default function InsightsPage() {
         eyebrow="Practical Guides & Perspectives"
         title="Technical Insights"
         sub="Practical guides on web infrastructure, IT management, automation pipelines, and building a reliable digital presence in South Africa."
+        drawing="guides"
       />
 
       {/* Posts grid */}

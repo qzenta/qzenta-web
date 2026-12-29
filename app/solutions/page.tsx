@@ -1,6 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import StepList from "@/components/StepList";
 import SectorDrawing, { type Sector } from "@/components/SectorDrawing";
 import { ArrowRight } from "lucide-react";
 
@@ -138,8 +139,8 @@ export default function SolutionsPage() {
       />
 
       {/* Core Infrastructure Services */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
-        <div className="max-w-3xl mb-12">
+      <section className="px-4 sm:px-6 lg:px-8 pt-10 pb-6 sm:pt-16 max-w-[84rem] mx-auto">
+        <div className="max-w-3xl mb-6 sm:mb-12">
           <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
             Pillar 01: Digital Infrastructure
           </p>
@@ -151,12 +152,12 @@ export default function SolutionsPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
           {services.map((s) => (
             <div
               id={s.id}
               key={s.number}
-              className="relative bg-white dark:bg-white/5 dark:backdrop-blur-sm rounded-xl p-8 border border-onyx-100 dark:border-white/10 hover:border-spring-500/40 dark:hover:border-spring-500/30 hover:shadow-[0_0_24px_rgba(2,245,161,0.08)] transition-all overflow-hidden group"
+              className="relative scroll-mt-24 bg-white dark:bg-white/5 dark:backdrop-blur-sm rounded-xl p-5 sm:p-8 border border-onyx-100 dark:border-white/10 hover:border-spring-500/40 dark:hover:border-spring-500/30 hover:shadow-[0_0_24px_rgba(2,245,161,0.08)] transition-all overflow-hidden group"
             >
               <span
                 aria-hidden
@@ -168,11 +169,11 @@ export default function SolutionsPage() {
                 {s.number}
               </span>
               <h3 className="mt-4 text-xl font-bold text-onyx-950 dark:text-onyx-50">{s.title}</h3>
-              <p className="mt-2 text-sm text-onyx-500 dark:text-onyx-300">{s.summary}</p>
-              <ul className="mt-6 space-y-3">
+              <p className="mt-2 text-base text-onyx-500 dark:text-onyx-300">{s.summary}</p>
+              <ul className="mt-4 space-y-2.5">
                 {s.details.map((d) => (
-                  <li key={d} className="flex items-start gap-3 text-xs sm:text-sm text-onyx-500 dark:text-onyx-300">
-                    <span className="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-spring-500" />
+                  <li key={d} className="flex items-start gap-3 text-sm text-onyx-500 dark:text-onyx-300">
+                    <span className="mt-[7px] shrink-0 w-1.5 h-1.5 rounded-full bg-spring-700" />
                     <span>{d}</span>
                   </li>
                 ))}
@@ -183,16 +184,16 @@ export default function SolutionsPage() {
       </section>
 
       {/* Cross-Link Banner to AI & Automation */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 max-w-[84rem] mx-auto">
-        <div className="bg-onyx-800 rounded-2xl p-8 sm:p-10 border border-onyx-700 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <section className="px-4 sm:px-6 lg:px-8 pb-10 sm:py-10 max-w-[84rem] mx-auto">
+        <div className="dark-grid bg-onyx-900 rounded-2xl p-5 sm:p-10 border border-onyx-700 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-spring-400 bg-spring-500/10 border border-spring-500/25 px-2.5 py-1 rounded">
+            <span className="text-xs font-bold uppercase tracking-wider text-spring-400 bg-spring-500/10 border border-spring-500/25 px-2.5 py-1 rounded">
               Pillar 02: Intelligent Automation
             </span>
             <h3 className="text-xl font-bold text-onyx-50 mt-3 mb-2">
               Looking for AI agents &amp; n8n workflows?
             </h3>
-            <p className="text-xs sm:text-sm text-onyx-300 max-w-2xl leading-relaxed">
+            <p className="text-sm text-onyx-100 max-w-2xl leading-relaxed">
               See how we use workflows and AI agents for enquiries, documents and deadline reminders, starting from R18,000.
             </p>
           </div>
@@ -207,9 +208,9 @@ export default function SolutionsPage() {
       </section>
 
       {/* Sector Solutions (Consolidated from /industries) */}
-      <section id="industries" className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
+      <section id="industries" className="px-4 sm:px-6 lg:px-8 page-grid py-10 sm:py-20 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-12">
+          <div className="max-w-3xl mb-6 sm:mb-12">
             <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
               Sector Solutions
             </p>
@@ -221,7 +222,7 @@ export default function SolutionsPage() {
             </p>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {industries.map((ind) => (
               <div
                 key={ind.id}
@@ -235,15 +236,15 @@ export default function SolutionsPage() {
                   </span>
                 </div>
 
-                <div className="lg:col-span-3 p-8">
+                <div className="lg:col-span-3 p-5 sm:p-8">
                   <span className="inline-block text-xs font-semibold text-spring-800 bg-spring-500/10 px-3 py-1 rounded uppercase tracking-wide border border-spring-500/20">
                     {ind.tag}
                   </span>
                   <h3 className="mt-3 text-xl font-bold text-onyx-950 dark:text-onyx-50">{ind.title}</h3>
-                  <p className="mt-3 text-xs sm:text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">{ind.desc}</p>
+                  <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">{ind.desc}</p>
                   <Link
                     href="/contact"
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-spring-800 dark:text-spring-400 hover:text-onyx-950 transition-colors"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-spring-800 dark:text-spring-400 hover:text-onyx-950 transition-colors"
                   >
                     Discuss your sector requirements
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -256,9 +257,9 @@ export default function SolutionsPage() {
       </section>
 
       {/* Process */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20 border-t border-onyx-100 dark:border-onyx-700">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-20 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-12">
+          <div className="max-w-3xl mb-6 sm:mb-12">
             <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
               Our Process
             </p>
@@ -270,20 +271,7 @@ export default function SolutionsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-            {processSteps.map((p, i) => (
-              <div
-                key={p.step}
-                className="bg-white dark:bg-onyx-800 p-6 rounded-xl border border-onyx-100 dark:border-onyx-700"
-              >
-                <span className="w-8 h-8 rounded-full bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-xs font-bold text-spring-800 mb-4">
-                  0{i + 1}
-                </span>
-                <h3 className="font-bold text-onyx-950 dark:text-onyx-50 text-sm mb-2">{p.step}</h3>
-                <p className="text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">{p.desc}</p>
-              </div>
-            ))}
-          </div>
+          <StepList steps={processSteps} />
         </div>
       </section>
 
@@ -331,15 +319,15 @@ export default function SolutionsPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-950 border-t border-onyx-800 text-center">
+      <section className="px-4 sm:px-6 lg:px-8 dark-grid py-10 sm:py-20 bg-onyx-950 border-t border-onyx-800 text-center">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-onyx-50">Ready to build on a solid foundation?</h2>
-          <p className="mt-3 text-onyx-300 text-sm sm:text-base max-w-md mx-auto">
+          <p className="mt-3 text-onyx-100 text-sm sm:text-base max-w-md mx-auto">
             Tell us what you need and we&apos;ll suggest a way to do it.
           </p>
           <Link
             href="/contact"
-            className="mt-8 inline-block px-8 py-3.5 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors"
+            className="mt-6 inline-block px-8 py-3.5 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors"
           >
             Get in Touch
           </Link>

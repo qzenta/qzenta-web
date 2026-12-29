@@ -54,15 +54,16 @@ export default function OpenSourcePage() {
         eyebrow="Open source"
         title="The open source we build on"
         sub="Our work stands on software that other people wrote and shared. Here are the main projects, with their licences."
+        drawing="branches"
       />
 
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[68rem] mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 max-w-[68rem] mx-auto">
         <SectionHead eyebrow="Business software" title="The accounting and payroll software in development">
           <p>Not released yet. It builds on open source, including:</p>
         </SectionHead>
         <ProjectTable caption="Open source projects under the business software" projects={softwareBase} />
 
-        <div className="mt-16">
+        <div className="mt-10 sm:mt-16">
           <SectionHead eyebrow="Website" title="This website">
             <p>The main projects behind the page you are reading:</p>
           </SectionHead>
@@ -84,16 +85,16 @@ export default function OpenSourcePage() {
         </p>
       </section>
 
-      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-onyx-50 border-t border-onyx-100">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div>
+      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 page-grid bg-onyx-50 border-t border-onyx-100">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6">
+          <div className="rounded-2xl border border-onyx-100 bg-white p-5 sm:p-8">
             <h2 className="text-2xl font-bold text-onyx-950">Credit</h2>
             <p className="mt-3 text-sm sm:text-base text-onyx-500 leading-relaxed">
               The credit for these projects belongs to their authors and contributors. Project names belong to their owners.
               Qzenta is independent and not affiliated with Frappe Technologies or any other project on this page.
             </p>
           </div>
-          <div>
+          <div className="rounded-2xl border border-onyx-100 bg-white p-5 sm:p-8">
             <h2 className="text-2xl font-bold text-onyx-950">Licences</h2>
             <p className="mt-3 text-sm sm:text-base text-onyx-500 leading-relaxed">
               We keep the licence notices and follow the terms. ERPNext and Frappe HR are under the GNU GPL v3. If we pass on
@@ -103,7 +104,7 @@ export default function OpenSourcePage() {
         </div>
       </section>
 
-      <section id="security" className="scroll-mt-24 px-4 sm:px-6 lg:px-8 py-16 border-t border-onyx-100">
+      <section id="security" className="scroll-mt-24 px-4 sm:px-6 lg:px-8 py-10 sm:py-16 border-t border-onyx-100">
         <div className="max-w-5xl mx-auto">
           <SectionHead eyebrow="Security" title="How to report a security finding">
             <p>Did you find a weakness in this website or in something else we run? Please tell us before you tell others.</p>

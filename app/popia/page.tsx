@@ -1,5 +1,5 @@
 import { pageMeta } from "@/lib/seo";
-import Link from "next/link";
+import LegalShell from "@/components/LegalShell";
 
 export const metadata = pageMeta({
   title: "POPIA Notice",
@@ -10,20 +10,12 @@ export const metadata = pageMeta({
 
 export default function PopiaPage() {
   return (
-    <>
-      <section className="px-4 sm:px-6 lg:px-8 pt-20 pb-12 max-w-[84rem] mx-auto">
-        <p className="text-spring-800 text-xs font-semibold tracking-[0.3em] uppercase mb-4">
-          Legal
-        </p>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-onyx-950 dark:text-onyx-50 tracking-tight">POPIA Notice</h1>
-        <p className="mt-4 text-lg text-onyx-500 max-w-2xl leading-relaxed">
-          Protection of Personal Information Act (Act 4 of 2013) — how Qzenta (Pty) Ltd
-          collects, uses, and protects your personal information.
-        </p>
-        <p className="mt-2 text-sm text-onyx-500">Last updated: December 2026</p>
-      </section>
-
-      <section className="px-4 sm:px-6 lg:px-8 pb-24 max-w-3xl mx-auto">
+    <LegalShell
+      title="POPIA Notice"
+      sub="Protection of Personal Information Act (Act 4 of 2013) — how Qzenta (Pty) Ltd collects, uses, and protects your personal information."
+      updated="December 2026"
+      path="/popia"
+    >
         <div className="space-y-10 text-onyx-500 leading-relaxed">
 
           <div>
@@ -34,7 +26,7 @@ export default function PopiaPage() {
               Commission (CIPC). We provide IT infrastructure and web services based in Johannesburg,
               South Africa. Our registered information officer is Daniel Amoah, reachable
               at{" "}
-              <a href="mailto:info@qzenta.com" className="text-spring-800 hover:text-onyx-950 transition-colors">
+              <a href="mailto:info@qzenta.com" className="text-spring-800 underline underline-offset-4 hover:text-onyx-950 transition-colors">
                 info@qzenta.com
               </a>.
             </p>
@@ -50,8 +42,8 @@ export default function PopiaPage() {
                 "Technical information about your domains, hosting, and infrastructure that you share with us in the course of service delivery",
                 "Correspondence between you and Qzenta via email or WhatsApp",
               ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm">
-                  <span className="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-spring-500" />
+                <li key={item} className="flex items-start gap-3 text-base">
+                  <span className="mt-2.5 shrink-0 w-1.5 h-1.5 rounded-full bg-spring-500" />
                   {item}
                 </li>
               ))}
@@ -68,8 +60,8 @@ export default function PopiaPage() {
                 "To communicate service updates, invoices, or support information",
                 "To comply with our legal obligations",
               ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm">
-                  <span className="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-spring-500" />
+                <li key={item} className="flex items-start gap-3 text-base">
+                  <span className="mt-2.5 shrink-0 w-1.5 h-1.5 rounded-full bg-spring-500" />
                   {item}
                 </li>
               ))}
@@ -116,8 +108,8 @@ export default function PopiaPage() {
                 "Object to the processing of your personal information",
                 "Lodge a complaint with the Information Regulator of South Africa",
               ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm">
-                  <span className="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-spring-500" />
+                <li key={item} className="flex items-start gap-3 text-base">
+                  <span className="mt-2.5 shrink-0 w-1.5 h-1.5 rounded-full bg-spring-500" />
                   {item}
                 </li>
               ))}
@@ -148,19 +140,6 @@ export default function PopiaPage() {
           </div>
 
         </div>
-
-        <div className="mt-16 pt-8 border-t border-onyx-700 flex flex-wrap gap-4 text-sm">
-          <Link href="/privacy" className="text-spring-800 hover:text-onyx-950 transition-colors">
-            Privacy Policy
-          </Link>
-          <Link href="/terms" className="text-spring-800 hover:text-onyx-950 transition-colors">
-            Terms of Service
-          </Link>
-          <Link href="/contact" className="text-spring-800 hover:text-onyx-950 transition-colors">
-            Contact Us
-          </Link>
-        </div>
-      </section>
-    </>
+    </LegalShell>
   );
 }

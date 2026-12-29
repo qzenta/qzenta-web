@@ -72,7 +72,7 @@ export default function AssessmentForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white rounded-xl border border-emerald-100 shadow-sm p-6 sm:p-8 max-w-md mx-auto space-y-4"
+      className="bg-white rounded-xl border border-emerald-100 shadow-sm p-6 sm:p-8 max-w-md mx-auto space-y-4 text-left"
     >
       <div>
         <label htmlFor="assessment-business" className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
