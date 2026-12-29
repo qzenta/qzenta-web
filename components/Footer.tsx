@@ -7,6 +7,7 @@ const capabilityLinks = [
   { href: "/ai-automation#workflows", label: "n8n Workflow Pipelines" },
   { href: "/solutions#domains", label: "Managed Hosting & Vercel" },
   { href: "/solutions#infrastructure", label: "Cloud Integrations" },
+  { href: "/pricing", label: "Pricing" },
 ];
 
 const softwareDevLinks = [

@@ -13,6 +13,7 @@ import {
   Lock,
   Headphones,
 } from "lucide-react";
+import { rand, servicePrices } from "@/lib/pricing";
 
 export const metadata = pageMeta({
   title: "AI & Automation",
@@ -114,7 +115,7 @@ export default function AIAutomationPage() {
               </h2>
             </div>
             <p className="mt-3 md:mt-0 text-sm font-semibold text-spring-800 dark:text-spring-400">
-              Starting from R35,000 once-off
+              Starting from {rand(servicePrices.agents)} once-off
             </p>
           </div>
 
@@ -166,7 +167,7 @@ export default function AIAutomationPage() {
               n8n workflows between your tools
             </h2>
             <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-              Workflows starting from R18,000. Larger setups are quoted on request.
+              Workflows starting from {rand(servicePrices.workflows)}. Larger setups are quoted on request.
             </p>
           </div>
 

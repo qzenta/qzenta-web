@@ -19,6 +19,8 @@ import {
 import AssessmentForm from "@/components/AssessmentForm";
 import HeroCarousel from "@/components/HeroCarousel";
 import ServiceTagMarquee from "@/components/ServiceTagMarquee";
+import PackageCards from "@/components/PackageCards";
+import { rand, servicePrices } from "@/lib/pricing";
 
 export const metadata = pageMeta({
   title: "Qzenta | Business Technology, Software & Automation",
@@ -57,28 +59,28 @@ const productOverview = [
     Icon: Globe,
     name: "Website Engineering",
     desc: "Websites built with Next.js, with page titles, descriptions and a sitemap for search engines.",
-    price: "Starting at R8,500",
+    price: `Starting at ${rand(servicePrices.website)}`,
     href: "/solutions#web",
   },
   {
     Icon: Server,
     name: "Hosting & Domains",
     desc: "Hosting on Vercel, domain renewals, SSL certificates and DNS.",
-    price: "Starting at R750/mo",
+    price: `Starting at ${rand(servicePrices.hosting)}/mo`,
     href: "/solutions#domains",
   },
   {
     Icon: Zap,
     name: "Workflow Automation",
     desc: "n8n workflows that connect your CRM, email, WhatsApp and internal steps.",
-    price: "Starting at R18,000",
+    price: `Starting at ${rand(servicePrices.workflows)}`,
     href: "/ai-automation#workflows",
   },
   {
     Icon: Bot,
     name: "AI Agents",
     desc: "Agents for enquiries, proposal drafts and deadline reminders, with human review.",
-    price: "Starting at R35,000",
+    price: `Starting at ${rand(servicePrices.agents)}`,
     href: "/ai-automation#agents",
   },
   {
@@ -118,73 +120,6 @@ const painPoints = [
     Icon: MessageSquare,
     title: "Slow client response times",
     desc: "Prospective clients wait hours for answers to simple questions.",
-  },
-];
-
-const packages = [
-  {
-    name: "Starter",
-    setup: "R8,500",
-    monthly: "R750",
-    setupLabel: "once-off",
-    monthlyLabel: "/mo",
-    features: [
-      "Professional Next.js website",
-      "Domain registration & setup",
-      "Cloudflare DNS + SSL certificate",
-      "Google Business Profile",
-      "Monthly hosting & support",
-    ],
-    featured: false,
-    badge: null,
-  },
-  {
-    name: "Growth",
-    setup: "R18,000",
-    monthly: "R1,500",
-    setupLabel: "once-off",
-    monthlyLabel: "/mo",
-    features: [
-      "Everything in Starter",
-      "CRM setup & configuration",
-      "3 automation workflows",
-      "Lead capture forms",
-      "Pipeline reporting",
-    ],
-    featured: false,
-    badge: null,
-  },
-  {
-    name: "AI Business",
-    setup: "R35,000",
-    monthly: "R3,000",
-    setupLabel: "once-off",
-    monthlyLabel: "/mo",
-    features: [
-      "Everything in Growth",
-      "AI receptionist or triage agent",
-      "Automated lead follow-up",
-      "WhatsApp & Brevo integration",
-      "Priority technical support",
-    ],
-    featured: true,
-    badge: "Recommended",
-  },
-  {
-    name: "AI Workforce",
-    setup: "Custom",
-    monthly: "From R6,000",
-    setupLabel: "quote",
-    monthlyLabel: "/mo",
-    features: [
-      "Everything in AI Business",
-      "Several AI agents",
-      "Custom system integrations",
-      "One responsible contact person",
-      "Full transformation roadmap",
-    ],
-    featured: false,
-    badge: "Custom",
   },
 ];
 
@@ -315,72 +250,30 @@ export default function HomePage() {
       </section>
 
       {/* Packages & Engagement Models */}
-      <section id="how-it-works" className="bg-slate-50 border-y border-slate-100 px-4 sm:px-6 lg:px-8 py-16">
+      <section id="how-it-works" className="scroll-mt-20 bg-onyx-50 border-y border-onyx-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <p className="text-center text-xs font-semibold text-emerald-700 uppercase tracking-[0.25em] mb-3">
+          <p className="text-center text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
             Engagement Packages
           </p>
-          <h2 className="text-center text-3xl sm:text-4xl font-bold text-slate-900 mb-3 tracking-tight">
+          <h2 className="text-center text-3xl sm:text-4xl font-bold text-onyx-950 mb-3 tracking-tight">
             Transparent pricing for defined project scopes
           </h2>
-          <p className="text-center text-sm text-slate-500 mb-10">
+          <p className="text-center text-base text-onyx-500 mb-6 sm:mb-10">
             Qzenta is not VAT registered. No VAT is charged.
           </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {packages.map((pkg) => (
-              <div
-                key={pkg.name}
-                className={`relative bg-white rounded-xl p-7 border flex flex-col transition-all duration-200 ${
-                  pkg.featured
-                    ? "border-emerald-400 shadow-lg shadow-emerald-500/10"
-                    : "border-slate-100 hover:border-emerald-200 hover:shadow-md"
-                }`}
-              >
-                {pkg.badge && (
-                  <div
-                    className={`absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-semibold px-3 py-0.5 rounded-full border ${
-                      pkg.featured
-                        ? "bg-spring-500 text-onyx-950 border-spring-500"
-                        : "bg-slate-900 text-white border-slate-900"
-                    }`}
-                  >
-                    {pkg.badge}
-                  </div>
-                )}
-
-                <h3 className="font-bold text-slate-900 text-lg mb-4">{pkg.name}</h3>
-
-                <div className="mb-1">
-                  <span className="text-2xl font-extrabold text-slate-900">{pkg.setup}</span>
-                  <span className="text-xs text-slate-500 ml-1">{pkg.setupLabel}</span>
-                </div>
-                <div className="mb-6 pb-6 border-b border-slate-100">
-                  <span className="text-xl font-bold text-emerald-700">{pkg.monthly}</span>
-                  <span className="text-xs text-slate-500">{pkg.monthlyLabel}</span>
-                </div>
-
-                <ul className="space-y-2.5 flex-1 mb-6">
-                  {pkg.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                      <span className="text-xs text-slate-600 leading-snug">{f}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href="/contact"
-                  className={`block text-center text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors ${
-                    pkg.featured
-                      ? "bg-spring-500 hover:bg-spring-600 text-onyx-950"
-                      : "border border-slate-200 hover:border-emerald-400 text-slate-700 hover:text-emerald-600"
-                  }`}
-                >
-                  Get Started
-                </Link>
-              </div>
-            ))}
+          <PackageCards />
+          <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-onyx-950 p-5 sm:p-8 text-center sm:text-left">
+            <div>
+              <p className="text-lg font-bold text-white">Not sure which one fits?</p>
+              <p className="mt-1 text-sm text-onyx-100">Switch on what you need, and see the package and the price.</p>
+            </div>
+            <Link
+              href="/pricing"
+              className="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-lg bg-spring-500 px-6 py-3.5 text-sm font-semibold text-onyx-950 transition-colors hover:bg-spring-600"
+            >
+              Build your own
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
