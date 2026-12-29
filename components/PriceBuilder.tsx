@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Check, Globe, MessageCircle } from "lucide-react";
 import PackageLink from "@/components/PackageLink";
 import {
+  OUTSIDE_SERVICES,
   WORKFLOWS_IN_GROWTH,
   enquiryText,
   findPackage,
@@ -282,6 +283,7 @@ export default function PriceBuilder() {
               </p>
             </>
           )}
+          <p className="mt-3 rounded-lg bg-white/5 px-3 py-2 text-sm text-onyx-100">{OUTSIDE_SERVICES}</p>
         </div>
 
         <ul className="mt-5 space-y-2 border-t border-white/10 pt-5">

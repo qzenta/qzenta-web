@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
 import PackageLink from "@/components/PackageLink";
-import { enquiryText, packages, rand, type PackageId } from "@/lib/pricing";
+import { OUTSIDE_SERVICES, enquiryText, packages, rand, type PackageId } from "@/lib/pricing";
 
 /** Phones: a switch and one package at a time. Large screens: all four side by side. */
 export default function PackageCards() {
@@ -97,6 +97,7 @@ export default function PackageCards() {
           </div>
         ))}
       </div>
+      <p className="mt-4 sm:mt-6 max-w-xl mx-auto text-center text-sm leading-relaxed text-onyx-500">{OUTSIDE_SERVICES}</p>
     </div>
   );
 }

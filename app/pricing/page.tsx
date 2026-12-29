@@ -27,6 +27,10 @@ const answers = [
     a: "No. Qzenta is not VAT registered, so no VAT is charged.",
   },
   {
+    q: "Are AI usage and WhatsApp included?",
+    a: "No. Outside services such as these charge for their own use. You pay those providers yourself, so you see what each one costs.",
+  },
+  {
     q: "What does quoted mean?",
     a: "We have no fixed price for that part, because it depends on your systems. We give you a written price after a first conversation.",
   },

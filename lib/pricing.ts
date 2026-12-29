@@ -95,6 +95,10 @@ export const servicePrices = {
   domain: 150,
 };
 
+/** Shown wherever the packages are priced */
+export const OUTSIDE_SERVICES =
+  "Outside services, such as AI usage and WhatsApp, are not in these prices. You pay those providers yourself.";
+
 /** Automation workflows that come with the Growth package */
 export const WORKFLOWS_IN_GROWTH = 3;
 
