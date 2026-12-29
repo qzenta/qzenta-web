@@ -34,7 +34,7 @@ const slides: {
     eyebrow: "PILLAR 03 · BUSINESS SOFTWARE [ IN DEVELOPMENT ]",
     sub: "We are developing accounting and payroll software for South African small businesses, built on open source including Frappe Framework, ERPNext and Frappe HR. It is in development and not available to buy.",
     cta: { label: "About the Software", href: "/business-software" },
-    ctaSecondary: { label: "Register for Updates", href: "/business-software" },
+    ctaSecondary: { label: "Register for Updates", href: "/contact" },
     scene: "software",
   },
 ];
