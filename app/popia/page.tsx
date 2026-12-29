@@ -134,7 +134,7 @@ export default function PopiaPage() {
             <p className="mt-4 text-sm">
               You may also contact the{" "}
               <span className="text-onyx-500">Information Regulator of South Africa</span> at{" "}
-              <span className="text-onyx-500">inforeg.org.za</span> if you believe your rights
+              <span className="text-onyx-500">inforegulator.org.za</span> if you believe your rights
               under POPIA have been infringed.
             </p>
           </div>
