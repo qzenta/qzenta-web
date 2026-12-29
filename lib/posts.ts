@@ -3,6 +3,8 @@ export type Post = {
   title: string;
   excerpt: string;
   date: string;
+  /** Set when facts in the article were checked again */
+  updated?: string;
   readTime: string;
   content: string;
 };
@@ -108,128 +110,147 @@ At Qzenta your domain, code and logins belong to you. We manage them for you.
     slug: "sme-dedicated-it-partner",
     title: "Why Every SME Needs a Dedicated IT Partner",
     excerpt:
-      "Running a small or medium business is hard enough without juggling domains, hosting, emails, and security. Here's why outsourcing your IT infrastructure pays off.",
+      "Running a small or medium business is hard enough without juggling domains, hosting, email and security. Here is what needs attention, how often, and what a partner should do for you.",
     date: "2026-05-20",
-    readTime: "5 min read",
+    updated: "2026-12-30",
+    readTime: "4 min read",
     content: `
-Managing a growing business means wearing many hats. But when your hat collection includes "domain registrar troubleshooter," "SSL certificate renewer," and "mystery email bounce investigator," something has gone wrong.
+Managing a growing business means wearing many hats. But when your hat collection includes "domain registrar troubleshooter", "SSL certificate renewer" and "mystery email bounce investigator", something has gone wrong.
 
-IT infrastructure — the plumbing behind your website, email, and digital presence — is not a one-time setup task. It requires ongoing attention, timely renewals, and someone who understands how all the pieces fit together.
+The technology behind your website and email is not a one-time setup task. It needs regular attention, renewals on time, and someone who knows how the pieces fit together.
 
-## The hidden cost of DIY IT
+## The hidden cost of doing it yourself
 
-Most SME owners underestimate the time and cognitive load of managing their own tech stack. A single misconfigured DNS record can take your website offline for 24–48 hours. An expired SSL certificate can push customers to a browser warning screen before they even see your homepage.
+Most owners underestimate the time it takes. One wrong DNS record can take your website or your email offline, and a correction can take hours to reach everyone. When an SSL certificate runs out, visitors see a browser warning instead of your home page.
 
-These aren't edge cases. They happen to businesses that don't have a dedicated person watching for them.
+These are not rare cases. They happen where nobody is watching for them.
+
+## What needs attention, and how often
+
+- **Every month:** updates to the website and its building blocks, and a check that the contact form still sends.
+- **Twice a year:** a look at who still has access, and which logins can go.
+- **Once a year:** the domain renewal, and whether the payment card on that account still works.
+- **All the time:** a certificate that renews by itself, and a backup you have tried to restore.
 
 ## What a dedicated IT partner actually does
 
-A good IT partner doesn't just "fix things when they break." They:
+A good partner does not only fix things when they break. They:
 
-- Set up infrastructure correctly from day one
-- Monitor for renewals, outages, and security issues
-- Plan migrations so that any downtime stays short
-- Keep your stack lean and cost-efficient
-- Free you to focus on what you actually do
+- Set things up correctly from the first day
+- Watch renewals, outages and security issues
+- Plan moves so that any downtime stays short
+- Keep the number of tools and accounts small
+- Write down how it all works, in your name and not in theirs
 
 ## The cost argument
 
-The question isn't whether you can afford a dedicated IT partner. It's whether you can afford the alternative — lost sales from a broken website, lost trust from a security incident, or lost hours chasing a problem that should never have existed.
+Compare two numbers. The first is what a month of having your systems looked after costs. The second is what one day without your website or your email would cost you. If the second number is larger, the decision is simple.
 
-For most SMEs, the maths is simple. The cost of a structured IT relationship is a fraction of what a single preventable incident costs.
+Before you sign with anyone, ask whose name is on the accounts. Our checklist on [domains, code and logins](/insights/who-owns-your-domain-code-and-logins) helps with that.
     `.trim(),
   },
   {
     slug: "cloudflare-free-website-security",
     title: "Cloudflare: The Free Tool That Makes Your Website Faster and Safer",
     excerpt:
-      "Cloudflare sits between your website and the internet, blocking threats and speeding up delivery — all on a free plan that most businesses never outgrow.",
+      "Cloudflare can manage your DNS, and it can also stand between your visitors and your website. Those are two different things. Here is what the free plan gives you in each case.",
     date: "2026-05-20",
+    updated: "2026-12-30",
     readTime: "4 min read",
     content: `
-If your website is not behind Cloudflare, you are leaving performance and security on the table — for free.
+Cloudflare has a free plan that suits many small businesses. It does two separate jobs, and it helps to know which one you are using.
 
-Cloudflare is a Content Delivery Network (CDN) and security platform that sits between your visitors and your web server. It proxies all traffic through its global network, which has two immediate effects: your website loads faster for users everywhere, and malicious traffic gets filtered before it ever reaches your server.
+## Two jobs, one account
+
+**DNS only.** Cloudflare answers the question "where is this website?" and the visitor then goes straight to your server. You get fast, reliable DNS and a clear place to manage it. Cloudflare does not cache or filter that traffic.
+
+**Proxy on.** Every request goes through Cloudflare first. It can answer from a copy near the visitor, which makes the site faster, and it can stop harmful traffic before it reaches your server.
+
+You choose this for each DNS record. In the dashboard, an orange cloud means the proxy is on.
 
 ## What the free plan gives you
 
-Cloudflare's free tier is genuinely excellent for most small businesses:
+- **DNS management** for your whole domain, in both cases
+- **CDN:** images and other fixed files kept near your visitors, with the proxy on
+- **DDoS protection:** floods of false requests are absorbed, with the proxy on
+- **SSL/TLS:** a free certificate for your domain, with the proxy on
 
-- **DDoS protection** — automatic mitigation of distributed denial-of-service attacks
-- **CDN** — your static assets are cached at data centres around the world
-- **SSL/TLS** — free HTTPS for your domain, managed automatically
-- **DNS management** — fast, reliable DNS with a clean dashboard
-- **Analytics** — traffic insights without JavaScript trackers on your site
+## When DNS only is the better choice
 
-## How DNS migration works
+Some hosts already bring their own network and certificate. Vercel is one of them. It recommends that visitors connect to it directly, so the records in Cloudflare are set to DNS only. That is how this website is set up: hosting on Vercel, DNS on Cloudflare.
 
-Moving to Cloudflare is a one-time process:
+If your website runs on an ordinary web server, turning the proxy on usually makes sense.
 
-1. Add your domain to Cloudflare
-2. Cloudflare scans your existing DNS records
-3. You update your domain's nameservers at your registrar to point to Cloudflare
-4. Within 24 hours, all traffic flows through Cloudflare
+## How the move works
 
-From that point, you manage DNS inside Cloudflare's dashboard — which is far cleaner than most registrar interfaces.
+1. Add your domain to Cloudflare.
+2. Cloudflare scans your present DNS records. The scan does not always find everything, so compare the list with your old provider, above all the email records.
+3. If DNSSEC is on at your registrar, switch it off first. Otherwise the domain can become unreachable.
+4. Change the nameservers at your registrar to the two that Cloudflare gives you.
+5. Wait. The change can take up to 24 hours.
 
-## The registrar cost saving
+## Registering the domain itself
 
-Cloudflare also operates as a domain registrar at cost price — no markup. For businesses with multiple domains, migrating registration to Cloudflare can save hundreds of rand per year compared to traditional registrars.
+Cloudflare also sells domain names at cost price, without a markup. That works for .com and many others. It does not cover .co.za, so keep those with a South African registrar and point only the nameservers to Cloudflare.
 
-At Qzenta, Cloudflare is a standard part of every infrastructure setup we deliver.
+At Qzenta, DNS on Cloudflare is a standard part of every setup we deliver.
     `.trim(),
   },
   {
     slug: "registration-to-go-live-south-africa",
     title: "From Registration to Go-Live: Building Your Digital Presence in South Africa",
     excerpt:
-      "A practical walkthrough of everything involved in getting a South African business online — from domain registration to a live, indexed website.",
+      "The six steps that take a South African business from a domain name to a live website that search engines can find, in the order that saves you work.",
     date: "2026-05-20",
-    readTime: "6 min read",
+    updated: "2026-12-30",
+    readTime: "5 min read",
     content: `
-Getting a South African business online involves more moving parts than most founders expect. This is a practical breakdown of the full journey — from registering your domain to having a live, search-engine-indexed website.
+Getting a South African business online involves more moving parts than most founders expect. This is the full journey in six steps, from the domain name to a live website that search engines can find.
 
 ## Step 1: Domain registration
 
-You need a domain name. For South African businesses, both a .co.za and a .com are worth registering if the names are available. The .co.za signals local presence; the .com gives you flexibility for future growth.
+You need a domain name. Both a .co.za and a .com are worth registering if the names are available. The .co.za shows that you are local. The .com leaves room for later.
 
-Register through a reputable registrar. Axxess and Afrihost are common local options. Cloudflare Registrar is the most cost-efficient for .com domains.
+Register in the name of your company, not in the name of your web designer. Axxess and Afrihost are common local options for .co.za. Cloudflare sells .com domains at cost price, but it does not offer .co.za.
 
 ## Step 2: DNS setup
 
-Once your domain is registered, point its nameservers to Cloudflare. This gives you fast, reliable DNS management and automatic DDoS protection from day one.
+Point the nameservers of your domain to Cloudflare. Its free plan gives you fast, reliable DNS in one place. The change can take up to 24 hours, so do it before you are in a hurry.
 
 ## Step 3: Hosting and deployment
 
-For many South African SMEs in 2026, Vercel is a good hosting choice for web applications and marketing sites. It deploys directly from GitHub. Its free plan is meant for personal projects, so check which plan your business needs.
+Vercel is a good choice for company websites and web applications. It publishes directly from GitHub, gives every change a preview link, and can go back to an earlier version in seconds. Its free plan is meant for personal projects, so a business should plan for a paid one.
 
-Pair Vercel with a GitHub repository and you have version-controlled deployments that can roll back in seconds.
+Vercel also brings its own certificate and network. Set its records in Cloudflare to DNS only.
 
 ## Step 4: Email setup
 
-A business email (you@yourcompany.co.za) is non-negotiable for credibility. The most cost-efficient setup for small businesses:
+An address such as you@yourcompany.co.za tells people that the business is real. There are three different jobs, and they need different tools:
 
-- **Brevo** for transactional email (contact forms, automated notifications) — free tier is generous
-- **Cloudflare Email Routing** to forward your domain email to an existing inbox — free
+- **A mailbox** to read and answer from, such as Google Workspace or Microsoft 365. This is a paid service.
+- **Forwarding** to an inbox you already have. Cloudflare Email Routing does this for free. It receives and forwards, but you do not answer from it.
+- **Automatic messages**, such as those from a contact form. Brevo has a free plan with 300 emails a day.
+
+Set the SPF, DKIM and DMARC records that your mail provider gives you. Without them your messages can land in spam.
 
 ## Step 5: SEO foundations
 
-Before you launch, ensure:
+Before you launch, check that:
 
-- Every page has a unique title and meta description
-- You have a sitemap.xml submitted to Google Search Console
-- Your robots.txt is correctly configured
-- Your site loads in under 3 seconds on mobile
+- Every page has its own title and description
+- You have a sitemap, and it is submitted to Google Search Console
+- Your robots.txt does not block the pages you want found
+- The main content shows within 2.5 seconds on a phone, which is Google's mark for a good page
 
-## Step 6: Go live checklist
+## Step 6: Go live
 
-- SSL certificate active (Cloudflare handles this automatically)
-- All pages reachable and returning 200 status
-- Contact form tested end-to-end
-- Google Search Console set up and sitemap submitted
-- Analytics configured (privacy-respecting options: Plausible, Fathom, or Cloudflare Web Analytics)
+- The certificate is active, and the address opens with https
+- Every page opens, and old addresses lead to the new ones
+- A test message through the contact form arrives
+- Search Console and your visitor statistics are running
+- Your privacy policy names the tools you use
 
-The full process, done properly, takes 2–5 business days. Done hastily, it takes months of fixing things that should have been right from the start.
+Follow the order above and each step prepares the next one. Done in a hurry, the same list turns into months of fixing things that could have been right from the start.
     `.trim(),
   },
 ];
