@@ -61,6 +61,20 @@
   .flow-dash { animation: none; }
 }
 
+/* ── A bar that fills in as many seconds as it stands for ── */
+.speed-bar {
+  animation: speed-bar var(--seconds, 1s) linear 0.5s backwards;
+}
+
+@keyframes speed-bar {
+  from { clip-path: inset(0 100% 0 0 round 0.375rem); }
+  to   { clip-path: inset(0 0 0 0 round 0.375rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speed-bar { animation: none; }
+}
+
 /* ── Hero panel — slow horizontal pan (Ken Burns / parallax slide) ── */
 /* scale(1.1) gives a 10% bleed on each side so no gaps appear while panning */
 @keyframes hero-pan {
