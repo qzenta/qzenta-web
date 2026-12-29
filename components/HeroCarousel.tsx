@@ -2,16 +2,24 @@
 
 import Link from "next/link";
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import HeroScene, { type Scene } from "@/components/HeroScene";
 import { Globe, GitBranch, Bot, ShieldCheck } from "lucide-react";
 
-const slides = [
+const slides: {
+  title: string;
+  eyebrow: string;
+  sub: string;
+  cta: { label: string; href: string };
+  ctaSecondary: { label: string; href: string };
+  scene: Scene;
+}[] = [
   {
     title: "Digital Infrastructure",
     eyebrow: "PILLAR 01 · DIGITAL INFRASTRUCTURE",
     sub: "We build websites with Next.js, host them on Vercel, and look after your domains, DNS and SSL certificates. You deal directly with the person responsible for your system.",
     cta: { label: "Explore Solutions", href: "/solutions" },
     ctaSecondary: { label: "View Portfolio", href: "/portfolio" },
-    svgType: "infrastructure",
+    scene: "infrastructure",
   },
   {
     title: "Intelligent Automation",
@@ -19,7 +27,7 @@ const slides = [
     sub: "We connect your tools with n8n workflows and AI agents, so that repetitive admin takes less of your time. A person stays responsible and reviews the results.",
     cta: { label: "Explore AI & Automation", href: "/ai-automation" },
     ctaSecondary: { label: "Free Assessment", href: "/#assessment" },
-    svgType: "automation",
+    scene: "automation",
   },
   {
     title: "Business Software",
@@ -27,7 +35,7 @@ const slides = [
     sub: "We are developing accounting and payroll software for South African small businesses, built on open source including Frappe Framework, ERPNext and Frappe HR. It is in development and not available to buy.",
     cta: { label: "About the Software", href: "/business-software" },
     ctaSecondary: { label: "Register for Updates", href: "/business-software" },
-    svgType: "software",
+    scene: "software",
   },
 ];
 
@@ -105,7 +113,7 @@ export default function HeroCarousel() {
 
   return (
     <section
-      className="relative overflow-hidden flex flex-col hero-height bg-slate-950 text-white"
+      className="relative overflow-hidden flex flex-col hero-height bg-onyx-950 text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -123,24 +131,24 @@ export default function HeroCarousel() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 70% 55% at 50% 42%, rgba(16,185,129,0.2) 0%, transparent 70%), linear-gradient(135deg, #0f172a 0%, #111827 55%, #1e293b 100%)",
+            "radial-gradient(ellipse 70% 55% at 60% 42%, rgba(2,245,161,0.16) 0%, transparent 70%), linear-gradient(135deg, #07191E 0%, #0C2228 55%, #122B32 100%)",
         }}
       />
 
       {/* Bottom fade into next section */}
-      <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-slate-950 to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-onyx-950 to-transparent pointer-events-none" />
 
       <h1 className="sr-only">Qzenta: websites, automation and business software</h1>
 
       {/* Slide text, announced only while the slides stand still */}
       <div
-        className="relative z-10 flex flex-col lg:flex-row items-center justify-between flex-1 px-6 sm:px-10 lg:px-20 pt-16 pb-6 max-w-7xl mx-auto w-full gap-8"
+        className="relative z-10 flex flex-col lg:flex-row items-center justify-between flex-1 px-4 sm:px-10 lg:px-20 pt-10 sm:pt-16 pb-6 max-w-7xl mx-auto w-full gap-8"
         aria-live={reducedMotion || paused ? "polite" : "off"}
         aria-atomic="true"
       >
         {/* Left column: text content */}
         <div className="max-w-2xl text-left">
-          <p className="text-emerald-400 text-xs font-semibold tracking-[0.25em] uppercase mb-3">
+          <p className="text-spring-400 text-xs font-semibold tracking-[0.25em] uppercase mb-3">
             {slide.eyebrow}
           </p>
 
@@ -154,7 +162,7 @@ export default function HeroCarousel() {
 
           <p
             key={`sub-${current}`}
-            className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl"
+            className="mt-4 text-sm sm:text-base text-onyx-100 leading-relaxed max-w-xl"
             style={{ animation: reducedMotion ? "none" : "fadeInSlide 0.6s ease both" }}
           >
             {slide.sub}
@@ -164,13 +172,13 @@ export default function HeroCarousel() {
           <div className="mt-6 flex items-center gap-3 flex-wrap">
             <Link
               href={slide.cta.href}
-              className="px-6 py-3 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors shadow-lg shadow-emerald-950/30 inline-block focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              className="px-6 py-3 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors shadow-lg shadow-onyx-950/30 inline-block focus:outline-none focus:ring-2 focus:ring-spring-400"
             >
               {slide.cta.label} &rarr;
             </Link>
             <Link
               href={slide.ctaSecondary.href}
-              className="px-6 py-3 rounded-lg border border-white/20 hover:border-emerald-400/50 text-white hover:text-emerald-300 font-semibold text-sm transition-colors inline-block backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              className="px-6 py-3 rounded-lg border border-white/20 hover:border-spring-400/50 text-white hover:text-spring-300 font-semibold text-sm transition-colors inline-block backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-spring-400"
             >
               {slide.ctaSecondary.label}
             </Link>
@@ -181,7 +189,7 @@ export default function HeroCarousel() {
             <button
               onClick={() => go((current - 1 + slides.length) % slides.length)}
               aria-label="Previous slide"
-              className="w-8 h-8 rounded-full border border-white/20 hover:border-emerald-400 flex items-center justify-center text-slate-300 hover:text-emerald-400 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              className="w-8 h-8 rounded-full border border-white/20 hover:border-spring-400 flex items-center justify-center text-onyx-100 hover:text-spring-400 transition-colors focus:outline-none focus:ring-2 focus:ring-spring-400"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -194,11 +202,11 @@ export default function HeroCarousel() {
                   onClick={() => go(i)}
                   aria-label={`Go to slide ${i + 1}: ${slides[i].title}`}
                   aria-current={i === current}
-                  className="group flex min-w-6 h-6 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                  className="group flex min-w-6 h-6 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-spring-400"
                 >
                   <span
                     className={`h-2.5 rounded-full transition-all duration-300 ${
-                      i === current ? "w-8 bg-emerald-400" : "w-2.5 bg-white/50 group-hover:bg-emerald-400/60"
+                      i === current ? "w-8 bg-spring-400" : "w-2.5 bg-white/50 group-hover:bg-spring-400/60"
                     }`}
                   />
                 </button>
@@ -207,106 +215,37 @@ export default function HeroCarousel() {
             <button
               onClick={() => go((current + 1) % slides.length)}
               aria-label="Next slide"
-              className="w-8 h-8 rounded-full border border-white/20 hover:border-emerald-400 flex items-center justify-center text-slate-300 hover:text-emerald-400 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              className="w-8 h-8 rounded-full border border-white/20 hover:border-spring-400 flex items-center justify-center text-onyx-100 hover:text-spring-400 transition-colors focus:outline-none focus:ring-2 focus:ring-spring-400"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
-            <span className="text-xs text-slate-400 ml-2 font-mono">
+            <span className="text-xs text-onyx-300 ml-2 font-mono">
               {current + 1} / {slides.length}
             </span>
           </div>
         </div>
 
-        {/* Right column: Inline SVG Illustration with slow float animation (transform & opacity only) */}
+        {/* Right column: line drawing of the slide's subject */}
         <div
           key={`svg-${current}`}
           className="w-full max-w-sm lg:max-w-md flex items-center justify-center"
-          style={{
-            animation: reducedMotion ? "none" : "floatSVG 6s ease-in-out infinite",
-          }}
         >
-          {slide.svgType === "infrastructure" && (
-            <svg
-              viewBox="0 0 400 320"
-              className="w-full h-auto drop-shadow-[0_15px_30px_rgba(16,185,129,0.25)]"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect x="40" y="40" width="320" height="240" rx="16" fill="#0f172a" stroke="#10b981" strokeWidth="2" />
-              <rect x="60" y="70" width="280" height="40" rx="8" fill="#1e293b" />
-              <circle cx="85" cy="90" r="6" fill="#10b981" />
-              <circle cx="105" cy="90" r="6" fill="#38bdf8" />
-              <rect x="130" y="84" width="120" height="12" rx="4" fill="#64748b" />
-              <rect x="60" y="130" width="280" height="40" rx="8" fill="#1e293b" />
-              <circle cx="85" cy="150" r="6" fill="#10b981" />
-              <circle cx="105" cy="150" r="6" fill="#38bdf8" />
-              <rect x="130" y="144" width="160" height="12" rx="4" fill="#64748b" />
-              <rect x="60" y="190" width="280" height="40" rx="8" fill="#1e293b" />
-              <circle cx="85" cy="210" r="6" fill="#10b981" />
-              <circle cx="105" cy="210" r="6" fill="#38bdf8" />
-              <rect x="130" y="204" width="90" height="12" rx="4" fill="#64748b" />
-            </svg>
-          )}
-
-          {slide.svgType === "automation" && (
-            <svg
-              viewBox="0 0 400 320"
-              className="w-full h-auto drop-shadow-[0_15px_30px_rgba(56,189,248,0.25)]"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect x="40" y="40" width="320" height="240" rx="16" fill="#0f172a" stroke="#38bdf8" strokeWidth="2" />
-              <circle cx="100" cy="160" r="35" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" />
-              <circle cx="100" cy="160" r="12" fill="#38bdf8" />
-              <path d="M135 160H220" stroke="#10b981" strokeWidth="3" strokeDasharray="6 6" />
-              <circle cx="255" cy="160" r="45" fill="#1e293b" stroke="#10b981" strokeWidth="2" />
-              <path d="M240 160l10 10 20-20" stroke="#10b981" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-              <rect x="80" y="70" width="240" height="24" rx="6" fill="#1e293b" />
-              <text x="100" y="87" fill="#38bdf8" fontSize="12" fontFamily="monospace" fontWeight="bold">n8n workflow pipeline</text>
-            </svg>
-          )}
-
-          {slide.svgType === "software" && (
-            <svg
-              viewBox="0 0 400 320"
-              className="w-full h-auto drop-shadow-[0_15px_30px_rgba(16,185,129,0.25)]"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect x="40" y="40" width="320" height="240" rx="16" fill="#0f172a" stroke="#10b981" strokeWidth="2" />
-              <rect x="60" y="65" width="280" height="30" rx="6" fill="#1e293b" />
-              <circle cx="78" cy="80" r="4" fill="#ef4444" />
-              <circle cx="92" cy="80" r="4" fill="#f59e0b" />
-              <circle cx="106" cy="80" r="4" fill="#10b981" />
-              <rect x="130" y="74" width="100" height="12" rx="4" fill="#64748b" />
-              <rect x="60" y="110" width="130" height="70" rx="8" fill="#1e293b" />
-              <text x="75" y="135" fill="#10b981" fontSize="11" fontWeight="bold">Qzenta Accounting</text>
-              <text x="75" y="155" fill="#94a3b8" fontSize="10">[ In Development ]</text>
-              <rect x="210" y="110" width="130" height="70" rx="8" fill="#1e293b" />
-              <text x="225" y="135" fill="#38bdf8" fontSize="11" fontWeight="bold">Qzenta Payroll</text>
-              <text x="225" y="155" fill="#94a3b8" fontSize="10">[ In Development ]</text>
-              <rect x="60" y="200" width="280" height="50" rx="8" fill="#1e293b" />
-              <text x="75" y="230" fill="#cbd5e1" fontSize="11">Built on open source</text>
-            </svg>
-          )}
+          <HeroScene scene={slide.scene} />
         </div>
       </div>
 
       {/* Qualitative Capability Strip at bottom */}
-      <div className="relative z-10 border-t border-white/10 bg-slate-900/90 backdrop-blur-sm px-4 sm:px-6 lg:px-8 py-3.5">
+      <div className="relative z-10 border-t border-white/10 bg-onyx-900/90 backdrop-blur-sm px-4 sm:px-6 lg:px-8 py-3.5">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-7xl mx-auto">
           {capabilities.map((c) => (
             <div key={c.title} className="p-2.5 rounded-lg bg-white/5 border border-white/10 text-left">
-              <div className="flex items-center gap-2 mb-1">
-                <c.Icon className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="flex items-start gap-2 mb-1">
+                <c.Icon className="w-4 h-4 text-spring-400 shrink-0" />
                 <p className="text-xs font-bold text-white leading-tight">{c.title}</p>
               </div>
-              <p className="text-[11px] text-slate-300 leading-snug">{c.detail}</p>
+              <p className="text-xs text-onyx-100 leading-snug">{c.detail}</p>
             </div>
           ))}
         </div>
@@ -319,10 +258,6 @@ export default function HeroCarousel() {
         @keyframes fadeInSlide {
           from { opacity: 0; transform: translateY(8px); }
           to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes floatSVG {
-          0%, 100% { transform: translateY(0px); opacity: 0.92; }
-          50%      { transform: translateY(-6px); opacity: 1; }
         }
       `}</style>
     </section>

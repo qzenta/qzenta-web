@@ -2,7 +2,8 @@ import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
-import { ArrowRight, Globe, Layers } from "lucide-react";
+import { LedgerDrawing } from "@/components/HeroPattern";
+import { ArrowRight } from "lucide-react";
 
 export const metadata = pageMeta({
   title: "Projects",
@@ -19,7 +20,6 @@ const deployments = [
     outcomes: "Live. You are looking at it.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Cloudflare DNS", "Brevo"],
     cover: "/projects/qzenta-website.png",
-    Icon: Globe,
   },
   {
     title: "Accounting and payroll software",
@@ -28,7 +28,6 @@ const deployments = [
     outcomes: "In development. Not available to buy, and not used for a real payroll.",
     stack: ["Frappe Framework", "ERPNext", "Frappe HR", "GitHub"],
     cover: null,
-    Icon: Layers,
   },
 ];
 
@@ -39,11 +38,12 @@ export default function PortfolioPage() {
         eyebrow="Our own work"
         title="Projects"
         sub="Projects we build and run ourselves, with what each one is and where it stands today."
+        drawing="projects"
       />
 
       {/* Deployments Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
-        <div className="max-w-3xl mb-12">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 max-w-[84rem] mx-auto">
+        <div className="max-w-3xl mb-6 sm:mb-12">
           <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
             Own projects
           </p>
@@ -55,7 +55,7 @@ export default function PortfolioPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
           {deployments.map((d) => (
             <div
               key={d.title}
@@ -72,8 +72,8 @@ export default function PortfolioPage() {
                       sizes="(max-width: 1024px) 100vw, 50vw"
                     />
                   ) : (
-                    <div className="absolute inset-0 bg-onyx-900 flex items-center justify-center text-spring-400">
-                      <d.Icon className="w-14 h-14" aria-hidden="true" />
+                    <div className="dark-grid absolute inset-0 bg-onyx-900">
+                      <LedgerDrawing />
                     </div>
                   )}
                   <span className="absolute bottom-4 left-4 text-xs font-semibold text-spring-400 uppercase tracking-wider bg-onyx-950/85 px-3 py-1 rounded-full border border-spring-500/30">
@@ -81,19 +81,19 @@ export default function PortfolioPage() {
                   </span>
                 </div>
 
-                <div className="p-7">
+                <div className="p-5 sm:p-7">
                   <h3 className="text-xl font-bold text-onyx-950 dark:text-onyx-50 mb-3">
                     {d.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed mb-4">
+                  <p className="text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed mb-4">
                     {d.desc}
                   </p>
 
                   <div className="p-3.5 bg-onyx-50 dark:bg-onyx-900 rounded-lg border border-onyx-100 dark:border-onyx-700 mb-5">
-                    <p className="text-[11px] font-semibold text-onyx-900 dark:text-onyx-200 uppercase tracking-wider mb-1">
+                    <p className="text-xs font-semibold text-onyx-900 dark:text-onyx-200 uppercase tracking-wider mb-1">
                       State today
                     </p>
-                    <p className="text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">
+                    <p className="text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
                       {d.outcomes}
                     </p>
                   </div>
@@ -102,7 +102,7 @@ export default function PortfolioPage() {
                     {d.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded text-[11px] font-medium bg-spring-500/10 text-spring-800 dark:text-spring-400 border border-spring-500/20"
+                        className="px-2.5 py-1 rounded text-xs font-medium bg-spring-500/10 text-spring-800 dark:text-spring-400 border border-spring-500/20"
                       >
                         {tech}
                       </span>
@@ -111,10 +111,10 @@ export default function PortfolioPage() {
                 </div>
               </div>
 
-              <div className="px-7 pb-6 pt-2 border-t border-onyx-100 dark:border-onyx-700">
+              <div className="px-5 sm:px-7 pb-5 pt-4 border-t border-onyx-100 dark:border-onyx-700">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-spring-800 dark:text-spring-400 hover:text-onyx-950 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-spring-800 dark:text-spring-400 hover:text-onyx-950 transition-colors"
                 >
                   Ask about this project
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -126,12 +126,12 @@ export default function PortfolioPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-950 border-t border-onyx-800 text-center">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-20 dark-grid bg-onyx-950 border-t border-onyx-800 text-center">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-onyx-50 mb-4">
             Do you have a project in mind?
           </h2>
-          <p className="text-onyx-300 text-sm sm:text-base max-w-md mx-auto mb-8 leading-relaxed">
+          <p className="text-onyx-100 text-base max-w-md mx-auto mb-6 sm:mb-8 leading-relaxed">
             You deal directly with the person responsible for your system.
           </p>
           <Link

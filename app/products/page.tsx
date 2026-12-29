@@ -1,5 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
+import IconCard from "@/components/IconCard";
 import PageHero from "@/components/PageHero";
 import {
   Rocket,
@@ -66,22 +67,23 @@ export default function ProductsPage() {
         eyebrow="What we are building"
         title="Products in development"
         sub="What we are developing, and what is only planned. None of it is for sale yet."
+        drawing="roadmap"
       />
 
       {/* State today */}
-      <section className="px-4 sm:px-6 lg:px-8 pt-12 pb-4 max-w-[84rem] mx-auto">
-        <div className="bg-onyx-900 border border-onyx-700 rounded-xl p-6 sm:p-8 flex items-start gap-4">
+      <section className="px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-0 sm:pb-4 max-w-[84rem] mx-auto">
+        <div className="dark-grid bg-onyx-900 border border-onyx-700 rounded-xl p-5 sm:p-8 flex items-start gap-4">
           <div className="w-10 h-10 rounded-lg bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-spring-400 shrink-0">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-spring-500 text-onyx-950 px-2 py-0.5 rounded">
+              <span className="text-xs font-bold uppercase tracking-wider bg-spring-500 text-onyx-950 px-2 py-0.5 rounded">
                 State today
               </span>
               <span className="text-xs text-onyx-300">Not released</span>
             </div>
-            <p className="text-sm text-onyx-100 leading-relaxed">
+            <p className="text-base text-onyx-100 leading-relaxed">
               Our website, hosting and automation services are available now. The software on this page is not: it is in development, not available to buy, and not used for a real payroll.
             </p>
           </div>
@@ -89,8 +91,8 @@ export default function ProductsPage() {
       </section>
 
       {/* Product Roadmap Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
-        <div className="max-w-3xl mb-12">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 max-w-[84rem] mx-auto">
+        <div className="max-w-3xl mb-6 sm:mb-12">
           <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
             State of the work
           </p>
@@ -102,11 +104,13 @@ export default function ProductsPage() {
           </p>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-3 sm:space-y-6">
           {roadmapPhases.map((item) => (
             <div
               key={item.phase}
-              className="bg-white dark:bg-onyx-800 rounded-xl p-8 border border-onyx-100 dark:border-onyx-700 flex flex-col md:flex-row md:items-center justify-between gap-6"
+              className={`bg-white dark:bg-onyx-800 rounded-xl p-5 sm:p-8 border border-onyx-100 dark:border-onyx-700 border-l-4 ${
+                item.status === "Planned" ? "border-l-onyx-300" : "border-l-spring-700"
+              } flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6`}
             >
               <div className="max-w-2xl">
                 <div className="flex items-center gap-3 mb-2">
@@ -114,7 +118,7 @@ export default function ProductsPage() {
                     {item.phase}
                   </span>
                   <span
-                    className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${item.badgeClass}`}
+                    className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${item.badgeClass}`}
                   >
                     {item.status}
                   </span>
@@ -122,7 +126,7 @@ export default function ProductsPage() {
                 <h3 className="text-xl font-bold text-onyx-950 dark:text-onyx-50 mb-2">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
+                <p className="text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -130,7 +134,7 @@ export default function ProductsPage() {
               <div className="shrink-0">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-lg border border-spring-500/40 text-spring-800 hover:bg-spring-500/10 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2.5 rounded-lg border border-spring-500/40 text-spring-800 hover:bg-spring-500/10 transition-colors"
                 >
                   Register for Updates
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -142,9 +146,9 @@ export default function ProductsPage() {
       </section>
 
       {/* Work in progress */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-20 page-grid bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-12">
+          <div className="max-w-3xl mb-6 sm:mb-12">
             <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
               Trying things out
             </p>
@@ -156,29 +160,18 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6">
             {labInitiatives.map((item) => (
-              <div
-                key={item.title}
-                className="bg-white dark:bg-onyx-800 rounded-xl p-7 border border-onyx-100 dark:border-onyx-700"
-              >
-                <div className="w-10 h-10 rounded-lg bg-spring-500/10 flex items-center justify-center text-spring-800 mb-4">
-                  <item.Icon className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-onyx-950 dark:text-onyx-50 text-base mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
+              <IconCard key={item.title} Icon={item.Icon} title={item.title}>
+                {item.desc}
+              </IconCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* Early access */}
-      <section id="early-access" className="px-4 sm:px-6 lg:px-8 py-20 bg-onyx-950 border-t border-onyx-800">
+      <section id="early-access" className="px-4 sm:px-6 lg:px-8 py-10 sm:py-20 dark-grid bg-onyx-950 border-t border-onyx-800">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-spring-500/10 border border-spring-500/30 text-spring-400 text-xs font-semibold px-3 py-1 rounded-full mb-4">
             <Rocket className="w-3.5 h-3.5" />
@@ -187,7 +180,7 @@ export default function ProductsPage() {
           <h2 className="text-3xl font-bold text-onyx-50 mb-4">
             Register interest in early access
           </h2>
-          <p className="text-onyx-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+          <p className="text-onyx-100 text-base max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed">
             We will write to you when there is something to show.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">

@@ -17,6 +17,7 @@ import {
   GitBranch,
 } from "lucide-react";
 import AssessmentForm from "@/components/AssessmentForm";
+import IconCard from "@/components/IconCard";
 import HeroCarousel from "@/components/HeroCarousel";
 import ServiceTagMarquee from "@/components/ServiceTagMarquee";
 
@@ -200,117 +201,102 @@ export default function HomePage() {
       <ServiceTagMarquee />
 
       {/* Foundational Qualitative Pillars Strip */}
-      <section className="bg-slate-900 border-b border-slate-800 px-4 sm:px-6 lg:px-8 py-10">
+      <section className="dark-grid bg-onyx-900 border-b border-onyx-800 px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {foundations.map((f) => (
-              <div key={f.title} className="p-4 rounded-xl bg-white/5 border border-white/10">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-3">
-                  <f.Icon className="w-4 h-4" />
-                </div>
-                <h2 className="text-sm font-bold text-white mb-1">{f.title}</h2>
-                <p className="text-xs text-slate-400 leading-relaxed">{f.desc}</p>
-              </div>
+              <IconCard key={f.title} Icon={f.Icon} title={f.title} tone="dark" as="h2">
+                {f.desc}
+              </IconCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* Problem Statement */}
-      <section className="bg-slate-50 px-4 sm:px-6 lg:px-8 py-16">
+      <section className="page-grid bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <p className="text-center text-xs font-semibold text-emerald-700 uppercase tracking-[0.25em] mb-3">
+          <p className="text-center text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
             Operational Friction
           </p>
-          <h2 className="text-center text-3xl sm:text-4xl font-bold text-slate-900 mb-3 tracking-tight">
+          <h2 className="text-center text-3xl sm:text-4xl font-bold text-onyx-950 mb-3 tracking-tight">
             Sound familiar?
           </h2>
-          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto leading-relaxed">
+          <p className="text-center text-base text-onyx-500 mb-6 sm:mb-10 max-w-xl mx-auto leading-relaxed">
             Most growing businesses struggle with disconnected tools, manual admin, and delayed client responses. We help with websites and workflows that fit how you work.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {painPoints.map((p) => (
-              <div
-                key={p.title}
-                className="bg-white rounded-xl p-7 border border-slate-100 hover:border-emerald-200 hover:shadow-md transition-all duration-200"
-              >
-                <div className="w-10 h-10 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center mb-5">
-                  <p.Icon className="w-5 h-5 text-red-400" />
-                </div>
-                <h3 className="font-semibold text-slate-900 text-sm leading-snug mb-2">{p.title}</h3>
-                <p className="text-xs text-slate-500 leading-relaxed">{p.desc}</p>
-              </div>
+              <IconCard key={p.title} Icon={p.Icon} title={p.title} tone="alert">
+                {p.desc}
+              </IconCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* Three Capabilities & Product Overview */}
-      <section className="bg-white px-4 sm:px-6 lg:px-8 py-16">
+      <section className="bg-white px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <p className="text-center text-xs font-semibold text-emerald-700 uppercase tracking-[0.25em] mb-3">
+          <p className="text-center text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
             Core Capabilities
           </p>
-          <h2 className="text-center text-3xl sm:text-4xl font-bold text-slate-900 mb-3 tracking-tight">
+          <h2 className="text-center text-3xl sm:text-4xl font-bold text-onyx-950 mb-3 tracking-tight">
             What we do
           </h2>
-          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto leading-relaxed">
+          <p className="text-center text-base text-onyx-500 mb-6 sm:mb-10 max-w-xl mx-auto leading-relaxed">
             Websites and hosting, workflow automation, and business software that is still in development.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5">
             {productOverview.map((p) => (
-              <Link
+              <IconCard
                 key={p.name}
+                Icon={p.Icon}
+                title={p.name}
                 href={p.href}
-                className="group flex flex-col bg-white rounded-xl p-6 border border-slate-100 hover:border-emerald-200 hover:shadow-md transition-all duration-200"
+                footer={
+                  <span className="flex items-center justify-between gap-2 border-t border-onyx-100 pt-3 text-sm font-semibold">
+                    <span className="text-onyx-950">{p.price}</span>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-spring-800 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                }
               >
-                <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mb-5 group-hover:bg-emerald-100 transition-colors">
-                  <p.Icon className="w-5 h-5 text-emerald-700" />
-                </div>
-                <h3 className="font-semibold text-slate-900 text-sm mb-2">{p.name}</h3>
-                <p className="text-xs text-slate-500 leading-relaxed mb-4 flex-1">{p.desc}</p>
-                <p className="text-xs font-semibold text-slate-900 mb-3">{p.price}</p>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 group-hover:gap-1.5 transition-all">
-                  Explore
-                  <ArrowRight className="w-3 h-3" />
-                </span>
-              </Link>
+                {p.desc}
+              </IconCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* Differentiator Banner */}
-      <section
-        className="relative bg-slate-900 px-4 sm:px-6 lg:px-8 py-16 overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 60% at 50% 0%, rgba(16,185,129,0.18) 0%, transparent 65%), #0f172a",
-        }}
-      >
-        <div className="relative max-w-4xl mx-auto text-center">
-          <p className="text-xs font-semibold text-emerald-400 uppercase tracking-[0.25em] mb-3">
+      <section className="dark-grid bg-onyx-950 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-3">
             The Qzenta Difference
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-[1.15] tracking-tight">
             You deal directly with the person responsible for your system.
             <br className="hidden sm:block" /> We use AI tools. A person reviews the work and is responsible for it.
           </h2>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <ul className="mt-6 sm:mt-8 grid grid-cols-1 sm:flex sm:flex-wrap sm:justify-center gap-2.5 sm:gap-3 text-left">
             {[
               "Small and led by its founder",
               "The same tools for every project",
               "Work agreed in clear steps",
               "You own your domain, code and data",
             ].map((badge) => (
-              <span
+              <li
                 key={badge}
-                className="text-xs font-semibold text-emerald-300 bg-white/5 border border-white/10 px-4 py-2 rounded-full"
+                className="flex items-center gap-2.5 text-sm font-semibold text-onyx-50 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl"
               >
+                <Check className="h-4 w-4 shrink-0 text-spring-400" aria-hidden="true" />
                 {badge}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -386,15 +372,15 @@ export default function HomePage() {
       </section>
 
       {/* Free AI Business Assessment */}
-      <section id="assessment" className="bg-emerald-50 border-y border-emerald-100 px-4 sm:px-6 lg:px-8 py-16">
+      <section id="assessment" className="page-grid bg-spring-500/10 border-y border-spring-500/20 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs font-semibold text-emerald-700 uppercase tracking-[0.25em] mb-3">
+          <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
             Free Assessment
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-onyx-950 mb-3 tracking-tight">
             Get Your Free AI Business Assessment
           </h2>
-          <p className="text-sm text-slate-500 mb-8 leading-relaxed max-w-lg mx-auto">
+          <p className="text-base text-onyx-500 mb-6 sm:mb-8 leading-relaxed max-w-lg mx-auto">
             Tell us about your business and we&apos;ll identify where AI and automation
             could save you time.
           </p>
@@ -403,13 +389,13 @@ export default function HomePage() {
       </section>
 
       {/* Direct Engagement CTA Strip */}
-      <section className="bg-slate-900 px-4 sm:px-6 lg:px-8 py-16">
+      <section className="dark-grid bg-onyx-900 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-8">
             {sectors.map((tag) => (
               <span
                 key={tag}
-                className="text-xs font-medium text-slate-300 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full"
+                className="text-xs font-medium text-onyx-100 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full"
               >
                 {tag}
               </span>
@@ -418,7 +404,7 @@ export default function HomePage() {
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">
             Ready to build a quiet, reliable technology foundation?
           </h2>
-          <p className="text-slate-400 mb-8 leading-relaxed text-base sm:text-lg">
+          <p className="text-onyx-100 mb-6 sm:mb-8 leading-relaxed text-base sm:text-lg">
             Tell us what you need: a website, hosting, a workflow, or a question about the software we are developing.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">

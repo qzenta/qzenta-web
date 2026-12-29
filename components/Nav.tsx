@@ -215,7 +215,7 @@ export default function Nav() {
   return (
     <header ref={headerRef} className="sticky top-0 z-50 bg-white border-b border-slate-100 shadow-sm">
       {/* Top Utility Bar */}
-      <div className="hidden lg:block border-b border-slate-100 bg-slate-900 text-slate-400">
+      <div className="hidden lg:block border-b border-onyx-800 bg-onyx-950 text-onyx-300">
         <div className="max-w-[84rem] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-8 text-xs">
           <div className="flex items-center gap-3">
             <span className="text-slate-300 font-medium">CIPC Registered (22 May 2026)</span>
@@ -237,7 +237,7 @@ export default function Nav() {
             <span className="text-slate-600">&middot;</span>
             <a
               href="mailto:info@qzenta.com"
-              className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+              className="text-spring-400 hover:text-spring-300 font-medium transition-colors"
             >
               info@qzenta.com
             </a>
@@ -264,7 +264,7 @@ export default function Nav() {
               alt="Qzenta, quietly excellent"
               width={134}
               height={44}
-              className="h-9 lg:h-11 w-auto"
+              className="h-12 lg:h-14 w-auto -ml-1.5"
               priority
             />
           </Link>
@@ -279,7 +279,7 @@ export default function Nav() {
                   aria-expanded={openMenu === item.label}
                   className={`font-medium transition-colors whitespace-nowrap flex items-center gap-1 text-sm px-3 py-2 ${
                     isActive(item.href) || openMenu === item.label
-                      ? "text-emerald-700"
+                      ? "text-spring-800"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -301,7 +301,7 @@ export default function Nav() {
                   href={item.href}
                   onClick={() => setOpenMenu(null)}
                   className={`font-medium transition-colors whitespace-nowrap text-sm px-3 py-2 flex items-center ${
-                    isActive(item.href) ? "text-emerald-700" : "text-slate-600 hover:text-slate-900"
+                    isActive(item.href) ? "text-spring-800" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {item.label}
@@ -345,18 +345,18 @@ export default function Nav() {
                   onClick={() => setOpenMenu(null)}
                   className="group flex items-start gap-3 p-4 rounded-xl hover:bg-slate-50 transition-colors"
                 >
-                  <span className="shrink-0 w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 group-hover:bg-emerald-100 transition-colors">
+                  <span className="shrink-0 w-9 h-9 rounded-lg bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-spring-800 group-hover:bg-spring-500/20 transition-colors">
                     <sub.Icon className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug">
+                    <p className="text-sm font-semibold text-slate-900 group-hover:text-spring-800 transition-colors leading-snug">
                       {sub.label}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500 leading-relaxed">
                       {sub.description}
                     </p>
                     {sub.price && (
-                      <p className="mt-1 text-xs font-semibold text-emerald-700">{sub.price}</p>
+                      <p className="mt-1 text-xs font-semibold text-spring-800">{sub.price}</p>
                     )}
                   </div>
                 </Link>
@@ -380,42 +380,42 @@ export default function Nav() {
               <Link
                 href="/solutions"
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
                 Solutions (Digital Infrastructure)
               </Link>
               <Link
                 href="/ai-automation"
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
                 AI &amp; Automation (Agents &amp; Workflows)
               </Link>
               <Link
                 href="/business-software"
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
-                Business Software <span className="text-xs text-emerald-700 font-semibold">(In Development)</span>
+                Business Software <span className="text-xs text-spring-800 font-semibold">(In Development)</span>
               </Link>
               <Link
                 href="/products"
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
                 Products in Development
               </Link>
               <Link
                 href="/how-we-build"
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
                 How We Build
               </Link>
               <Link
                 href="/open-source"
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
                 Open Source
               </Link>
@@ -429,21 +429,21 @@ export default function Nav() {
               <Link
                 href="/portfolio"
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
                 Projects &amp; Portfolio
               </Link>
               <Link
                 href="/insights"
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
                 Technical Insights
               </Link>
               <Link
                 href="/about"
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
                 About Qzenta
               </Link>
@@ -461,7 +461,7 @@ export default function Nav() {
               <div className="text-center pt-2">
                 <a
                   href="mailto:info@qzenta.com"
-                  className="text-xs text-slate-500 hover:text-emerald-700 font-medium"
+                  className="text-xs text-slate-500 hover:text-spring-800 font-medium"
                 >
                   info@qzenta.com
                 </a>

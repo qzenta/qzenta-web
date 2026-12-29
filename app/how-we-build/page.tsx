@@ -1,4 +1,5 @@
 import Link from "next/link";
+import IconCard from "@/components/IconCard";
 import PageHero from "@/components/PageHero";
 import SectionHead from "@/components/SectionHead";
 import { pageMeta } from "@/lib/seo";
@@ -52,45 +53,39 @@ export default function HowWeBuildPage() {
         eyebrow="How we build"
         title="Six principles for software that handles money"
         sub="They apply to the accounting and payroll software we are developing."
+        drawing="approval"
       />
 
-      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[84rem] mx-auto">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 max-w-[84rem] mx-auto">
         <SectionHead eyebrow="Principles" title="What we hold ourselves to">
           <p>
             A mistake in payroll or in the books costs people money and trust. So we work slowly where it matters. This page
             describes principles. It is not a certificate.
           </p>
         </SectionHead>
-        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {principles.map((p, i) => (
-            <li key={p.title} className="bg-white rounded-xl p-7 border border-onyx-100">
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-lg bg-spring-500/10 flex items-center justify-center text-spring-800">
-                  <p.Icon className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <span aria-hidden="true" className="text-sm font-semibold text-onyx-500">
-                  {i + 1}
-                </span>
-              </div>
-              <h3 className="font-bold text-onyx-950 text-base mb-2">{p.title}</h3>
-              <p className="text-sm text-onyx-500 leading-relaxed">{p.desc}</p>
+            <li key={p.title}>
+              <IconCard Icon={p.Icon} title={p.title} badge={`Principle ${i + 1}`}>
+                {p.desc}
+              </IconCard>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-onyx-50 border-t border-onyx-100">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white rounded-2xl p-8 border border-onyx-100">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 page-grid bg-onyx-50 border-t border-onyx-100">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-6">
+          <div className="bg-white rounded-2xl p-5 sm:p-8 border border-onyx-100">
             <h2 className="text-xl font-bold text-onyx-950">AI tools, and who is responsible</h2>
-            <p className="mt-3 text-sm text-onyx-500 leading-relaxed">
+            <p className="mt-2 text-base text-onyx-500 leading-relaxed">
               We use AI tools to write code, tests and notes. They do not approve anything. A person reviews the work and is
               responsible for it.
             </p>
           </div>
-          <div className="bg-white rounded-2xl p-8 border border-onyx-100">
+          <div className="bg-white rounded-2xl p-5 sm:p-8 border border-onyx-100">
             <h2 className="text-xl font-bold text-onyx-950">State today</h2>
-            <p className="mt-3 text-sm text-onyx-500 leading-relaxed">{STATE_TODAY}</p>
+            <p className="mt-2 text-base text-onyx-500 leading-relaxed">{STATE_TODAY}</p>
             <Link
               href="/business-software"
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-spring-800 hover:text-onyx-950 transition-colors"
@@ -102,10 +97,10 @@ export default function HowWeBuildPage() {
         </div>
       </section>
 
-      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-onyx-950 border-t border-onyx-800 text-center">
+      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 dark-grid bg-onyx-950 border-t border-onyx-800 text-center">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-onyx-50 mb-4">Do you see something we should do better?</h2>
-          <p className="text-onyx-300 text-sm sm:text-base mb-8 leading-relaxed">
+          <p className="text-onyx-100 text-base mb-6 sm:mb-8 leading-relaxed">
             Tell us. We are glad about questions from people who build or check software.
           </p>
           <Link
