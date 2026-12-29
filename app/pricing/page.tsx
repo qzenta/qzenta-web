@@ -50,7 +50,7 @@ export default function PricingPage() {
         drawing="hosting"
       />
 
-      <section id="build" className="scroll-mt-20 bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section id="build" className="page-grid scroll-mt-20 bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="mx-auto max-w-7xl">
           <PriceBuilder />
         </div>
@@ -64,7 +64,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="border-t border-onyx-100 bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section className="page-grid border-t border-onyx-100 bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950">Only one service?</h2>

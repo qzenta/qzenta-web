@@ -1,5 +1,6 @@
 /**
- * All prices on the website, in one place. Change a price here and nowhere else.
+ * All prices on the website, in one place. Change a price here.
+ * One sentence on /solutions repeats the workflow price.
  * Every figure is a published price. Anything without one is shown as quoted.
  */
 

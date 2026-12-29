@@ -250,7 +250,7 @@ export default function HomePage() {
       </section>
 
       {/* Packages & Engagement Models */}
-      <section id="how-it-works" className="scroll-mt-20 bg-onyx-50 border-y border-onyx-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section id="how-it-works" className="page-grid scroll-mt-20 bg-onyx-50 border-y border-onyx-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
           <p className="text-center text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
             Engagement Packages
@@ -262,7 +262,7 @@ export default function HomePage() {
             Qzenta is not VAT registered. No VAT is charged.
           </p>
           <PackageCards />
-          <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-onyx-950 p-5 sm:p-8 text-center sm:text-left">
+          <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 dark-grid rounded-2xl bg-onyx-950 p-5 sm:p-8 text-center sm:text-left">
             <div>
               <p className="text-lg font-bold text-white">Not sure which one fits?</p>
               <p className="mt-1 text-sm text-onyx-100">Switch on what you need, and see the package and the price.</p>

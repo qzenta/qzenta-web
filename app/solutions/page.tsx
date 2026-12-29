@@ -289,7 +289,7 @@ export default function SolutionsPage() {
       </section>
 
       {/* Pricing */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
+      <section className="px-4 sm:px-6 lg:px-8 page-grid py-10 sm:py-16 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
             <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">

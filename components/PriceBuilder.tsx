@@ -197,7 +197,7 @@ export default function PriceBuilder() {
 
       <div
         id="your-price"
-        className="scroll-mt-24 self-start rounded-2xl bg-onyx-950 p-5 text-white sm:p-8 lg:sticky lg:top-28"
+        className="scroll-mt-24 dark-grid self-start rounded-2xl bg-onyx-950 p-5 text-white sm:p-8 lg:sticky lg:top-28"
       >
         <div aria-live="polite" aria-atomic="true">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-spring-400">The package that fits</p>
