@@ -19,6 +19,7 @@ import {
 import AssessmentForm from "@/components/AssessmentForm";
 import IconCard from "@/components/IconCard";
 import HeroCarousel from "@/components/HeroCarousel";
+import MotionClip from "@/components/MotionClip";
 import ServiceTagMarquee from "@/components/ServiceTagMarquee";
 import PackageCards from "@/components/PackageCards";
 import { rand, servicePrices } from "@/lib/pricing";
@@ -167,6 +168,43 @@ export default function HomePage() {
               </IconCard>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* One example of a workflow, as a short clip */}
+      <section className="dark-grid bg-onyx-950 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-12 items-center">
+          <div className="lg:col-span-2">
+            <p className="text-xs font-semibold text-spring-400 uppercase tracking-[0.25em] mb-3">One Example</p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              From an enquiry to a checked reply
+            </h2>
+            <p className="mt-3 text-base text-onyx-100 leading-relaxed">
+              A workflow reads the enquiry, fills in the details and drafts a reply. You read the draft before it goes out.
+            </p>
+            <Link
+              href="/ai-automation"
+              className="mt-5 hidden lg:inline-flex items-center gap-2 text-sm font-semibold text-spring-400 hover:text-spring-300 transition-colors"
+            >
+              See AI &amp; Automation
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="lg:col-span-3">
+            <MotionClip
+              name="enquiry-to-checked-reply"
+              alt="Example: an enquiry for a guest house website is sorted into its details, a reply is drafted, and a person checks it."
+              about="an enquiry that becomes a checked reply"
+              sizes="(max-width: 1024px) 92vw, 720px"
+            />
+          </div>
+          <Link
+            href="/ai-automation"
+            className="lg:hidden inline-flex items-center gap-2 text-sm font-semibold text-spring-400"
+          >
+            See AI &amp; Automation
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

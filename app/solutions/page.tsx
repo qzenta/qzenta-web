@@ -1,6 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import MotionClip from "@/components/MotionClip";
 import StepList from "@/components/StepList";
 import SectorDrawing, { type Sector } from "@/components/SectorDrawing";
 import { rand, servicePrices } from "@/lib/pricing";
@@ -260,16 +261,24 @@ export default function SolutionsPage() {
       {/* Process */}
       <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-20 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-6 sm:mb-12">
-            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
-              Our Process
-            </p>
-            <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              Disciplined delivery from brief to cutover
-            </h2>
-            <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-              Every project follows structured milestones with staging verification before production cutover.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center mb-6 sm:mb-12">
+            <div>
+              <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
+                Our Process
+              </p>
+              <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
+                You see a change before your visitors do
+              </h2>
+              <p className="mt-3 text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
+                Every project follows the same five steps. While we build, you get a preview link, and you check the site before it goes live. Later changes get a preview link too.
+              </p>
+            </div>
+            <MotionClip
+              name="change-preview-live"
+              alt="Example: a restaurant website changes from a winter menu to a summer menu. The owner sees a preview, approves it, and then it goes live."
+              about="a change that is approved before it goes live"
+              sizes="(max-width: 1024px) 92vw, 600px"
+            />
           </div>
 
           <StepList steps={processSteps} />
