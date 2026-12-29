@@ -177,7 +177,7 @@ You choose this for each DNS record. In the dashboard, an orange cloud means the
 
 ## When DNS only is the better choice
 
-Some hosts already bring their own network and certificate. Vercel is one of them. It recommends that visitors connect to it directly, so the records in Cloudflare are set to DNS only. That is how this website is set up: hosting on Vercel, DNS on Cloudflare.
+Some hosts already bring their own network and certificate. Vercel is one of them. It recommends that visitors connect to it directly, so the records in Cloudflare are set to DNS only. This website is hosted on Vercel, with its DNS on Cloudflare.
 
 If your website runs on an ordinary web server, turning the proxy on usually makes sense.
 

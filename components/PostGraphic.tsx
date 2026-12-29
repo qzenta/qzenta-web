@@ -65,7 +65,7 @@ const graphics: Record<string, Graphic> = {
         <rect x="170" y="196" width="300" height="88" rx="14" fill={accent} />
         <circle cx="216" cy="240" r="17" stroke="#07191E" strokeWidth="5" />
         <path d="M232 246l22 14M242 252l-6 10" stroke="#07191E" strokeWidth="5" strokeLinecap="round" />
-        <Label x={350} y={249} fill="#07191E" size={26}>Your company</Label>
+        <Label x={358} y={248} fill="#07191E" size={24}>Your company</Label>
       </>
     ),
   },
