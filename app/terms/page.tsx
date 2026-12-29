@@ -54,7 +54,7 @@ export default function TermsPage() {
           <h2 className="text-onyx-950 dark:text-onyx-50 text-lg font-semibold mb-2">Contact</h2>
           <p>
             Questions about these terms can be directed to{" "}
-            <a href="mailto:info@qzenta.com" className="text-spring-800 hover:text-onyx-950">
+            <a href="mailto:info@qzenta.com" className="text-spring-800 underline underline-offset-4 hover:text-onyx-950">
               info@qzenta.com
             </a>
             .

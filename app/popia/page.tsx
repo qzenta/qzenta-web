@@ -26,7 +26,7 @@ export default function PopiaPage() {
               Commission (CIPC). We provide IT infrastructure and web services based in Johannesburg,
               South Africa. Our registered information officer is Daniel Amoah, reachable
               at{" "}
-              <a href="mailto:info@qzenta.com" className="text-spring-800 hover:text-onyx-950 transition-colors">
+              <a href="mailto:info@qzenta.com" className="text-spring-800 underline underline-offset-4 hover:text-onyx-950 transition-colors">
                 info@qzenta.com
               </a>.
             </p>

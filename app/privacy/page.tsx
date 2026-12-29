@@ -57,7 +57,7 @@ export default function PrivacyPage() {
           <p>
             You have the right to request access to, correction of, or deletion of any personal
             information we hold about you. Contact us at{" "}
-            <a href="mailto:info@qzenta.com" className="text-spring-800 hover:text-onyx-950">
+            <a href="mailto:info@qzenta.com" className="text-spring-800 underline underline-offset-4 hover:text-onyx-950">
               info@qzenta.com
             </a>{" "}
             to exercise these rights.
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
           <h2 className="text-onyx-950 dark:text-onyx-50 text-lg font-semibold mb-2">Contact</h2>
           <p>
             Questions about this policy can be directed to{" "}
-            <a href="mailto:info@qzenta.com" className="text-spring-800 hover:text-onyx-950">
+            <a href="mailto:info@qzenta.com" className="text-spring-800 underline underline-offset-4 hover:text-onyx-950">
               info@qzenta.com
             </a>
             .
