@@ -66,7 +66,7 @@ The software is in development. It is not available to buy, and it is not used f
     content: `
 Your website is online and your email works. But whose name is on the accounts? Some owners only find out when a supplier leaves or an invoice stays unpaid. Then it is late to ask.
 
-Here is a checklist. You need no technical knowledge for it.
+Here is a checklist. You need no technical knowledge for it. You can also [answer it online](/tools/ownership-checklist) and get a message for your supplier.
 
 ## Your domain
 

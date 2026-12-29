@@ -1,0 +1,29 @@
+# Qzenta (Pty) Ltd
+
+> Websites, hosting, domains and workflow automation for growing businesses in South Africa. Small and led by its founder. Registered with CIPC on 22 May 2026. quietly excellent.
+
+Accounting and payroll software is in development. It is not available to buy, and it is not used for a real payroll. Qzenta is not VAT registered. Contact: info@qzenta.com
+
+## Services
+
+- [Solutions](https://www.qzenta.com/solutions): websites with Next.js on Vercel, domains and DNS on Cloudflare, setup of business tools, monthly maintenance
+- [AI and automation](https://www.qzenta.com/ai-automation): n8n workflows and AI agents, with human review
+- [Pricing](https://www.qzenta.com/pricing): four packages, starting prices, and a price builder
+
+## Free tools
+
+- [Ownership checklist](https://www.qzenta.com/tools/ownership-checklist): twelve points on who owns a domain, website code and logins, with a ready message for the supplier
+
+## Software in development
+
+- [Business software](https://www.qzenta.com/business-software): what is planned for Qzenta Accounting and Qzenta Payroll
+- [How we build](https://www.qzenta.com/how-we-build): six principles
+- [Open source](https://www.qzenta.com/open-source): the projects it builds on, with licences and credit
+
+## Guides
+
+- [Who owns your domain, code and logins?](https://www.qzenta.com/insights/who-owns-your-domain-code-and-logins)
+- [Why every SME needs a dedicated IT partner](https://www.qzenta.com/insights/sme-dedicated-it-partner)
+- [Cloudflare: DNS and proxy on the free plan](https://www.qzenta.com/insights/cloudflare-free-website-security)
+- [From registration to go-live in South Africa](https://www.qzenta.com/insights/registration-to-go-live-south-africa)
+- [Why we build business software on open source](https://www.qzenta.com/insights/why-we-build-business-software-on-open-source)
