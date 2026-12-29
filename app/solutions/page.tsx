@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import StepList from "@/components/StepList";
 import SectorDrawing, { type Sector } from "@/components/SectorDrawing";
+import { rand, servicePrices } from "@/lib/pricing";
 import { ArrowRight } from "lucide-react";
 
 export const metadata = pageMeta({
@@ -276,44 +277,54 @@ export default function SolutionsPage() {
       </section>
 
       {/* Pricing */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
+      <section className="px-4 sm:px-6 lg:px-8 page-grid py-10 sm:py-16 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
             <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
               Commercial Baseline
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950 dark:text-onyx-50">
               Transparent service rates
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-onyx-500 dark:text-onyx-300">
+            <p className="mt-2 text-base text-onyx-500 dark:text-onyx-300">
               Starting prices. We quote larger work after a first conversation. Qzenta is not VAT registered. No VAT is charged.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <div className="bg-white dark:bg-onyx-800 rounded-xl p-8 border border-onyx-100 dark:border-onyx-700">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6 max-w-4xl mx-auto">
+            <div className="bg-white dark:bg-onyx-800 rounded-xl p-5 sm:p-8 border border-onyx-100 dark:border-onyx-700">
               <span className="text-xs font-bold uppercase tracking-wider text-spring-800 bg-spring-500/10 px-2.5 py-1 rounded">
                 Website Engineering
               </span>
               <p className="text-3xl font-extrabold text-onyx-950 dark:text-onyx-50 mt-4">
-                Starting at R8,500
+                Starting at {rand(servicePrices.website)}
               </p>
-              <p className="mt-2 text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">
+              <p className="mt-2 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
                 Next.js website, Cloudflare DNS, domain setup, SSL certificate and a contact form through Brevo.
               </p>
             </div>
 
-            <div className="bg-white dark:bg-onyx-800 rounded-xl p-8 border border-spring-500/40 shadow-[0_0_24px_rgba(2,245,161,0.08)]">
+            <div className="bg-white dark:bg-onyx-800 rounded-xl p-5 sm:p-8 border border-spring-500/40 shadow-[0_0_24px_rgba(2,245,161,0.08)]">
               <span className="text-xs font-bold uppercase tracking-wider text-spring-800 bg-spring-500/10 px-2.5 py-1 rounded">
                 Managed Hosting &amp; Maintenance
               </span>
               <p className="text-3xl font-extrabold text-onyx-950 dark:text-onyx-50 mt-4">
-                Starting at R750<span className="text-base font-normal text-onyx-500">/mo</span>
+                Starting at {rand(servicePrices.hosting)}<span className="text-base font-normal text-onyx-500">/mo</span>
               </p>
-              <p className="mt-2 text-xs text-onyx-500 dark:text-onyx-300 leading-relaxed">
+              <p className="mt-2 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
                 Hosting on Vercel, regular checks, SSL renewal, updates and a short monthly report.
               </p>
             </div>
+          </div>
+
+          <div className="mt-6 sm:mt-8 text-center">
+            <Link
+              href="/pricing"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-onyx-950 px-6 py-3.5 text-sm font-semibold text-spring-400 transition-colors hover:bg-onyx-800"
+            >
+              Build your own price
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

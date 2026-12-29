@@ -1,13 +1,53 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useFormGuard } from "@/components/FormGuard";
+import { CHOICE_KEY } from "@/lib/pricing";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
+type Choice = { subject: string; message: string };
+
+const noChoice: Choice = { subject: "", message: "" };
+
+function readChoice(saved: string | null): Choice {
+  try {
+    const value = JSON.parse(saved ?? "null");
+    if (typeof value?.subject === "string" && typeof value?.message === "string") {
+      return { subject: value.subject.slice(0, 200), message: value.message.slice(0, 2000) };
+    }
+  } catch {
+    // Not ours, or damaged. The form opens empty.
+  }
+  return noChoice;
+}
+
+const subscribe = () => () => {};
+const getSaved = () => {
+  try {
+    return sessionStorage.getItem(CHOICE_KEY);
+  } catch {
+    return null;
+  }
+};
+
+function clearSaved() {
+  try {
+    sessionStorage.removeItem(CHOICE_KEY);
+  } catch {
+    // Storage is switched off, so there is nothing to clear
+  }
+}
+
+/** Opens with the package chosen on the pricing page, if there is one. */
 export default function ContactForm() {
+  const saved = useSyncExternalStore(subscribe, getSaved, () => null);
+  return <Form key={saved ?? "empty"} choice={readChoice(saved)} />;
+}
+
+function Form({ choice }: { choice: Choice }) {
   const [state, setState] = useState<FormState>("idle");
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", ...choice });
   const [errorMsg, setErrorMsg] = useState("");
   const [sentTo, setSentTo] = useState("");
   const guard = useFormGuard();
@@ -35,7 +75,8 @@ export default function ContactForm() {
 
       setState("success");
       setSentTo(form.email);
-      setForm({ name: "", email: "", subject: "", message: "" });
+      setForm({ name: "", email: "", ...noChoice });
+      clearSaved();
     } catch (err) {
       setState("error");
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
@@ -69,6 +110,23 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {choice.subject && form.subject === choice.subject && (
+        <p className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-spring-700 bg-spring-500/10 px-4 py-3 text-sm text-onyx-950">
+          <span>
+            Your choice from the pricing page is filled in: <strong>{choice.subject}</strong>
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              clearSaved();
+              setForm((prev) => ({ ...prev, ...noChoice }));
+            }}
+            className="font-semibold text-spring-800 underline underline-offset-4"
+          >
+            Clear it
+          </button>
+        </p>
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="name" className="block text-xs font-medium text-onyx-500 dark:text-onyx-300 mb-1.5">
@@ -130,7 +188,7 @@ export default function ContactForm() {
           id="message"
           name="message"
           required
-          rows={5}
+          rows={choice.message ? 9 : 5}
           maxLength={10000}
           value={form.message}
           onChange={handleChange}

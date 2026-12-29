@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: BASE_URL, changeFrequency: "weekly", priority: 1.0 },
     { url: `${BASE_URL}/solutions`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/ai-automation`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE_URL}/pricing`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/business-software`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/how-we-build`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/open-source`, changeFrequency: "monthly", priority: 0.7 },

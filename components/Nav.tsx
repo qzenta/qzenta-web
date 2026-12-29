@@ -22,6 +22,7 @@ import {
   X,
   Menu,
 } from "lucide-react";
+import { rand, servicePrices } from "@/lib/pricing";
 
 type SubItem = {
   href: string;
@@ -46,21 +47,21 @@ const mainNavItems: NavItem[] = [
         href: "/solutions#web",
         label: "Website Engineering",
         description: "Next.js sites on Vercel, DNS on Cloudflare",
-        price: "from R8,500",
+        price: `from ${rand(servicePrices.website)}`,
         Icon: Globe,
       },
       {
         href: "/solutions#domains",
         label: "Managed Hosting & Vercel",
         description: "Hosting on Vercel, updates and regular checks",
-        price: "from R750/mo",
+        price: `from ${rand(servicePrices.hosting)}/mo`,
         Icon: Server,
       },
       {
         href: "/solutions#domains",
         label: "Domain Registration & DNS",
         description: "Register, configure, and maintain your domains end-to-end",
-        price: "from R150",
+        price: `from ${rand(servicePrices.domain)}`,
         Icon: Link2,
       },
       {
@@ -86,14 +87,14 @@ const mainNavItems: NavItem[] = [
         href: "/ai-automation#agents",
         label: "AI Agents",
         description: "Enquiries, proposal drafts, deadline reminders & custom",
-        price: "from R35,000",
+        price: `from ${rand(servicePrices.agents)}`,
         Icon: Bot,
       },
       {
         href: "/ai-automation#workflows",
         label: "n8n Workflow Pipelines",
         description: "Automated follow-ups, admin tasks and system integrations",
-        price: "from R18,000",
+        price: `from ${rand(servicePrices.workflows)}`,
         Icon: Zap,
       },
       {
@@ -146,6 +147,10 @@ const mainNavItems: NavItem[] = [
         Icon: GitFork,
       },
     ],
+  },
+  {
+    href: "/pricing",
+    label: "Pricing",
   },
   {
     href: "/portfolio",
@@ -390,6 +395,13 @@ export default function Nav() {
                 className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
                 AI &amp; Automation (Agents &amp; Workflows)
+              </Link>
+              <Link
+                href="/pricing"
+                onClick={() => setMobileOpen(false)}
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+              >
+                Pricing
               </Link>
               <Link
                 href="/business-software"
