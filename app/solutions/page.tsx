@@ -194,7 +194,7 @@ export default function SolutionsPage() {
               Looking for AI agents &amp; n8n workflows?
             </h3>
             <p className="text-xs sm:text-sm text-onyx-300 max-w-2xl leading-relaxed">
-              See how we use workflows and AI agents for enquiries, documents and deadline reminders, starting from {rand(servicePrices.workflows)}.
+              See how we use workflows and AI agents for enquiries, documents and deadline reminders, starting from R18,000.
             </p>
           </div>
           <Link
