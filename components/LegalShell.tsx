@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
 
 const legalPages = [
@@ -25,14 +26,12 @@ export default function LegalShell({
   return (
     <>
       <PageHero eyebrow="Legal" title={title} sub={sub} drawing="shield" />
-      <section className="page-grid bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
         <div className="mx-auto max-w-3xl">
-          <div className="rounded-2xl border border-onyx-100 bg-white p-5 sm:p-10">
-            <p className="mb-6 border-b border-onyx-100 pb-4 text-sm font-medium text-onyx-500">
-              Last updated: {updated}
-            </p>
-            {children}
-          </div>
+          <p className="mb-4 inline-block rounded-full bg-onyx-900 px-4 py-2 text-sm font-medium text-onyx-50">
+            Last updated: {updated}
+          </p>
+          <div className="clauses">{children}</div>
           <nav aria-label="Legal pages" className="mt-6 flex flex-wrap gap-3">
             {legalPages
               .filter((p) => p.href !== path)
@@ -40,7 +39,7 @@ export default function LegalShell({
                 <Link
                   key={p.href}
                   href={p.href}
-                  className="rounded-lg border border-onyx-100 bg-white px-4 py-2.5 text-sm font-semibold text-spring-800 transition-colors hover:border-spring-700"
+                  className="rounded-lg bg-onyx-900 px-4 py-2.5 text-sm font-semibold text-spring-400 transition-colors hover:bg-onyx-700"
                 >
                   {p.label}
                 </Link>
@@ -48,6 +47,12 @@ export default function LegalShell({
           </nav>
         </div>
       </section>
+      <NextStep
+        title="Do you have a question about this page?"
+        text="Write to us. You get an answer from the person responsible."
+        primary={{ href: "/contact", label: "Ask a question" }}
+        secondary={{ href: "/tools", label: "See our free tools" }}
+      />
     </>
   );
 }

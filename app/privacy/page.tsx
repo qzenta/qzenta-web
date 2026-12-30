@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 export default function PrivacyPage() {
   return (
     <LegalShell title="Privacy Policy" updated="December 2026" path="/privacy">
-      <div className="space-y-6 text-onyx-500 text-base leading-relaxed">
+      <div className="space-y-4 sm:space-y-5 text-onyx-700 text-base leading-relaxed">
         <p>
           This Privacy Policy describes how Qzenta (Pty) Ltd (&quot;Qzenta&quot;, &quot;we&quot;, &quot;us&quot;) collects, uses,
           and protects information when you use our website at www.qzenta.com.

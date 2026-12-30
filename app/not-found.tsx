@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bot, Globe, Layers, Mail, Newspaper, UserRound } from "lucide-react";
 import IconCard from "@/components/IconCard";
+import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = { title: "Page not found" };
@@ -22,7 +23,7 @@ export default function NotFound() {
         title="This page is not here"
         sub="The address may have changed, or it has a typing mistake. These pages may help."
       />
-      <section className="page-grid bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {places.map((p) => (
             <IconCard key={p.href} Icon={p.Icon} title={p.title} href={p.href} as="h2">
@@ -31,6 +32,11 @@ export default function NotFound() {
           ))}
         </div>
       </section>
+      <NextStep
+        title="Start again from the beginning"
+        primary={{ href: "/", label: "Go to the home page" }}
+        secondary={{ href: "/tools", label: "See our free tools" }}
+      />
     </>
   );
 }

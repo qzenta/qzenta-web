@@ -1,14 +1,19 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import IconCard from "@/components/IconCard";
+import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
+import Panel from "@/components/Panel";
+import SectionHead from "@/components/SectionHead";
 import {
-  Rocket,
   GitBranch,
   ShieldAlert,
   ArrowRight,
+  BookOpen,
   Code2,
   Cpu,
+  Link2,
+  Users,
 } from "lucide-react";
 
 export const metadata = pageMeta({
@@ -20,25 +25,28 @@ export const metadata = pageMeta({
 
 const roadmapPhases = [
   {
+    Icon: BookOpen,
     phase: "Accounting",
     status: "In development",
     title: "Qzenta Accounting",
     desc: "Accounting software for South African small businesses, built on ERPNext and the Frappe Framework. In development. Not available to buy.",
-    badgeClass: "bg-spring-500/10 text-spring-800 border-spring-500/30",
+    badgeClass: "bg-spring-500 text-onyx-950",
   },
   {
+    Icon: Users,
     phase: "Payroll",
     status: "In development",
     title: "Qzenta Payroll",
     desc: "Payroll software for South African employers, built on Frappe HR and ERPNext. In development. Not available to buy, and not used for a real payroll.",
-    badgeClass: "bg-spring-500/10 text-spring-800 border-spring-500/30",
+    badgeClass: "bg-spring-500 text-onyx-950",
   },
   {
+    Icon: Link2,
     phase: "Later",
     status: "Planned",
     title: "Links to other business tools",
     desc: "Connections between accounting, payroll, customer records and reports. Planned only.",
-    badgeClass: "bg-onyx-50 text-onyx-500 border-onyx-100",
+    badgeClass: "bg-onyx-100 text-onyx-950",
   },
 ];
 
@@ -70,99 +78,63 @@ export default function ProductsPage() {
         drawing="roadmap"
       />
 
-      {/* State today */}
-      <section className="px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-0 sm:pb-4 max-w-[84rem] mx-auto">
-        <div className="dark-grid bg-onyx-900 border border-onyx-700 rounded-xl p-5 sm:p-8 flex items-start gap-4">
-          <div className="w-10 h-10 rounded-lg bg-spring-500/10 border border-spring-500/30 flex items-center justify-center text-spring-400 shrink-0">
-            <ShieldAlert className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold uppercase tracking-wider bg-spring-500 text-onyx-950 px-2 py-0.5 rounded">
-                State today
-              </span>
-              <span className="text-xs text-onyx-300">Not released</span>
-            </div>
-            <p className="text-base text-onyx-100 leading-relaxed">
-              Our website, hosting and automation services are available now. The software on this page is not: it is in development, not available to buy, and not used for a real payroll.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Product Roadmap Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 max-w-[84rem] mx-auto">
-        <div className="max-w-3xl mb-6 sm:mb-12">
-          <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
-            State of the work
-          </p>
-          <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-            In development and planned
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
-            There is no release date. We will say so here when that changes.
-          </p>
-        </div>
-
-        <div className="space-y-3 sm:space-y-6">
-          {roadmapPhases.map((item) => (
-            <div
-              key={item.phase}
-              className={`bg-white dark:bg-onyx-800 rounded-xl p-5 sm:p-8 border border-onyx-100 dark:border-onyx-700 border-l-4 ${
-                item.status === "Planned" ? "border-l-onyx-300" : "border-l-spring-700"
-              } flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6`}
-            >
-              <div className="max-w-2xl">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-bold text-spring-800 uppercase tracking-widest">
-                    {item.phase}
-                  </span>
-                  <span
-                    className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${item.badgeClass}`}
-                  >
-                    {item.status}
-                  </span>
-                </div>
-                <h3 className="text-xl font-bold text-onyx-950 dark:text-onyx-50 mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                  {item.desc}
-                </p>
+      {/* State today, and the state of each product */}
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="dark-grid mb-10 flex items-start gap-4 rounded-2xl bg-onyx-900 p-5 sm:mb-14 sm:p-8">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-spring-500/40 bg-spring-500/15 text-spring-400">
+              <ShieldAlert className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <span className="rounded bg-spring-500 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-onyx-950">
+                  State today
+                </span>
+                <span className="text-xs text-onyx-100">Not released</span>
               </div>
+              <p className="text-base leading-relaxed text-onyx-100">
+                Our website, hosting and automation services are available now. The software on this page is not: it is in development, not available to buy, and not used for a real payroll.
+              </p>
+            </div>
+          </div>
 
-              <div className="shrink-0">
+          <SectionHead eyebrow="State of the work" title="In development and planned">
+            <p>There is no release date. We will say so here when that changes.</p>
+          </SectionHead>
+
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
+            {roadmapPhases.map((item) => (
+              <Panel
+                key={item.phase}
+                title={item.title}
+                mark={<item.Icon className="h-5 w-5" aria-hidden="true" />}
+                badge={
+                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${item.badgeClass}`}>{item.status}</span>
+                }
+              >
+                <p>{item.desc}</p>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2.5 rounded-lg border border-spring-500/40 text-spring-800 hover:bg-spring-500/10 transition-colors"
+                  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-onyx-900 px-4 py-2.5 text-sm font-semibold text-spring-400 transition-colors hover:bg-onyx-700"
                 >
                   Register for Updates
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
-              </div>
-            </div>
-          ))}
+              </Panel>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Work in progress */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-20 page-grid bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-6 sm:mb-12">
-            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
-              Trying things out
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              What we are working on
-            </h2>
-            <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-              We test ideas on our own projects before we use them for clients.
-            </p>
-          </div>
-
+      <section className="dark-grid bg-onyx-950 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead dark eyebrow="Trying things out" title="What we are working on">
+            <p>We test ideas on our own projects before we use them for clients.</p>
+          </SectionHead>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6">
             {labInitiatives.map((item) => (
-              <IconCard key={item.title} Icon={item.Icon} title={item.title}>
+              <IconCard key={item.title} Icon={item.Icon} title={item.title} tone="dark">
                 {item.desc}
               </IconCard>
             ))}
@@ -170,36 +142,13 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Early access */}
-      <section id="early-access" className="px-4 sm:px-6 lg:px-8 py-10 sm:py-20 dark-grid bg-onyx-950 border-t border-onyx-800">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-spring-500/10 border border-spring-500/30 text-spring-400 text-xs font-semibold px-3 py-1 rounded-full mb-4">
-            <Rocket className="w-3.5 h-3.5" />
-            Early Access
-          </div>
-          <h2 className="text-3xl font-bold text-onyx-50 mb-4">
-            Register interest in early access
-          </h2>
-          <p className="text-onyx-100 text-base max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed">
-            We will write to you when there is something to show.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors"
-            >
-              Register interest in early access
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/business-software"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg border border-onyx-700 hover:border-spring-500/40 text-onyx-100 font-semibold text-sm transition-colors"
-            >
-              About the business software
-            </Link>
-          </div>
-        </div>
-      </section>
+      <NextStep
+        id="early-access"
+        title="Register interest in early access"
+        text="We will write to you when there is something to show."
+        primary={{ href: "/contact", label: "Register interest in early access" }}
+        secondary={{ href: "/business-software", label: "About the business software" }}
+      />
     </>
   );
 }

@@ -1,8 +1,9 @@
 import { pageMeta } from "@/lib/seo";
+import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
+import SectionHead from "@/components/SectionHead";
 import IconCard from "@/components/IconCard";
-import Link from "next/link";
-import { ArrowRight, Code2, ShieldCheck, HeartHandshake, Eye } from "lucide-react";
+import { Code2, ShieldCheck, HeartHandshake, Eye } from "lucide-react";
 
 export const metadata = pageMeta({
   title: "About",
@@ -53,25 +54,25 @@ export default function AboutPage() {
       />
 
       {/* Story & Mandate */}
-      <section id="story" className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 max-w-[84rem] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+      <section id="story" className="page-grid scroll-mt-20 bg-mint-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           <div>
-            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
+            <p className="text-xs font-semibold text-spring-900 uppercase tracking-[0.25em] mb-3">
               How it started
             </p>
             <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50 mb-4 leading-tight">
               One place for websites, hosting and automation
             </h2>
-            <p className="text-onyx-500 dark:text-onyx-200 text-base sm:text-lg leading-relaxed">
+            <p className="text-onyx-700 text-base sm:text-lg leading-relaxed">
               Qzenta (Pty) Ltd was established in May 2026 (CIPC Registered 22 May 2026) as a technology company. We build and look after websites, hosting and automated workflows for businesses and for group projects.
             </p>
-            <p className="mt-4 text-onyx-500 dark:text-onyx-300 text-base leading-relaxed">
+            <p className="mt-4 text-onyx-700 text-base leading-relaxed">
               The reason was simple: domains, hosting, email and workflows need regular attention, and in a small business they are often nobody&apos;s job. We make them ours.
             </p>
-            <p className="mt-4 text-onyx-500 dark:text-onyx-300 text-base leading-relaxed">
+            <p className="mt-4 text-onyx-700 text-base leading-relaxed">
               Qzenta is small and led by its founder. You deal directly with the person responsible for your system. We use AI tools in our work. A person reviews the results and is responsible for them.
             </p>
-            <p className="mt-4 text-onyx-500 dark:text-onyx-300 text-base leading-relaxed">
+            <p className="mt-4 text-onyx-700 text-base leading-relaxed">
               We are also developing accounting and payroll software, <strong>Qzenta Accounting</strong> and <strong>Qzenta Payroll</strong>. It builds on open source, including Frappe Framework, ERPNext and Frappe HR. It is in development and not available to buy.
             </p>
           </div>
@@ -130,20 +131,12 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section id="values" className="px-4 sm:px-6 lg:px-8 scroll-mt-20 page-grid py-10 sm:py-20 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
+      <section id="values" className="dark-grid scroll-mt-20 bg-onyx-950 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-6 sm:mb-12">
-            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
-              Operating Philosophy
-            </p>
-            <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              What we hold to
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
+          <SectionHead dark eyebrow="Operating Philosophy" title="What we hold to" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {values.map((v) => (
-              <IconCard key={v.title} Icon={v.Icon} title={v.title}>
+              <IconCard key={v.title} Icon={v.Icon} title={v.title} tone="dark">
                 {v.desc}
               </IconCard>
             ))}
@@ -152,52 +145,30 @@ export default function AboutPage() {
       </section>
 
       {/* Standard Tech Stack */}
-      <section id="stack" className="scroll-mt-20 px-4 sm:px-6 lg:px-8 py-10 sm:py-20 border-t border-onyx-100 dark:border-onyx-700">
+      <section id="stack" className="page-grid scroll-mt-20 bg-mist px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-6 sm:mb-12">
-            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
-              Tooling Standards
-            </p>
-            <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              The same tools for every project
-            </h2>
-            <p className="mt-3 text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
+          <SectionHead eyebrow="Tooling Standards" title="The same tools for every project">
+            <p>
               We use the same tools for every project. That makes each system easier to maintain and to hand over.
             </p>
-          </div>
-
+          </SectionHead>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
             {stack.map((tech) => (
-              <div
-                key={tech.name}
-                className="bg-white dark:bg-onyx-800 rounded-xl p-4 sm:p-5 border border-onyx-100 border-t-4 border-t-spring-700 text-center hover:border-spring-500/40 transition-all"
-              >
-                <p className="font-bold text-onyx-950 dark:text-onyx-50 text-base">{tech.name}</p>
-                <p className="mt-1 text-sm leading-snug text-onyx-500 dark:text-onyx-300">{tech.role}</p>
+              <div key={tech.name} className="dark-grid rounded-xl border-t-4 border-t-spring-500 bg-onyx-900 p-4 text-center sm:p-5">
+                <p className="font-bold text-onyx-50 text-base">{tech.name}</p>
+                <p className="mt-1 text-sm leading-snug text-onyx-100">{tech.role}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-4 sm:px-6 lg:px-8 dark-grid py-10 sm:py-20 bg-onyx-950 border-t border-onyx-800 text-center">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-bold text-onyx-50 mb-4">
-            Talk to the person responsible
-          </h2>
-          <p className="text-onyx-100 text-base max-w-md mx-auto mb-6 sm:mb-8 leading-relaxed">
-            If you value systems that run reliably, quietly, and without drama, let&apos;s discuss your technology requirements.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors"
-          >
-            Get in Touch
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
+      <NextStep
+        title="Talk to the person responsible"
+        text="If you value systems that run reliably, quietly, and without drama, let's discuss your technology requirements."
+        primary={{ href: "/contact", label: "Get in Touch" }}
+        secondary={{ href: "/portfolio", label: "See our projects" }}
+      />
     </>
   );
 }

@@ -87,12 +87,12 @@ function Form({ choice }: { choice: Choice }) {
 
   if (state === "success") {
     return (
-      <div role="status" className="bg-spring-500/10 border border-spring-500/30 rounded-lg p-8 text-center">
+      <div role="status" className="bg-mint-50 border border-mint-200 rounded-lg p-8 text-center">
         <svg className="w-10 h-10 text-spring-800 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
         </svg>
-        <h3 className="text-lg font-semibold text-onyx-950 dark:text-onyx-50">Message sent</h3>
-        <p className="mt-2 text-sm text-onyx-500 dark:text-onyx-300">
+        <h3 className="text-lg font-semibold text-onyx-950">Message sent</h3>
+        <p className="mt-2 text-sm text-onyx-700">
           Thanks for reaching out. We&apos;ll reply to {sentTo}.
         </p>
         <button
@@ -106,12 +106,12 @@ function Form({ choice }: { choice: Choice }) {
   }
 
   const inputClass =
-    "w-full bg-white dark:bg-onyx-950 border border-onyx-300 dark:border-onyx-700 rounded-md px-4 py-3 text-sm text-onyx-950 dark:text-onyx-50 placeholder:text-onyx-500 dark:placeholder:text-onyx-300 focus:outline-none focus:border-spring-800 focus:ring-2 focus:ring-spring-800/40 transition-colors";
+    "w-full bg-mint-50 border border-mint-200 rounded-md px-4 py-3 text-sm text-onyx-950 placeholder:text-onyx-500 focus:outline-none focus:border-spring-500 focus:ring-2 focus:ring-spring-500 transition-colors";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {choice.subject && form.subject === choice.subject && (
-        <p className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-spring-700 bg-spring-500/10 px-4 py-3 text-sm text-onyx-950">
+        <p className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-mint-200 bg-mint-50 px-4 py-3 text-sm text-onyx-950">
           <span>
             Your choice from the pricing page is filled in: <strong>{choice.subject}</strong>
           </span>
@@ -129,8 +129,8 @@ function Form({ choice }: { choice: Choice }) {
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="name" className="block text-xs font-medium text-onyx-500 dark:text-onyx-300 mb-1.5">
-            Name <span className="text-spring-800">*</span>
+          <label htmlFor="name" className="block text-sm font-semibold text-onyx-50 mb-1.5">
+            Name <span className="text-spring-400">*</span>
           </label>
           <input
             id="name"
@@ -146,8 +146,8 @@ function Form({ choice }: { choice: Choice }) {
           />
         </div>
         <div>
-          <label htmlFor="email" className="block text-xs font-medium text-onyx-500 dark:text-onyx-300 mb-1.5">
-            Email <span className="text-spring-800">*</span>
+          <label htmlFor="email" className="block text-sm font-semibold text-onyx-50 mb-1.5">
+            Email <span className="text-spring-400">*</span>
           </label>
           <input
             id="email"
@@ -165,7 +165,7 @@ function Form({ choice }: { choice: Choice }) {
       </div>
 
       <div>
-        <label htmlFor="subject" className="block text-xs font-medium text-onyx-500 dark:text-onyx-300 mb-1.5">
+        <label htmlFor="subject" className="block text-sm font-semibold text-onyx-50 mb-1.5">
           Subject
         </label>
         <input
@@ -181,8 +181,8 @@ function Form({ choice }: { choice: Choice }) {
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-xs font-medium text-onyx-500 dark:text-onyx-300 mb-1.5">
-          Message <span className="text-spring-800">*</span>
+        <label htmlFor="message" className="block text-sm font-semibold text-onyx-50 mb-1.5">
+          Message <span className="text-spring-400">*</span>
         </label>
         <textarea
           id="message"
@@ -200,7 +200,7 @@ function Form({ choice }: { choice: Choice }) {
       {guard.fields}
 
       {state === "error" && (
-        <p role="alert" className="text-sm text-red-700">{errorMsg}</p>
+        <p role="alert" className="text-sm text-[#FFB4A3]">{errorMsg}</p>
       )}
 
       <button
