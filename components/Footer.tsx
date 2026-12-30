@@ -55,9 +55,9 @@ export default function Footer() {
               <Image
                 src="/brand/logo-wordmark-reversed.svg"
                 alt="Qzenta, quietly excellent"
-                width={171}
-                height={56}
-                className="h-14 w-auto -ml-1.5"
+                width={134}
+                height={44}
+                className="h-12 lg:h-14 w-auto -ml-1.5"
               />
             </Link>
             <p className="mt-2 text-sm text-onyx-100 max-w-md leading-relaxed">
