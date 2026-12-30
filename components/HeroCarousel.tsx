@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import HeroScene, { type Scene } from "@/components/HeroScene";
+import SpeedChart from "@/components/SpeedChart";
 import { Globe, GitBranch, Bot, ShieldCheck } from "lucide-react";
 
 const slides: {
@@ -11,7 +12,7 @@ const slides: {
   sub: string;
   cta: { label: string; href: string };
   ctaSecondary: { label: string; href: string };
-  scene: Scene;
+  scene: Scene | "speed";
 }[] = [
   {
     title: "Digital Infrastructure",
@@ -20,6 +21,14 @@ const slides: {
     cta: { label: "Explore Solutions", href: "/solutions" },
     ctaSecondary: { label: "View Portfolio", href: "/portfolio" },
     scene: "infrastructure",
+  },
+  {
+    title: "Pages That Open Fast",
+    eyebrow: "MEASURED ON THIS WEBSITE",
+    sub: "Nobody likes to wait for a page. We test our own with Google's public speed test, and we build yours with the same tools.",
+    cta: { label: "See Websites", href: "/solutions#web" },
+    ctaSecondary: { label: "Build Your Price", href: "/pricing" },
+    scene: "speed",
   },
   {
     title: "Intelligent Automation",
@@ -84,7 +93,18 @@ export default function HeroCarousel() {
     getServerReducedMotionSnapshot
   );
   const [paused, setPaused] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
+  const sectionRef = useRef<HTMLElement>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // The slides differ in height on a phone. They stand still once they are scrolled away,
+  // so that the text below does not move while someone reads it.
+  useEffect(() => {
+    if (!sectionRef.current || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.3 });
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const startTimer = () => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -94,7 +114,7 @@ export default function HeroCarousel() {
   };
 
   useEffect(() => {
-    if (reducedMotion || paused) {
+    if (reducedMotion || paused || !onScreen) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
     }
@@ -102,7 +122,7 @@ export default function HeroCarousel() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [reducedMotion, paused]);
+  }, [reducedMotion, paused, onScreen]);
 
   const go = (i: number) => {
     setCurrent(i);
@@ -113,6 +133,7 @@ export default function HeroCarousel() {
 
   return (
     <section
+      ref={sectionRef}
       className="relative overflow-hidden flex flex-col hero-height bg-onyx-950 text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -232,7 +253,7 @@ export default function HeroCarousel() {
           key={`svg-${current}`}
           className="w-full max-w-sm lg:max-w-md flex items-center justify-center"
         >
-          <HeroScene scene={slide.scene} />
+          {slide.scene === "speed" ? <SpeedChart /> : <HeroScene scene={slide.scene} />}
         </div>
       </div>
 
@@ -253,7 +274,7 @@ export default function HeroCarousel() {
 
       <style>{`
         .hero-height {
-          min-height: 520px;
+          min-height: 546px;
         }
         @keyframes fadeInSlide {
           from { opacity: 0; transform: translateY(8px); }
