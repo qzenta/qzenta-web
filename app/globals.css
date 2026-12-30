@@ -24,6 +24,12 @@
   --color-onyx-800: #122B32;
   --color-onyx-900: #0C2228;
   --color-onyx-950: #07191E;
+
+  /* ── Mint and mist: grounds and cards that never read as plain white ── */
+  --color-mint-50:  #E0F7ED; /* cards */
+  --color-mint-100: #C6EEDD; /* section ground */
+  --color-mint-200: #A3DFC6; /* lines on mint */
+  --color-mist:     #C9DEDE; /* second section ground */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -35,8 +41,8 @@
 /* ── Quiet line grids, so that large areas are never one plain colour ── */
 .page-grid {
   background-image:
-    linear-gradient(to right, rgb(29 61 68 / 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(29 61 68 / 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgb(0 115 76 / 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 115 76 / 0.1) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -46,6 +52,30 @@
     linear-gradient(to right, rgb(29 61 68 / 0.38) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(29 61 68 / 0.38) 1px, transparent 1px);
   background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Paper stays plain */
+@media print {
+  .page-grid,
+  .dark-grid { background-image: none; }
+}
+
+/* ── Legal pages: each clause is a panel with a dark heading ── */
+.clauses > * > * {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--color-mint-200);
+  background-color: var(--color-mint-50);
+  padding: 1.25rem;
+  color: var(--color-onyx-700);
+}
+
+.clauses > * > * > h2 {
+  margin: -1.25rem -1.25rem 1.125rem;
+  padding: 0.875rem 1.25rem;
+  border-left: 4px solid var(--color-spring-500);
+  background-color: var(--color-onyx-900);
+  color: var(--color-onyx-50);
 }
 
 /* ── A light that travels along a line, from one step to the next ── */

@@ -1,7 +1,9 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
+import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
+import SectionHead from "@/components/SectionHead";
 import { LedgerDrawing } from "@/components/HeroPattern";
 import { ArrowRight } from "lucide-react";
 
@@ -42,107 +44,91 @@ export default function PortfolioPage() {
       />
 
       {/* Deployments Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 max-w-[84rem] mx-auto">
-        <div className="max-w-3xl mb-6 sm:mb-12">
-          <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
-            Own projects
-          </p>
-          <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-            What we build for ourselves
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
-            Both projects below are our own. We also build websites for clients. We show a client project here only when the client has agreed in writing.
-          </p>
-        </div>
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead eyebrow="Own projects" title="What we build for ourselves">
+            <p>
+              Both projects below are our own. We also build websites for clients. We show a client project here only when the client has agreed in writing.
+            </p>
+          </SectionHead>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
-          {deployments.map((d) => (
-            <div
-              key={d.title}
-              className="bg-white dark:bg-onyx-800 rounded-2xl border border-onyx-100 dark:border-onyx-700 overflow-hidden hover:border-spring-500/40 hover:shadow-[0_0_24px_rgba(2,245,161,0.08)] transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="relative h-48 overflow-hidden">
-                  {d.cover ? (
-                    <Image
-                      src={d.cover}
-                      alt="Screenshot of the home page of www.qzenta.com"
-                      fill
-                      className="object-cover object-top"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                    />
-                  ) : (
-                    <div className="dark-grid absolute inset-0 bg-onyx-900">
-                      <LedgerDrawing />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
+            {deployments.map((d) => (
+              <div
+                key={d.title}
+                className="bg-mint-50 rounded-2xl border border-mint-200 overflow-hidden flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative h-48 overflow-hidden">
+                    {d.cover ? (
+                      <Image
+                        src={d.cover}
+                        alt="Screenshot of the home page of www.qzenta.com"
+                        fill
+                        className="object-cover object-top"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                      />
+                    ) : (
+                      <div className="dark-grid absolute inset-0 bg-onyx-900">
+                        <LedgerDrawing />
+                      </div>
+                    )}
+                    <span className="absolute bottom-4 left-4 text-xs font-semibold text-spring-400 uppercase tracking-wider bg-onyx-950/85 px-3 py-1 rounded-full border border-spring-500/30">
+                      {d.category}
+                    </span>
+                  </div>
+
+                  <div className="p-5 sm:p-7">
+                    <h3 className="text-xl font-bold text-onyx-950 dark:text-onyx-50 mb-3">
+                      {d.title}
+                    </h3>
+                    <p className="text-base text-onyx-700 leading-relaxed mb-4">
+                      {d.desc}
+                    </p>
+
+                    <div className="dark-grid p-4 bg-onyx-900 rounded-xl mb-5">
+                      <p className="text-xs font-semibold text-spring-400 uppercase tracking-wider mb-1">
+                        State today
+                      </p>
+                      <p className="text-base text-onyx-50 leading-relaxed">
+                        {d.outcomes}
+                      </p>
                     </div>
-                  )}
-                  <span className="absolute bottom-4 left-4 text-xs font-semibold text-spring-400 uppercase tracking-wider bg-onyx-950/85 px-3 py-1 rounded-full border border-spring-500/30">
-                    {d.category}
-                  </span>
-                </div>
 
-                <div className="p-5 sm:p-7">
-                  <h3 className="text-xl font-bold text-onyx-950 dark:text-onyx-50 mb-3">
-                    {d.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed mb-4">
-                    {d.desc}
-                  </p>
-
-                  <div className="p-3.5 bg-onyx-50 dark:bg-onyx-900 rounded-lg border border-onyx-100 dark:border-onyx-700 mb-5">
-                    <p className="text-xs font-semibold text-onyx-900 dark:text-onyx-200 uppercase tracking-wider mb-1">
-                      State today
-                    </p>
-                    <p className="text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                      {d.outcomes}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {d.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded text-xs font-medium bg-spring-500/10 text-spring-800 dark:text-spring-400 border border-spring-500/20"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                    <div className="flex flex-wrap gap-2">
+                      {d.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded text-xs font-medium bg-mint-200/70 text-onyx-950"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="px-5 sm:px-7 pb-5 pt-4 border-t border-onyx-100 dark:border-onyx-700">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-spring-800 dark:text-spring-400 hover:text-onyx-950 transition-colors"
-                >
-                  Ask about this project
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <div className="px-5 sm:px-7 pb-5 pt-4 border-t border-mint-200">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-spring-800 dark:text-spring-400 hover:text-onyx-950 transition-colors"
+                  >
+                    Ask about this project
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-20 dark-grid bg-onyx-950 border-t border-onyx-800 text-center">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-bold text-onyx-50 mb-4">
-            Do you have a project in mind?
-          </h2>
-          <p className="text-onyx-100 text-base max-w-md mx-auto mb-6 sm:mb-8 leading-relaxed">
-            You deal directly with the person responsible for your system.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors"
-          >
-            Get in Touch
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
+      <NextStep
+        title="Do you have a project in mind?"
+        text="You deal directly with the person responsible for your system."
+        primary={{ href: "/contact", label: "Get in Touch" }}
+        secondary={{ href: "/pricing", label: "Build a price" }}
+      />
     </>
   );
 }

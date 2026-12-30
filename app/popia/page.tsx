@@ -16,7 +16,7 @@ export default function PopiaPage() {
       updated="December 2026"
       path="/popia"
     >
-        <div className="space-y-10 text-onyx-500 leading-relaxed">
+        <div className="space-y-4 sm:space-y-5 text-onyx-700 leading-relaxed">
 
           <div>
             <h2 className="text-xl font-semibold text-onyx-950 dark:text-onyx-50 mb-3">1. Who we are</h2>
@@ -133,8 +133,8 @@ export default function PopiaPage() {
             </div>
             <p className="mt-4 text-sm">
               You may also contact the{" "}
-              <span className="text-onyx-500">Information Regulator of South Africa</span> at{" "}
-              <span className="text-onyx-500">inforegulator.org.za</span> if you believe your rights
+              <span>Information Regulator of South Africa</span> at{" "}
+              <span>inforegulator.org.za</span> if you believe your rights
               under POPIA have been infringed.
             </p>
           </div>

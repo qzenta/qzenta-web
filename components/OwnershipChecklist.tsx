@@ -83,18 +83,18 @@ export default function OwnershipChecklist() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:items-start lg:gap-10">
         <div className="space-y-6 sm:space-y-8 lg:col-span-3">
-          <p className="text-base font-semibold text-spring-800 print:hidden">Is this true for your business?</p>
+          <p className="text-lg font-bold text-onyx-950 print:hidden">Is this true for your business?</p>
           {groups.map((group) => (
             <section key={group.id} aria-labelledby={`group-${group.id}`}>
-              <h2 id={`group-${group.id}`} className="text-xl font-bold text-onyx-950 sm:text-2xl print:break-after-avoid">
+              <h2 id={`group-${group.id}`} className="dark-grid rounded-t-2xl bg-onyx-900 px-4 py-4 text-xl font-bold text-onyx-50 sm:px-5 sm:text-2xl print:break-after-avoid print:bg-none print:bg-white print:px-0 print:text-onyx-950">
                 {group.title}
               </h2>
-              <ul className="mt-3 divide-y divide-onyx-100 rounded-xl border border-onyx-100 bg-white">
+              <ul className="overflow-hidden rounded-b-2xl border border-mint-200 bg-mint-50 print:bg-white">
                 {group.questions.map((question) => (
-                  <li key={question.id} className="p-4 sm:p-5 print:break-inside-avoid">
+                  <li key={question.id} className="p-4 even:bg-mint-200/60 sm:p-5 print:break-inside-avoid print:bg-white print:even:bg-white">
                     <fieldset>
                       <legend className="text-base font-semibold leading-snug text-onyx-950">{question.text}</legend>
-                      {question.hint && <p className="mt-1.5 text-sm leading-relaxed text-onyx-500">{question.hint}</p>}
+                      {question.hint && <p className="mt-1.5 text-sm leading-relaxed text-onyx-700">{question.hint}</p>}
                       <div className="mt-3 grid grid-cols-3 gap-2 sm:max-w-sm print:hidden">
                         {choices.map((choice) => (
                           <label key={choice.value} className="cursor-pointer">
@@ -107,7 +107,7 @@ export default function OwnershipChecklist() {
                               className="peer sr-only"
                             />
                             <span
-                              className={`flex min-h-11 items-center justify-center rounded-lg border border-onyx-300 px-2 text-sm font-semibold text-onyx-700 transition-colors hover:border-onyx-500 peer-focus-visible:ring-2 peer-focus-visible:ring-spring-700 peer-focus-visible:ring-offset-2 ${choice.on}`}
+                              className={`flex min-h-11 items-center justify-center rounded-lg border border-onyx-500 bg-white px-2 text-sm font-semibold text-onyx-700 transition-colors hover:border-onyx-500 peer-focus-visible:ring-2 peer-focus-visible:ring-spring-700 peer-focus-visible:ring-offset-2 ${choice.on}`}
                             >
                               {choice.label}
                             </span>
@@ -158,11 +158,11 @@ export default function OwnershipChecklist() {
           </div>
 
           {message && (
-            <section aria-labelledby="supplier-message" className="rounded-2xl border border-spring-700/40 bg-white p-5 sm:p-6 print:break-inside-avoid">
+            <section aria-labelledby="supplier-message" className="rounded-2xl border border-spring-700/40 bg-mint-50 p-5 sm:p-6 print:break-inside-avoid">
               <h2 id="supplier-message" className="text-lg font-bold text-onyx-950">
                 Your message to the supplier
               </h2>
-              <p className="mt-3 whitespace-pre-line rounded-lg bg-onyx-50 p-4 text-sm leading-relaxed text-onyx-700">{message}</p>
+              <p className="mt-3 whitespace-pre-line rounded-lg bg-mint-200/60 p-4 text-sm leading-relaxed text-onyx-700">{message}</p>
               <button type="button" onClick={copy} className={`${button} mt-4 w-full bg-spring-500 text-onyx-950 hover:bg-spring-600 print:hidden`}>
                 {copied === message ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
                 <span aria-live="polite">{copied === message ? "Copied" : "Copy the message"}</span>
@@ -171,7 +171,7 @@ export default function OwnershipChecklist() {
           )}
 
           {todos.length > 0 && (
-            <section aria-labelledby="own-steps" className="rounded-2xl border border-onyx-100 bg-white p-5 sm:p-6 print:break-inside-avoid">
+            <section aria-labelledby="own-steps" className="rounded-2xl border border-mint-200 bg-mint-50 p-5 sm:p-6 print:break-inside-avoid">
               <h2 id="own-steps" className="text-lg font-bold text-onyx-950">
                 What you can do yourself
               </h2>
@@ -190,14 +190,14 @@ export default function OwnershipChecklist() {
             <PackageLink
               subject="Domain, code and logins"
               message={helpMessage(answers)}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-onyx-100 bg-white p-5 text-sm font-semibold text-spring-800 transition-colors hover:border-spring-700 print:hidden"
+              className="flex items-center justify-between gap-3 rounded-2xl bg-onyx-900 p-5 text-sm font-semibold text-spring-400 transition-colors hover:border-spring-700 print:hidden"
             >
               Ask Qzenta to help with the open points
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </PackageLink>
           )}
 
-          <p className="text-sm leading-relaxed text-onyx-500 print:hidden">
+          <p className="text-sm leading-relaxed text-onyx-700 print:hidden">
             Your answers are saved in this browser, on this device, so that you can come back to them. Start over deletes
             them. Please enter no passwords anywhere on this website.
           </p>

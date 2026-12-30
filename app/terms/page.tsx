@@ -10,7 +10,7 @@ export const metadata = pageMeta({
 export default function TermsPage() {
   return (
     <LegalShell title="Terms of Service" updated="May 2026" path="/terms">
-      <div className="space-y-6 text-onyx-500 text-base leading-relaxed">
+      <div className="space-y-4 sm:space-y-5 text-onyx-700 text-base leading-relaxed">
         <p>
           By accessing or using the Qzenta website at www.qzenta.com, you agree to be bound by these
           Terms of Service. If you do not agree, please do not use this website.

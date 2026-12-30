@@ -1,5 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import ContactForm from "@/components/ContactForm";
+import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
 import SectionHead from "@/components/SectionHead";
 import IconCard from "@/components/IconCard";
@@ -46,29 +47,29 @@ export default function ContactPage() {
         drawing="message"
       />
 
-      <section className="page-grid px-4 sm:px-6 lg:px-8 py-8 sm:py-16"><div className="max-w-[84rem] mx-auto">
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 py-8 sm:py-16"><div className="max-w-[84rem] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Contact details */}
           <div className="order-2 lg:order-none lg:col-span-2">
-            <div className="space-y-6 rounded-2xl border border-onyx-100 bg-white p-5 sm:p-8">
-              <div>
-                <h2 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-1.5">
+            <div className="space-y-6 rounded-2xl border border-mint-200 bg-mint-50 p-5 sm:p-8">
+              <div className="dark-grid -mx-5 -mt-5 rounded-t-2xl bg-onyx-900 p-5 sm:-mx-8 sm:-mt-8 sm:p-8">
+                <h2 className="text-xs font-semibold text-spring-400 uppercase tracking-[0.2em] mb-1.5">
                   Direct Email
                 </h2>
                 <a
                   href="mailto:info@qzenta.com"
-                  className="text-onyx-500 dark:text-onyx-300 hover:text-onyx-950 dark:hover:text-spring-400 transition-colors text-lg font-semibold"
+                  className="text-white hover:text-spring-400 transition-colors text-2xl font-bold"
                 >
                   info@qzenta.com
                 </a>
-                <p className="mt-1 text-sm text-onyx-500">
+                <p className="mt-1 text-sm text-onyx-100">
                   Read by the person responsible for your system.
                 </p>
               </div>
 
               {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER && (
                 <div>
-                  <h2 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-1.5">
+                  <h2 className="text-xs font-semibold text-spring-900 uppercase tracking-[0.2em] mb-1.5">
                     WhatsApp
                   </h2>
                   <a
@@ -86,36 +87,36 @@ export default function ContactPage() {
               )}
 
               <div>
-                <h2 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-1.5">
+                <h2 className="text-xs font-semibold text-spring-900 uppercase tracking-[0.2em] mb-1.5">
                   Where we are
                 </h2>
-                <p className="text-base text-onyx-500 dark:text-onyx-300">
+                <p className="text-base font-semibold text-onyx-950">
                   Johannesburg, Gauteng, South Africa
                 </p>
-                <p className="text-sm text-onyx-500 mt-1">
+                <p className="text-sm text-onyx-700 mt-1">
                   CIPC Registered 22 May 2026
                 </p>
               </div>
 
               <div>
-                <h2 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-1.5">
+                <h2 className="text-xs font-semibold text-spring-900 uppercase tracking-[0.2em] mb-1.5">
                   GitHub
                 </h2>
                 <a
                   href="https://github.com/qzenta"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-base text-onyx-500 dark:text-onyx-300 hover:text-onyx-950 dark:hover:text-onyx-50 transition-colors"
+                  className="text-base font-semibold text-onyx-950 hover:text-onyx-950 dark:hover:text-onyx-50 transition-colors"
                 >
                   github.com/qzenta
                 </a>
               </div>
 
               <div>
-                <h2 className="text-xs font-semibold text-onyx-950 dark:text-onyx-50 uppercase tracking-[0.2em] mb-1.5">
+                <h2 className="text-xs font-semibold text-spring-900 uppercase tracking-[0.2em] mb-1.5">
                   Location
                 </h2>
-                <div className="rounded-xl overflow-hidden border border-onyx-100 dark:border-onyx-700 shadow-sm relative w-full bg-onyx-100" style={{ aspectRatio: "16 / 9" }}>
+                <div className="rounded-xl overflow-hidden border border-mint-200 relative w-full bg-mint-200" style={{ aspectRatio: "16 / 9" }}>
                   <iframe
                     src="https://www.google.com/maps?q=Alberton,+Johannesburg,+South+Africa&output=embed"
                     loading="lazy"
@@ -124,7 +125,7 @@ export default function ContactPage() {
                     className="w-full h-full border-0"
                   />
                 </div>
-                <p className="mt-2 text-sm text-onyx-500">
+                <p className="mt-2 text-sm text-onyx-700">
                   Based in Alberton, Johannesburg. Remote-first service across South Africa.
                 </p>
               </div>
@@ -132,14 +133,14 @@ export default function ContactPage() {
           </div>
 
           {/* Form */}
-          <div className="order-1 lg:order-none lg:col-span-3 self-start bg-white dark:bg-onyx-800 rounded-2xl border border-onyx-100 dark:border-onyx-700 p-5 sm:p-8 shadow-sm">
+          <div className="order-1 lg:order-none lg:col-span-3 self-start dark-grid bg-onyx-900 rounded-2xl p-5 sm:p-8">
             <ContactForm />
           </div>
         </div>
         </div>
       </section>
 
-      <section id="developers" className="scroll-mt-24 px-4 sm:px-6 lg:px-8 py-10 sm:py-16 page-grid bg-onyx-50 border-t border-onyx-100">
+      <section id="developers" className="scroll-mt-24 px-4 sm:px-6 lg:px-8 py-10 sm:py-16 page-grid bg-mist">
         <div className="max-w-7xl mx-auto">
           <SectionHead eyebrow="For developers and partners" title="Review, collaboration, security">
             <p>
@@ -166,6 +167,13 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <NextStep
+        title="Not ready to write yet?"
+        text="Look around first. The tools are free, and you need no account."
+        primary={{ href: "/tools", label: "Check it yourself first" }}
+        secondary={{ href: "/pricing", label: "See the prices" }}
+      />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { Bot, KeyRound, SlidersHorizontal, ArrowRight } from "lucide-react";
 import IconCard from "@/components/IconCard";
+import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
 import { pageMeta } from "@/lib/seo";
 
@@ -43,7 +44,7 @@ export default function ToolsPage() {
         sub="Free, and you need no account."
         drawing="guides"
       />
-      <section className="page-grid bg-onyx-50 px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+      <section className="page-grid bg-mint-100 px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
         <h2 className="sr-only">All free tools</h2>
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-3 sm:gap-6 md:grid-cols-3">
           {tools.map((tool) => (
@@ -64,6 +65,12 @@ export default function ToolsPage() {
           ))}
         </div>
       </section>
+      <NextStep
+        title="Would you rather ask a person?"
+        text="Tell us what you need. You deal directly with the person responsible for your system."
+        primary={{ href: "/contact", label: "Get in Touch" }}
+        secondary={{ href: "/insights", label: "Read our guides" }}
+      />
     </>
   );
 }

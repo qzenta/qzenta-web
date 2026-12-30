@@ -21,6 +21,7 @@ import IconCard from "@/components/IconCard";
 import HeroCarousel from "@/components/HeroCarousel";
 import MotionClip from "@/components/MotionClip";
 import ServiceTagMarquee from "@/components/ServiceTagMarquee";
+import NextStep from "@/components/NextStep";
 import PackageCards from "@/components/PackageCards";
 import { rand, servicePrices } from "@/lib/pricing";
 
@@ -150,15 +151,15 @@ export default function HomePage() {
       </section>
 
       {/* Problem Statement */}
-      <section className="page-grid bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <p className="text-center text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
+          <p className="text-center text-xs font-semibold text-spring-900 uppercase tracking-[0.25em] mb-3">
             Operational Friction
           </p>
           <h2 className="text-center text-3xl sm:text-4xl font-bold text-onyx-950 mb-3 tracking-tight">
             Sound familiar?
           </h2>
-          <p className="text-center text-base text-onyx-500 mb-6 sm:mb-10 max-w-xl mx-auto leading-relaxed">
+          <p className="text-center text-base text-onyx-700 mb-6 sm:mb-10 max-w-xl mx-auto leading-relaxed">
             Most growing businesses struggle with disconnected tools, manual admin, and delayed client responses. We help with websites and workflows that fit how you work.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
@@ -209,15 +210,15 @@ export default function HomePage() {
       </section>
 
       {/* Three Capabilities & Product Overview */}
-      <section className="bg-white px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section className="page-grid bg-mist px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <p className="text-center text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
+          <p className="text-center text-xs font-semibold text-spring-900 uppercase tracking-[0.25em] mb-3">
             Core Capabilities
           </p>
           <h2 className="text-center text-3xl sm:text-4xl font-bold text-onyx-950 mb-3 tracking-tight">
             What we do
           </h2>
-          <p className="text-center text-base text-onyx-500 mb-6 sm:mb-10 max-w-xl mx-auto leading-relaxed">
+          <p className="text-center text-base text-onyx-700 mb-6 sm:mb-10 max-w-xl mx-auto leading-relaxed">
             Websites and hosting, workflow automation, and business software that is still in development.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5">
@@ -228,7 +229,7 @@ export default function HomePage() {
                 title={p.name}
                 href={p.href}
                 footer={
-                  <span className="flex items-center justify-between gap-2 border-t border-onyx-100 pt-3 text-sm font-semibold">
+                  <span className="flex items-center justify-between gap-2 border-t border-mint-200 pt-3 text-sm font-semibold">
                     <span className="text-onyx-950">{p.price}</span>
                     <ArrowRight
                       className="h-4 w-4 shrink-0 text-spring-800 transition-transform group-hover:translate-x-0.5"
@@ -274,15 +275,15 @@ export default function HomePage() {
       </section>
 
       {/* Packages & Engagement Models */}
-      <section id="how-it-works" className="page-grid scroll-mt-20 bg-onyx-50 border-y border-onyx-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section id="how-it-works" className="page-grid scroll-mt-20 bg-mint-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <p className="text-center text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
+          <p className="text-center text-xs font-semibold text-spring-900 uppercase tracking-[0.25em] mb-3">
             Engagement Packages
           </p>
           <h2 className="text-center text-3xl sm:text-4xl font-bold text-onyx-950 mb-3 tracking-tight">
             Transparent pricing for defined project scopes
           </h2>
-          <p className="text-center text-base text-onyx-500 mb-6 sm:mb-10">
+          <p className="text-center text-base text-onyx-700 mb-6 sm:mb-10">
             Qzenta is not VAT registered. No VAT is charged.
           </p>
           <PackageCards />
@@ -303,15 +304,15 @@ export default function HomePage() {
       </section>
 
       {/* Free AI Business Assessment */}
-      <section id="assessment" className="page-grid bg-spring-500/10 border-y border-spring-500/20 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section id="assessment" className="page-grid bg-mist px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-3">
+          <p className="text-xs font-semibold text-spring-900 uppercase tracking-[0.25em] mb-3">
             Free Assessment
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-onyx-950 mb-3 tracking-tight">
             Get Your Free AI Business Assessment
           </h2>
-          <p className="text-base text-onyx-500 mb-6 sm:mb-8 leading-relaxed max-w-lg mx-auto">
+          <p className="text-base text-onyx-700 mb-6 sm:mb-8 leading-relaxed max-w-lg mx-auto">
             Tell us about your business and we&apos;ll identify where AI and automation
             could save you time.
           </p>
@@ -319,41 +320,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Direct Engagement CTA Strip */}
-      <section className="dark-grid bg-onyx-900 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-8">
-            {sectors.map((tag) => (
-              <span
-                key={tag}
-                className="text-xs font-medium text-onyx-100 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">
-            Ready to build a quiet, reliable technology foundation?
-          </h2>
-          <p className="text-onyx-100 mb-6 sm:mb-8 leading-relaxed text-base sm:text-lg">
-            Tell us what you need: a website, hosting, a workflow, or a question about the software we are developing.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="px-8 py-4 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors shadow-sm"
-            >
-              Get in Touch
-            </Link>
-            <a
-              href="#assessment"
-              className="px-8 py-4 rounded-lg border border-white/20 hover:border-white/40 text-white font-semibold text-sm transition-colors"
-            >
-              Free Assessment
-            </a>
-          </div>
-        </div>
-      </section>
+      <NextStep
+        title="Ready to build a quiet, reliable technology foundation?"
+        text="Tell us what you need: a website, hosting, a workflow, or a question about the software we are developing."
+        primary={{ href: "/contact", label: "Get in Touch" }}
+        secondary={{ href: "#assessment", label: "Free Assessment" }}
+      >
+        <ul className="mb-5 flex flex-wrap gap-2">
+          {sectors.map((tag) => (
+            <li key={tag} className="rounded-full bg-onyx-950 px-3 py-1.5 text-xs font-semibold text-spring-300">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      </NextStep>
     </>
   );
 }

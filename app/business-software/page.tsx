@@ -1,6 +1,8 @@
 import Link from "next/link";
 import IconCard from "@/components/IconCard";
+import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
+import Panel from "@/components/Panel";
 import SectionHead from "@/components/SectionHead";
 import { pageMeta } from "@/lib/seo";
 import { STATE_TODAY, softwareBase, softwareProducts } from "@/lib/software";
@@ -44,7 +46,7 @@ const audience = [
 
 function List({ items }: { items: string[] }) {
   return (
-    <ul className="mt-3 space-y-2 text-sm text-onyx-500">
+    <ul className="mt-3 space-y-2 text-sm">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-2.5">
           <span className="w-1.5 h-1.5 rounded-full bg-spring-700 mt-2 shrink-0" />
@@ -66,16 +68,16 @@ export default function BusinessSoftwarePage() {
       />
 
       {/* State today */}
-      <section className="px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 max-w-[84rem] mx-auto">
-        <div className="bg-onyx-50 border border-onyx-100 border-l-4 border-l-spring-700 rounded-xl p-6 sm:p-8">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-spring-800 mb-2">State today</h2>
-          <p className="text-base sm:text-lg font-semibold text-onyx-950 leading-relaxed max-w-3xl">{STATE_TODAY}</p>
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+        <div className="dark-grid mx-auto max-w-7xl bg-onyx-900 border-l-4 border-l-spring-500 rounded-xl p-5 sm:p-8">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-spring-400 mb-2">State today</h2>
+          <p className="text-base sm:text-lg font-semibold text-onyx-50 leading-relaxed max-w-3xl">{STATE_TODAY}</p>
         </div>
       </section>
 
       {/* What it is */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 max-w-[84rem] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12 items-center">
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12 items-center">
           <div>
             <SectionHead eyebrow="What it is" title="Accounting and payroll from one set of records">
               <p>
@@ -117,9 +119,9 @@ export default function BusinessSoftwarePage() {
       </section>
 
       {/* What it stands on */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 page-grid bg-onyx-50 border-t border-onyx-100">
+      <section className="dark-grid bg-onyx-950 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <SectionHead eyebrow="What it stands on" title="Open source, with credit">
+          <SectionHead dark eyebrow="What it stands on" title="Open source, with credit">
             <p>
               The software builds on open source, including the three projects below. The credit for that work belongs to its
               authors and contributors. Qzenta is independent and not affiliated with Frappe Technologies.
@@ -132,19 +134,19 @@ export default function BusinessSoftwarePage() {
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white rounded-xl p-5 sm:p-7 border border-onyx-100 border-l-4 border-l-spring-700 hover:border-spring-700 transition-colors"
+                className="bg-onyx-800 rounded-xl p-5 sm:p-7 border border-spring-500/25 border-l-4 border-l-spring-500 hover:border-spring-500 transition-colors"
               >
                 <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-bold text-onyx-950 text-base">{project.name}</h3>
-                  <p className="shrink-0 text-xs font-semibold text-spring-800">{project.licence}</p>
+                  <h3 className="font-bold text-onyx-50 text-lg">{project.name}</h3>
+                  <p className="shrink-0 text-xs font-semibold text-spring-400">{project.licence}</p>
                 </div>
-                <p className="mt-1.5 text-sm text-onyx-500 leading-relaxed">{project.use}</p>
+                <p className="mt-1.5 text-sm text-onyx-100 leading-relaxed">{project.use}</p>
               </a>
             ))}
           </div>
           <Link
             href="/open-source"
-            className="mt-6 sm:mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-spring-800 hover:text-onyx-950 transition-colors"
+            className="mt-6 sm:mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-spring-400 hover:text-spring-300 transition-colors"
           >
             All open source we use
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -153,7 +155,7 @@ export default function BusinessSoftwarePage() {
       </section>
 
       {/* What Qzenta adds */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 border-t border-onyx-100">
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
           <SectionHead eyebrow="What Qzenta adds" title="Controls, testing, setup and support">
             <p>We use AI tools in development. A person reviews the work and stays responsible for it.</p>
@@ -176,7 +178,7 @@ export default function BusinessSoftwarePage() {
       </section>
 
       {/* What is planned */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 page-grid bg-onyx-50 border-t border-onyx-100">
+      <section className="page-grid bg-mist px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
           <SectionHead eyebrow="What is planned" title="Two products">
             <p>
@@ -186,44 +188,41 @@ export default function BusinessSoftwarePage() {
           </SectionHead>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
             {softwareProducts.map((product) => (
-              <div
-                key={product.id}
-                id={product.id}
-                className="scroll-mt-32 bg-white rounded-2xl p-5 sm:p-10 border border-onyx-100"
-              >
-                <h3 className="text-2xl font-bold text-onyx-950 mb-3">{product.name}</h3>
-                <p className="text-base text-onyx-500 leading-relaxed">{product.summary}</p>
-                <h4 className="mt-6 text-xs font-semibold text-onyx-950 uppercase tracking-wide">Planned</h4>
+              <Panel key={product.id} id={product.id} title={product.name}>
+                <p>{product.summary}</p>
+                <h4 className="mt-5 inline-block rounded-full bg-mint-200 px-3 py-1 text-xs font-bold uppercase tracking-wide text-onyx-950">
+                  Planned
+                </h4>
                 <List items={product.planned} />
-              </div>
+              </Panel>
             ))}
           </div>
         </div>
       </section>
 
       {/* Who it is for */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 border-t border-onyx-100">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <section className="dark-grid bg-onyx-950 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 lg:items-center">
           <div>
-            <SectionHead eyebrow="Who it is for" title="Small businesses and employers in South Africa" />
-            <ul className="space-y-3 text-base text-onyx-500">
+            <SectionHead dark eyebrow="Who it is for" title="Small businesses and employers in South Africa" />
+            <ul className="space-y-3 text-base text-onyx-50">
               {audience.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-spring-800 shrink-0" aria-hidden="true" />
+                <li key={item} className="flex items-start gap-3 rounded-xl border border-spring-500/25 bg-onyx-800 p-4">
+                  <Check className="w-5 h-5 text-spring-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-onyx-100 bg-onyx-50 p-5 sm:p-8 self-start">
-            <h3 className="font-bold text-onyx-950 text-lg">Do you need software now?</h3>
-            <p className="mt-2 text-sm text-onyx-500 leading-relaxed">
+          <div className="rounded-2xl bg-spring-300 p-5 sm:p-8">
+            <h3 className="font-extrabold text-onyx-950 text-xl">Do you need software now?</h3>
+            <p className="mt-2 text-base text-onyx-800 leading-relaxed">
               Then this is not for you yet. Please keep your present accounting and payroll software. Our websites, hosting
               and automation services are available today.
             </p>
             <Link
               href="/solutions"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-spring-800 hover:text-onyx-950 transition-colors"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-onyx-950 px-5 py-3 text-sm font-semibold text-spring-400 hover:bg-onyx-800 transition-colors"
             >
               What we offer today
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -232,22 +231,12 @@ export default function BusinessSoftwarePage() {
         </div>
       </section>
 
-      {/* Call to action */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-16 dark-grid bg-onyx-950 border-t border-onyx-800 text-center">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-bold text-onyx-50 mb-4">Register interest in early access</h2>
-          <p className="text-onyx-100 text-base mb-6 sm:mb-8 leading-relaxed">
-            We will write to you when there is something to show.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors"
-          >
-            Register interest in early access
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <NextStep
+        title="Register interest in early access"
+        text="We will write to you when there is something to show."
+        primary={{ href: "/contact", label: "Register interest in early access" }}
+        secondary={{ href: "/how-we-build", label: "How we build" }}
+      />
     </>
   );
 }

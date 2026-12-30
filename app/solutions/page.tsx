@@ -1,11 +1,14 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
+import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
+import Panel from "@/components/Panel";
+import SectionHead from "@/components/SectionHead";
 import MotionClip from "@/components/MotionClip";
 import StepList from "@/components/StepList";
 import SectorDrawing, { type Sector } from "@/components/SectorDrawing";
 import { rand, servicePrices } from "@/lib/pricing";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, Globe, Server } from "lucide-react";
 
 export const metadata = pageMeta({
   title: "Solutions",
@@ -130,6 +133,23 @@ const processSteps = [
   },
 ];
 
+const rates = [
+  {
+    Icon: Globe,
+    name: "Website Engineering",
+    price: servicePrices.website,
+    unit: "",
+    desc: "Next.js website, Cloudflare DNS, domain setup, SSL certificate and a contact form through Brevo.",
+  },
+  {
+    Icon: Server,
+    name: "Managed Hosting & Maintenance",
+    price: servicePrices.hosting,
+    unit: "/mo",
+    desc: "Hosting on Vercel, regular checks, SSL renewal, updates and a short monthly report.",
+  },
+];
+
 export default function SolutionsPage() {
   return (
     <>
@@ -141,61 +161,41 @@ export default function SolutionsPage() {
       />
 
       {/* Core Infrastructure Services */}
-      <section className="px-4 sm:px-6 lg:px-8 pt-10 pb-6 sm:pt-16 max-w-[84rem] mx-auto">
-        <div className="max-w-3xl mb-6 sm:mb-12">
-          <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
-            Pillar 01: Digital Infrastructure
-          </p>
-          <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-            Web and hosting infrastructure you never have to think about
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
-            Good technology works quietly in the background. We keep the setup simple, so that it is easy to maintain and to hand over.
-          </p>
-        </div>
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead eyebrow="Pillar 01: Digital Infrastructure" title="Web and hosting infrastructure you never have to think about">
+            <p>
+              Good technology works quietly in the background. We keep the setup simple, so that it is easy to maintain and to hand over.
+            </p>
+          </SectionHead>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-          {services.map((s) => (
-            <div
-              id={s.id}
-              key={s.number}
-              className="relative scroll-mt-24 bg-white dark:bg-white/5 dark:backdrop-blur-sm rounded-xl p-5 sm:p-8 border border-onyx-100 dark:border-white/10 hover:border-spring-500/40 dark:hover:border-spring-500/30 hover:shadow-[0_0_24px_rgba(2,245,161,0.08)] transition-all overflow-hidden group"
-            >
-              <span
-                aria-hidden
-                className="absolute -top-4 -right-2 text-[8rem] font-black text-spring-500/8 dark:text-spring-500/6 select-none leading-none group-hover:text-spring-500/12 transition-colors"
-              >
-                {s.number}
-              </span>
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-spring-500/10 border border-spring-500/30 text-sm font-bold text-spring-800 dark:text-spring-400 select-none">
-                {s.number}
-              </span>
-              <h3 className="mt-4 text-xl font-bold text-onyx-950 dark:text-onyx-50">{s.title}</h3>
-              <p className="mt-2 text-base text-onyx-500 dark:text-onyx-300">{s.summary}</p>
-              <ul className="mt-4 space-y-2.5">
-                {s.details.map((d) => (
-                  <li key={d} className="flex items-start gap-3 text-sm text-onyx-500 dark:text-onyx-300">
-                    <span className="mt-[7px] shrink-0 w-1.5 h-1.5 rounded-full bg-spring-700" />
-                    <span>{d}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+            {services.map((s) => (
+              <Panel key={s.number} id={s.id} title={s.title} mark={s.number}>
+                <p className="font-semibold text-onyx-950">{s.summary}</p>
+                <ul className="mt-3 space-y-2.5">
+                  {s.details.map((d) => (
+                    <li key={d} className="flex items-start gap-3 text-sm">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-spring-800" aria-hidden="true" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Panel>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Cross-Link Banner to AI & Automation */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-10 sm:py-10 max-w-[84rem] mx-auto">
-        <div className="dark-grid bg-onyx-900 rounded-2xl p-5 sm:p-10 border border-onyx-700 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <section className="dark-grid bg-onyx-900 px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="mx-auto flex max-w-7xl flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-spring-400 bg-spring-500/10 border border-spring-500/25 px-2.5 py-1 rounded">
               Pillar 02: Intelligent Automation
             </span>
-            <h3 className="text-xl font-bold text-onyx-50 mt-3 mb-2">
-              Looking for AI agents &amp; n8n workflows?
-            </h3>
-            <p className="text-sm text-onyx-100 max-w-2xl leading-relaxed">
+            <h2 className="text-2xl font-bold text-onyx-50 mt-4 mb-2">Looking for AI agents &amp; n8n workflows?</h2>
+            <p className="text-base text-onyx-100 max-w-2xl leading-relaxed">
               See how we use workflows and AI agents for enquiries, documents and deadline reminders, starting from R18,000.
             </p>
           </div>
@@ -204,46 +204,38 @@ export default function SolutionsPage() {
             className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors"
           >
             Explore AI &amp; Automation
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
       </section>
 
       {/* Sector Solutions (Consolidated from /industries) */}
-      <section id="industries" className="px-4 sm:px-6 lg:px-8 page-grid py-10 sm:py-20 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
+      <section id="industries" className="page-grid scroll-mt-20 bg-mist px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-6 sm:mb-12">
-            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
-              Sector Solutions
-            </p>
-            <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              Infrastructure tailored to your sector
-            </h2>
-            <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-              What we build for different kinds of organisations in South Africa.
-            </p>
-          </div>
+          <SectionHead eyebrow="Sector Solutions" title="Infrastructure tailored to your sector">
+            <p>What we build for different kinds of organisations in South Africa.</p>
+          </SectionHead>
 
           <div className="space-y-4 sm:space-y-6">
             {industries.map((ind) => (
               <div
                 key={ind.id}
                 id={ind.id}
-                className="grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white dark:bg-onyx-800 rounded-xl border border-onyx-100 dark:border-onyx-700 overflow-hidden hover:border-spring-500/40 transition-all"
+                className="grid grid-cols-1 lg:grid-cols-5 gap-0 rounded-2xl border border-onyx-700 overflow-hidden bg-onyx-900"
               >
-                <div className="relative h-44 sm:h-56 lg:h-auto lg:col-span-2 bg-onyx-900">
+                <div className="relative h-40 sm:h-56 lg:h-auto lg:col-span-2 bg-onyx-900">
                   <SectorDrawing sector={ind.id} />
                   <span className="absolute top-4 left-4 text-3xl font-extrabold text-white/20 select-none">
                     {ind.number}
                   </span>
                 </div>
 
-                <div className="lg:col-span-3 p-5 sm:p-8">
-                  <span className="inline-block text-xs font-semibold text-spring-800 bg-spring-500/10 px-3 py-1 rounded uppercase tracking-wide border border-spring-500/20">
+                <div className="lg:col-span-3 bg-mint-50 p-5 sm:p-8">
+                  <span className="inline-block text-xs font-semibold text-spring-900 bg-mint-200/70 px-3 py-1 rounded uppercase tracking-wide">
                     {ind.tag}
                   </span>
                   <h3 className="mt-3 text-xl font-bold text-onyx-950 dark:text-onyx-50">{ind.title}</h3>
-                  <p className="mt-3 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">{ind.desc}</p>
+                  <p className="mt-2 text-base text-onyx-700 leading-relaxed">{ind.desc}</p>
                   <Link
                     href="/contact"
                     className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-spring-800 dark:text-spring-400 hover:text-onyx-950 transition-colors"
@@ -259,19 +251,15 @@ export default function SolutionsPage() {
       </section>
 
       {/* Process */}
-      <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-20 border-t border-onyx-100 dark:border-onyx-700">
+      <section className="dark-grid bg-onyx-950 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center mb-6 sm:mb-12">
-            <div>
-              <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
-                Our Process
-              </p>
-              <h2 className="text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-                You see a change before your visitors do
-              </h2>
-              <p className="mt-3 text-base text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                Every project follows the same five steps. While we build, you get a preview link, and you check the site before it goes live. Later changes get a preview link too.
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center mb-8 sm:mb-12">
+            <div className="[&>div]:mb-0">
+              <SectionHead dark eyebrow="Our Process" title="You see a change before your visitors do">
+                <p>
+                  Every project follows the same five steps. While we build, you get a preview link, and you check the site before it goes live. Later changes get a preview link too.
+                </p>
+              </SectionHead>
             </div>
             <MotionClip
               name="change-preview-live"
@@ -286,44 +274,30 @@ export default function SolutionsPage() {
       </section>
 
       {/* Pricing */}
-      <section className="px-4 sm:px-6 lg:px-8 page-grid py-10 sm:py-16 bg-onyx-50 dark:bg-onyx-900 border-t border-onyx-100 dark:border-onyx-700">
+      <section className="page-grid bg-mint-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
-            <p className="text-xs font-semibold text-spring-800 uppercase tracking-[0.25em] mb-2">
-              Commercial Baseline
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950 dark:text-onyx-50">
-              Transparent service rates
-            </h2>
-            <p className="mt-2 text-base text-onyx-500 dark:text-onyx-300">
+          <SectionHead center eyebrow="Commercial Baseline" title="Transparent service rates">
+            <p>
               Starting prices. We quote larger work after a first conversation. Qzenta is not VAT registered. No VAT is charged.
             </p>
-          </div>
+          </SectionHead>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6 max-w-4xl mx-auto">
-            <div className="bg-white dark:bg-onyx-800 rounded-xl p-5 sm:p-8 border border-onyx-100 dark:border-onyx-700">
-              <span className="text-xs font-bold uppercase tracking-wider text-spring-800 bg-spring-500/10 px-2.5 py-1 rounded">
-                Website Engineering
-              </span>
-              <p className="text-3xl font-extrabold text-onyx-950 dark:text-onyx-50 mt-4">
-                Starting at {rand(servicePrices.website)}
-              </p>
-              <p className="mt-2 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                Next.js website, Cloudflare DNS, domain setup, SSL certificate and a contact form through Brevo.
-              </p>
-            </div>
-
-            <div className="bg-white dark:bg-onyx-800 rounded-xl p-5 sm:p-8 border border-spring-500/40 shadow-[0_0_24px_rgba(2,245,161,0.08)]">
-              <span className="text-xs font-bold uppercase tracking-wider text-spring-800 bg-spring-500/10 px-2.5 py-1 rounded">
-                Managed Hosting &amp; Maintenance
-              </span>
-              <p className="text-3xl font-extrabold text-onyx-950 dark:text-onyx-50 mt-4">
-                Starting at {rand(servicePrices.hosting)}<span className="text-base font-normal text-onyx-500">/mo</span>
-              </p>
-              <p className="mt-2 text-sm text-onyx-500 dark:text-onyx-300 leading-relaxed">
-                Hosting on Vercel, regular checks, SSL renewal, updates and a short monthly report.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
+            {rates.map((r) => (
+              <div key={r.name} className="overflow-hidden rounded-2xl border border-mint-200 bg-mint-50">
+                <div className="dark-grid bg-onyx-900 p-5 sm:p-7">
+                  <h3 className="flex items-center gap-2.5 text-sm font-bold text-spring-400">
+                    <r.Icon className="h-5 w-5" aria-hidden="true" />
+                    {r.name}
+                  </h3>
+                  <p className="mt-3 text-3xl font-extrabold text-white">
+                    Starting at {rand(r.price)}
+                    {r.unit && <span className="text-base font-normal text-onyx-100">{r.unit}</span>}
+                  </p>
+                </div>
+                <p className="p-5 text-base leading-relaxed text-onyx-700 sm:p-7">{r.desc}</p>
+              </div>
+            ))}
           </div>
 
           <div className="mt-6 sm:mt-8 text-center">
@@ -338,21 +312,12 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* Bottom CTA */}
-      <section className="px-4 sm:px-6 lg:px-8 dark-grid py-10 sm:py-20 bg-onyx-950 border-t border-onyx-800 text-center">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-bold text-onyx-50">Ready to build on a solid foundation?</h2>
-          <p className="mt-3 text-onyx-100 text-sm sm:text-base max-w-md mx-auto">
-            Tell us what you need and we&apos;ll suggest a way to do it.
-          </p>
-          <Link
-            href="/contact"
-            className="mt-6 inline-block px-8 py-3.5 rounded-lg bg-spring-500 hover:bg-spring-600 text-onyx-950 font-semibold text-sm transition-colors"
-          >
-            Get in Touch
-          </Link>
-        </div>
-      </section>
+      <NextStep
+        title="Ready to build on a solid foundation?"
+        text="Tell us what you need and we'll suggest a way to do it."
+        primary={{ href: "/contact", label: "Get in Touch" }}
+        secondary={{ href: "/portfolio", label: "See our projects" }}
+      />
     </>
   );
 }

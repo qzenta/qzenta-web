@@ -37,16 +37,16 @@ function Switch({
       aria-checked={on}
       onClick={() => onChange(!on)}
       className={`flex w-full items-center justify-between gap-4 rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spring-800 ${
-        on ? "border-spring-700 bg-spring-500/10" : "border-onyx-100 bg-white hover:border-onyx-300"
+        on ? "border-spring-700 bg-spring-300" : "border-mint-200 bg-mint-50 hover:border-spring-700"
       }`}
     >
       <span>
         <span className="block text-sm font-bold text-onyx-950">{label}</span>
-        <span className="block text-sm text-onyx-500">{hint}</span>
+        <span className="block text-sm text-onyx-700">{hint}</span>
       </span>
       <span
         aria-hidden="true"
-        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? "bg-spring-800" : "bg-onyx-300"}`}
+        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? "bg-spring-800" : "bg-onyx-500"}`}
       >
         <span
           className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${
@@ -136,23 +136,23 @@ export default function PriceBuilder() {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
       {/* What you need */}
       <div className="space-y-6">
-        <div className="flex items-start gap-4 rounded-xl border border-spring-700 bg-spring-500/10 p-4">
+        <div className="flex items-start gap-4 rounded-xl border border-spring-700 bg-spring-300 p-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-onyx-950 text-spring-400">
             <Globe className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
             <p className="text-sm font-bold text-onyx-950">Your website, always included</p>
-            <p className="text-sm text-onyx-500">
+            <p className="text-sm text-onyx-800">
               Website, domain, DNS, SSL certificate, Google Business Profile, hosting and support.
             </p>
           </div>
         </div>
 
-        <fieldset>
-          <legend className="mb-3 text-lg font-bold text-onyx-950">Leads and workflows</legend>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <fieldset className="dark-grid rounded-2xl bg-onyx-900 p-4 sm:p-6">
+          <legend className="float-left mb-3 w-full text-lg font-bold text-onyx-50">Leads and workflows</legend>
+          <div className="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2">
             {switches("growth")}
-            <div className="rounded-xl border border-onyx-100 bg-white p-4 text-onyx-950">
+            <div className="rounded-xl border border-mint-200 bg-mint-50 p-4 text-onyx-950">
               <Slider
                 id="workflows"
                 label="Automation workflows"
@@ -165,19 +165,19 @@ export default function PriceBuilder() {
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend className="mb-3 text-lg font-bold text-onyx-950">AI agents</legend>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-onyx-100 bg-white p-4 text-onyx-950">
+        <fieldset className="dark-grid rounded-2xl bg-onyx-900 p-4 sm:p-6">
+          <legend className="float-left mb-3 w-full text-lg font-bold text-onyx-50">AI agents</legend>
+          <div className="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-mint-200 bg-mint-50 p-4 text-onyx-950">
               <Slider id="agents" label="How many agents" value={agents} max={MAX_AGENTS} text={agentText} onChange={setAgents} />
             </div>
             {switches("ai-business")}
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend className="mb-3 text-lg font-bold text-onyx-950">Built around your systems</legend>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{switches("ai-workforce")}</div>
+        <fieldset className="dark-grid rounded-2xl bg-onyx-900 p-4 sm:p-6">
+          <legend className="float-left mb-3 w-full text-lg font-bold text-onyx-50">Built around your systems</legend>
+          <div className="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2">{switches("ai-workforce")}</div>
         </fieldset>
       </div>
 

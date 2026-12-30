@@ -1,10 +1,11 @@
 import Link from "next/link";
+import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
 import PackageCards from "@/components/PackageCards";
 import PriceBuilder from "@/components/PriceBuilder";
 import { pageMeta } from "@/lib/seo";
 import { rand, servicePrices } from "@/lib/pricing";
-import { ArrowRight, Bot, Globe, Link2, Server, Zap } from "lucide-react";
+import { Bot, Globe, Link2, Server, Zap } from "lucide-react";
 
 export const metadata = pageMeta({
   title: "Pricing",
@@ -54,38 +55,38 @@ export default function PricingPage() {
         drawing="hosting"
       />
 
-      <section id="build" className="page-grid scroll-mt-20 bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section id="build" className="page-grid scroll-mt-20 bg-mint-100 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="mx-auto max-w-7xl">
           <PriceBuilder />
         </div>
       </section>
 
-      <section id="packages" className="scroll-mt-20 border-t border-onyx-100 bg-white px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section id="packages" className="dark-grid scroll-mt-20 bg-onyx-950 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="mx-auto max-w-7xl">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-spring-800">Side by side</p>
-          <h2 className="mt-2 mb-6 sm:mb-10 text-center text-2xl sm:text-3xl font-bold text-onyx-950">The four packages</h2>
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-spring-400">Side by side</p>
+          <h2 className="mt-2 mb-6 sm:mb-10 text-center text-2xl sm:text-4xl font-bold text-onyx-50">The four packages</h2>
           <PackageCards />
         </div>
       </section>
 
-      <section className="page-grid border-t border-onyx-100 bg-onyx-50 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <section className="page-grid bg-mist px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950">Only one service?</h2>
-            <p className="mt-2 text-base text-onyx-500 leading-relaxed">
+            <p className="mt-2 text-base text-onyx-700 leading-relaxed">
               These are starting prices. We quote larger work after a first conversation.
             </p>
-            <ul className="mt-5 divide-y divide-onyx-100 overflow-hidden rounded-2xl border border-onyx-100 bg-white">
+            <ul className="mt-5 overflow-hidden rounded-2xl border border-mint-200 bg-mint-50">
               {services.map((s) => (
-                <li key={s.name}>
-                  <Link href={s.href} className="group flex items-center gap-4 p-4 transition-colors hover:bg-spring-500/5">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-spring-500/30 bg-spring-500/10 text-spring-800">
+                <li key={s.name} className="even:bg-mint-200/70">
+                  <Link href={s.href} className="group flex items-center gap-4 p-4 transition-colors hover:bg-spring-300">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-onyx-900 text-spring-400">
                       <s.Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1 text-sm sm:text-base font-semibold text-onyx-950">{s.name}</span>
                     <span className="text-right">
                       <span className="block font-bold text-onyx-950">{s.price}</span>
-                      {s.unit && <span className="block text-sm text-onyx-500">{s.unit}</span>}
+                      {s.unit && <span className="block text-sm text-onyx-700">{s.unit}</span>}
                     </span>
                   </Link>
                 </li>
@@ -97,30 +98,30 @@ export default function PricingPage() {
             <h2 className="text-2xl sm:text-3xl font-bold text-onyx-950">Good to know</h2>
             <div className="mt-5 space-y-3">
               {answers.map((item) => (
-                <details key={item.q} className="group rounded-xl border border-onyx-100 bg-white">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-base font-semibold text-onyx-950 [&::-webkit-details-marker]:hidden">
+                <details key={item.q} className="group dark-grid rounded-xl bg-onyx-900">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-base font-semibold text-onyx-50 [&::-webkit-details-marker]:hidden">
                     {item.q}
                     <span
                       aria-hidden="true"
-                      className="text-xl leading-none text-spring-800 transition-transform group-open:rotate-45"
+                      className="text-xl leading-none text-spring-400 transition-transform group-open:rotate-45"
                     >
                       +
                     </span>
                   </summary>
-                  <p className="px-4 pb-4 text-base text-onyx-500 leading-relaxed">{item.a}</p>
+                  <p className="px-4 pb-4 text-base text-onyx-100 leading-relaxed">{item.a}</p>
                 </details>
               ))}
             </div>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-spring-800 transition-colors hover:text-onyx-950"
-            >
-              Ask us something else
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </section>
+
+      <NextStep
+        title="Do you have another question about the price?"
+        text="Ask us. Asking orders nothing."
+        primary={{ href: "/contact", label: "Ask us something else" }}
+        secondary={{ href: "#build", label: "Build your price again" }}
+      />
     </>
   );
 }
