@@ -8,6 +8,7 @@ import {
   Globe,
   Server,
   Building2,
+  KeyRound,
   Rocket,
   ListChecks,
   GitFork,
@@ -76,6 +77,13 @@ const mainNavItems: NavItem[] = [
         label: "Sector Solutions",
         description: "Websites for professional services, property & NGOs",
         Icon: Building2,
+      },
+      {
+        href: "/tools",
+        label: "Free Tools",
+        description: "Check who owns your domain, code and logins",
+        price: "free",
+        Icon: KeyRound,
       },
     ],
   },
@@ -402,6 +410,13 @@ export default function Nav() {
                 className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
               >
                 Pricing
+              </Link>
+              <Link
+                href="/tools"
+                onClick={() => setMobileOpen(false)}
+                className="block text-base font-medium py-2.5 px-2 rounded-lg text-slate-700 hover:bg-slate-50"
+              >
+                Free Tools
               </Link>
               <Link
                 href="/business-software"

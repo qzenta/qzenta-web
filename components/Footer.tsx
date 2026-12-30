@@ -8,6 +8,7 @@ const capabilityLinks = [
   { href: "/solutions#domains", label: "Managed Hosting & Vercel" },
   { href: "/solutions#infrastructure", label: "Cloud Integrations" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/tools", label: "Free Tools" },
 ];
 
 const softwareDevLinks = [
