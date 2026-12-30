@@ -87,6 +87,9 @@ function getServerReducedMotionSnapshot() {
 
 export default function HeroCarousel() {
   const [current, setCurrent] = useState(0);
+  // The first slide shows at once. Only a slide that replaces another one fades in,
+  // because a fade on arrival holds back the largest text on the page.
+  const [changed, setChanged] = useState(false);
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
@@ -109,6 +112,7 @@ export default function HeroCarousel() {
   const startTimer = () => {
     if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
+      setChanged(true);
       setCurrent((c) => (c + 1) % slides.length);
     }, 7000);
   };
@@ -125,6 +129,7 @@ export default function HeroCarousel() {
   }, [reducedMotion, paused, onScreen]);
 
   const go = (i: number) => {
+    setChanged(true);
     setCurrent(i);
     if (!reducedMotion) startTimer();
   };
@@ -176,7 +181,7 @@ export default function HeroCarousel() {
           <h2
             key={`title-${current}`}
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight"
-            style={{ animation: reducedMotion ? "none" : "fadeInSlide 0.5s ease both" }}
+            style={{ animation: reducedMotion || !changed ? "none" : "fadeInSlide 0.5s ease both" }}
           >
             {slide.title}
           </h2>
@@ -184,7 +189,7 @@ export default function HeroCarousel() {
           <p
             key={`sub-${current}`}
             className="mt-4 text-sm sm:text-base text-onyx-100 leading-relaxed max-w-xl"
-            style={{ animation: reducedMotion ? "none" : "fadeInSlide 0.6s ease both" }}
+            style={{ animation: reducedMotion || !changed ? "none" : "fadeInSlide 0.6s ease both" }}
           >
             {slide.sub}
           </p>
