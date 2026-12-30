@@ -24,7 +24,7 @@ export default function PopiaPage() {
               Qzenta (Pty) Ltd (&ldquo;Qzenta&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is a South
               African private company registered with the Companies and Intellectual Property
               Commission (CIPC). We provide IT infrastructure and web services based in Johannesburg,
-              South Africa. Our registered information officer is Daniel Amoah, reachable
+              South Africa. Our information officer is Daniel Amoah, reachable
               at{" "}
               <a href="mailto:info@qzenta.com" className="text-spring-800 underline underline-offset-4 hover:text-onyx-950 transition-colors">
                 info@qzenta.com
